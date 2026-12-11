@@ -305,7 +305,7 @@ function openDetail(id) {
         <section class="dc__pane dc__pane--op" aria-label="Mi opinión"></section>
       </div>
     </article>`;
-  opUI.editar = false; opUI.notaEdit = null;
+  opUI.editar = false; opUI.notaEdit = null; opUI.pend = null;
   renderOpinion(p.id);
   wireImages($("#detail-body"));
   openSheet($("#detail"));
@@ -352,7 +352,7 @@ function sincronizar() {
       localStorage.setItem(OPIN_KEY, JSON.stringify(datos));
       renderList();
       const pid = $(".dc__bottom")?.dataset.pid;
-      if (pid && !opUI.editar) renderOpinion(pid);
+      if (pid && !opUI.editar && opUI.pend == null && document.activeElement?.id !== "op-text") renderOpinion(pid);
     } catch (e) {
       if (e.code === 401) { try { localStorage.removeItem(CLAVE_KEY); } catch {} toast("La clave de la casa cambió: volvé a escribirla"); }
     } finally { sincronizando = null; }
@@ -389,7 +389,7 @@ function climaAhoraResumen() {
   return { temp: Math.round(w.temp), feel: Math.round(w.feel), hum: Math.round(w.hum), desc: d.t, icon: d.i };
 }
 // Modo de la sección: "ver" (solo lectura, no se cambia nada sin querer) o "editar"
-const opUI = { editar: false, notaEdit: null };
+const opUI = { editar: false, notaEdit: null, pend: null };
 function renderOpinion(id) {
   const pane = $(".dc__pane--op"); if (!pane) return;
   const o = opinion(id);
@@ -423,7 +423,7 @@ function renderOpinion(id) {
   };
   const elegir = `<span class="op__ask">¿Quién usa este celular? <button type="button" class="op__who-btn" data-quien="david">David</button><button type="button" class="op__who-btn" data-quien="cecilia">Cecilia</button></span>`;
   const sync = `<p class="op__sync">${clave()
-    ? (quien() ? `${icon("i-check")} Compartido · sos <b style="color:var(--${quien()})">${OWNERS[quien()]}</b> · <button type="button" data-quien-cambiar>Cambiar</button>` : `${icon("i-check")} Compartido con la familia · ${elegir}`)
+    ? (quien() ? `${icon("i-check")} Compartido · sos <b style="color:var(--${quien()})">${OWNERS[quien()]}</b>` : `${icon("i-check")} Compartido con la familia · ${elegir}`)
     : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>`;
   if (!editar) {
     pane.innerHTML = `
@@ -446,14 +446,21 @@ function renderOpinion(id) {
       <div class="op__rate">
         <div class="op__rate-top">
           <span class="dc__label">${vacio ? "Mi opinión" : "Editando mi opinión"}</span>
-          ${vacio ? `<span class="op__val"><b id="op-val">–</b><small>/10</small></span>` : `<button type="button" class="op__done" data-opdone>Listo</button>`}
+          ${vacio ? `<span class="op__val"><b id="op-val">${opUI.pend ? fmtNota(opUI.pend) : "–"}</b><small>/10</small></span>` : `<button type="button" class="op__done" data-opdone>Listo</button>`}
         </div>
         <div class="op__rate-row">
           <button class="op__step" data-step="-0.1" aria-label="Bajar una décima">−</button>
-          ${frascos(o.nota || 0)}
+          ${frascos(opUI.pend ?? (o.nota || 0))}
           <button class="op__step" data-step="0.1" aria-label="Subir una décima">+</button>
         </div>
-        <p class="op__hint">${vacio ? "Deslizá sobre los frasquitos o usá − / + para los decimales." : `Calificación: <b id="op-val">${o.nota ? fmtNota(o.nota) : "–"}</b>/10 · deslizá o usá − / +`}</p>
+        <p class="op__hint">${vacio ? "Deslizá sobre los frasquitos o usá − / + para los decimales." : `Calificación: <b id="op-val">${(opUI.pend ?? o.nota) ? fmtNota(opUI.pend ?? o.nota) : "–"}</b>/10 · deslizá o usá − / +`}</p>
+        <div class="op__askbar" id="op-askbar" ${opUI.pend == null ? "hidden" : ""}>
+          <p>¿Querés agregar un comentario?</p>
+          <div>
+            <button type="button" class="op__btn op__btn--soft" data-savenota>Solo guardar la calificación</button>
+            <button type="button" class="op__btn" data-addcom>Agregar comentario</button>
+          </div>
+        </div>
       </div>
       ${clave() && !quien() ? `<p class="op__sync op__sync--ask">${elegir}</p>` : ""}
       <form class="op__form" id="op-form">
@@ -470,7 +477,18 @@ function setNota(id, n, save = true) {
   if (fr) { fr.querySelector(".fr__row--on").style.clipPath = `inset(0 ${(100 - n * 10).toFixed(1)}% 0 0)`; fr.setAttribute("aria-valuenow", n); fr.setAttribute("aria-valuetext", fmtNota(n) + " de 10"); }
   const ov = $("#op-val"); if (ov) ov.textContent = n ? fmtNota(n) : "–";
   const tv = $("#op-tabval"); if (tv) tv.textContent = n ? " · " + fmtNota(n) : "";
-  if (save) { const o = opinion(id); if (o.nota === n) return; o.nota = n; guardarOpinion(id, o, { accion: "nota", nota: n }); }
+  if (save) {
+    opUI.pend = n === (opinion(id).nota || 0) ? null : n;
+    const bar = $("#op-askbar"); if (bar) bar.hidden = opUI.pend == null;
+  }
+}
+// Guarda la calificación pendiente (si hay). Devuelve true si guardó algo.
+function guardarPend(id) {
+  if (opUI.pend == null) return false;
+  const o = opinion(id), n = opUI.pend; opUI.pend = null;
+  if (o.nota === n) return false;
+  o.nota = n; guardarOpinion(id, o, { accion: "nota", nota: n });
+  return true;
 }
 function bindOpinion() {
   const body = $("#detail-body");
@@ -502,9 +520,19 @@ function bindOpinion() {
     if (e.target.closest("[data-sync]")) { pedirClave(); return; }
     const qb = e.target.closest("[data-quien]");
     if (qb) { try { localStorage.setItem(QUIEN_KEY, qb.dataset.quien); } catch {} toast(`Listo: tus notas van a decir ${OWNERS[qb.dataset.quien]}`); renderOpinion(pidOf()); return; }
-    if (e.target.closest("[data-quien-cambiar]")) { try { localStorage.removeItem(QUIEN_KEY); } catch {} renderOpinion(pidOf()); return; }
+
     if (e.target.closest("[data-opedit]")) { opUI.editar = true; opUI.notaEdit = null; renderOpinion(pidOf()); $(".dc__pane--op").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
-    if (e.target.closest("[data-opdone]")) { opUI.editar = false; opUI.notaEdit = null; renderOpinion(pidOf()); renderList(); return; }
+    if (e.target.closest("[data-opdone]") || e.target.closest("[data-savenota]")) {
+      const id = pidOf(), hubo = guardarPend(id);
+      opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); renderList();
+      if (hubo) toast("Calificación guardada");
+      return;
+    }
+    if (e.target.closest("[data-addcom]")) {
+      const t = $("#op-text"); $("#op-askbar").hidden = true;
+      if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.focus(); t.placeholder = "Escribí tu comentario y tocá Guardar"; }
+      return;
+    }
     const en = e.target.closest("[data-editnote]");
     if (en) { opUI.notaEdit = en.dataset.editnote; renderOpinion(pidOf()); const t = $("#op-edit-text"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } return; }
     if (e.target.closest("[data-cancelnote]")) { opUI.notaEdit = null; renderOpinion(pidOf()); return; }
@@ -530,10 +558,12 @@ function bindOpinion() {
     if (e.target.id !== "op-form") return;
     e.preventDefault();
     const txt = $("#op-text").value.trim(); if (!txt) { $("#op-text").focus(); return; }
-    const id = pidOf(), o = opinion(id);
+    const id = pidOf(); guardarPend(id);
+    const o = opinion(id);
     const item = { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen(), ...(quien() ? { autor: quien() } : {}) };
     o.comentarios = [...(o.comentarios || []), item];
-    guardarOpinion(id, o, { accion: "agregar", item }); renderOpinion(id); toast("Nota guardada con el clima de ahora");
+    guardarOpinion(id, o, { accion: "agregar", item });
+    opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); renderList(); toast("Guardado con el clima de ahora");
   });
 }
 
@@ -993,7 +1023,8 @@ const zoomMax = () => Math.max(1, Math.floor((innerWidth / 360) * 10 + 1e-6) / 1
 function aplicarZoom(z) {
   z = Math.min(z, zoomMax());
   document.documentElement.style.zoom = "";
-  $$(".page, .nav").forEach((el) => { el.style.zoom = z === 1 ? "" : z; });
+  $$(".page, .nav, .sheet__panel").forEach((el) => { el.style.zoom = z === 1 ? "" : z; });
+  document.documentElement.style.setProperty("--z", z);
   const mas = $('[data-z="+"]'), menos = $('[data-z="-"]');
   if (mas) mas.disabled = ZOOMS.filter((x) => x > z && x <= zoomMax()).length === 0;
   if (menos) menos.disabled = z <= ZOOMS[0];

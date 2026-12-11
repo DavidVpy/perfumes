@@ -669,3 +669,14 @@ a { color: var(--blue); text-decoration: none; }
 .op__sync .op__who-btn[data-quien="david"] { color: var(--david); }
 .op__sync .op__who-btn[data-quien="cecilia"] { color: var(--cecilia); }
 .op__sync--ask { margin: 0; padding: 8px 10px; border-radius: 12px; background: #fff; color: var(--label); }
+
+/* ====== v16: la ficha sigue el zoom y ocupa bien la pantalla ====== */
+:root { --z: 1; }
+.sheet--card .sheet__panel { max-height: min(calc((100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / var(--z)), 900px); width: min(calc((100vw - 16px) / var(--z)), 720px); }
+@media (min-width: 820px) { .sheet--card .sheet__panel { max-height: min(calc(90dvh / var(--z)), 900px); } }
+/* pregunta después de calificar */
+.op__askbar { margin-top: 10px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); text-align: center; animation: moreIn .25s var(--ease) both; }
+.op__askbar[hidden] { display: none; }
+.op__askbar p { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.op__askbar div { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.op__btn--soft { background: var(--bg); color: var(--blue); }
