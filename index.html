@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Perfumería">
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,6 +59,18 @@
 
   <main class="page">
     <div class="hero">
+      <div class="zoom">
+        <button class="zoom__btn" id="zoom-btn" aria-label="Tamaño de la app" aria-expanded="false" aria-controls="zoom-pop">A<small>A</small></button>
+        <div class="zoom__pop" id="zoom-pop" hidden>
+          <p>Tamaño</p>
+          <div class="zoom__row">
+            <button data-z="-" aria-label="Más chico">A<small>−</small></button>
+            <span id="zoom-val">100%</span>
+            <button data-z="+" aria-label="Más grande">A<small>+</small></button>
+          </div>
+          <button class="zoom__reset" data-z="0">Volver a normal</button>
+        </div>
+      </div>
       <p class="hero__date" id="today"></p>
       <h1 class="hero__title" id="big-title">Perfumería</h1>
       <button class="wx" id="weather" aria-live="polite" aria-label="Clima en Asunción. Tocá para actualizar">
@@ -173,6 +185,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=10"></script>
+  <script type="module" src="app.js?v=11"></script>
 </body>
 </html>
