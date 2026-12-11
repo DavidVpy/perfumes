@@ -45,6 +45,15 @@ const ACORDES = {
   "tabaco":           { c: "#8F6238", t: "#fff", calor: 0.9, noche: .85 },
   "oud":              { c: "#533A28", t: "#fff", calor: 0.9, noche: .90 },
   "gourmand":         { c: "#C9705B", t: "#fff", calor: 0.8, noche: .80 },
+  "salado":           { c: "#A9C6CF", calor: -0.5, noche: .30 },
+  "mineral":          { c: "#A9AFB3", calor: -0.4, noche: .30 },
+  "terpénico":        { c: "#9DBF6B", calor: -0.5, noche: .20 },
+  "vodka":            { c: "#D6E2E8", t: "#3A3330", calor: -0.3, noche: .50 },
+  "floral amarillo":  { c: "#F2D36E", t: "#3A3330", calor: -0.1, noche: .40 },
+  "violeta":          { c: "#8D6CB7", t: "#fff", calor: 0.1, noche: .45 },
+  "lactónico":        { c: "#F1E8D6", t: "#3A3330", calor: 0.4, noche: .60 },
+  "animálico":        { c: "#8C6A4E", t: "#fff", calor: 0.5, noche: .70 },
+  "ron":              { c: "#9A5A2B", t: "#fff", calor: 0.8, noche: .80 },
 };
 const acorde = (n) => ACORDES[n] || { c: "#CFC4B6", calor: 0.2, noche: .5 };
 const OWNERS = { david: "David", cecilia: "Cecilia" };
@@ -262,7 +271,7 @@ function openDetail(id) {
         ${accords ? `<section class="d__section"><h3 class="d__label">Acordes principales</h3><div class="accords">${accords}</div></section>` : ""}
         ${tiers ? `<section class="d__section"><h3 class="d__label">Notas</h3><div class="pyramid">${tiers}</div></section>` : ""}
 
-        <section class="d__section">
+        ${!p.acordes?.length ? `<p class="ideal">Todavía no tenemos las notas de este perfume, así que no entra en las recomendaciones.</p>` : `<section class="d__section">
           <h3 class="d__label">Cuándo usarlo</h3>
           <div class="climate">${seasons}</div>
           <div class="daynight">
@@ -270,7 +279,7 @@ function openDetail(id) {
             <div class="season ${pf.nocheLvl > pf.dia ? "is-top" : ""}">${icon("i-moon")}<span>Noche</span><div class="season__lvl"><i style="--v:${pf.nocheLvl.toFixed(2)}"></i></div></div>
           </div>
           <p class="ideal">Brilla con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>. ${climaFrase(pf)}</p>
-        </section>
+        </section>`}
 
         <div class="d__actions">
           ${p.url ? `<a class="btn btn--ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${icon("i-external")} Ver en Fragrantica</a>` : ""}
@@ -527,12 +536,15 @@ async function init() {
     const r = await fetch("data/perfumes.json", { cache: "no-cache" });
     const j = await r.json();
     state.base = j.perfumes || [];
-    state.ejemplo = !!j.ejemplo;
+    state.ejemplo = !!j.ejemplo || state.base.some((p) => p.ejemplo);
   } catch { state.base = []; }
   if (state.ejemplo) {
     const n = $("#notice");
     n.hidden = false;
-    n.textContent = "Estos son perfumes de ejemplo. Cuando pases la lista de David y Cecilia, se reemplazan por los suyos.";
+    const dueEj = [...new Set(state.base.filter((p) => p.ejemplo).map((p) => OWNERS[p.dueno]))];
+    n.textContent = dueEj.length === 1
+      ? `Los perfumes de ${dueEj[0]} son de ejemplo por ahora. Cuando pases su lista, se reemplazan por los suyos.`
+      : "Estos son perfumes de ejemplo. Cuando pases la lista de David y Cecilia, se reemplazan por los suyos.";
   }
   setOwner(state.owner, false);
   loadWeather();

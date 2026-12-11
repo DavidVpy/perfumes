@@ -1,120 +1,1851 @@
 {
-  "ejemplo": true,
-  "actualizado": "2026-12-11",
-  "perfumes": [
-    {
-      "id": "dior-sauvage",
-      "dueno": "david",
-      "nombre": "Sauvage",
-      "marca": "Dior",
-      "anio": 2015,
-      "concentracion": "Eau de Toilette",
-      "fragranticaId": 31861,
-      "url": "https://www.fragrantica.es/perfume/Dior/Sauvage-31861.html",
-      "acordes": [
-        ["fresco especiado", 100], ["ámbar", 58], ["cítrico", 56], ["aromático", 48],
-        ["almizclado", 39], ["amaderado", 35], ["lavanda", 24], ["herbal", 22]
-      ],
-      "notas": {
-        "salida": ["Bergamota de Calabria", "Pimienta"],
-        "corazon": ["Pimienta de Sichuan", "Lavanda", "Pimienta rosa", "Vetiver", "Pachulí", "Geranio", "Elemí"],
-        "fondo": ["Ambroxan", "Cedro", "Láudano"]
-      }
-    },
-    {
-      "id": "chanel-bleu-edp",
-      "dueno": "david",
-      "nombre": "Bleu de Chanel",
-      "marca": "Chanel",
-      "anio": 2014,
-      "concentracion": "Eau de Parfum",
-      "fragranticaId": 25967,
-      "url": "https://www.fragrantica.es/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
-      "acordes": [
-        ["cítrico", 100], ["ámbar", 84], ["amaderado", 64], ["fresco especiado", 58],
-        ["aromático", 45], ["cálido especiado", 31], ["fresco", 29], ["ahumado", 29]
-      ],
-      "notas": {
-        "salida": ["Pomelo", "Limón", "Menta", "Bergamota", "Pimienta rosa", "Aldehídos", "Cilantro"],
-        "corazon": ["Jengibre", "Nuez moscada", "Jazmín", "Melón"],
-        "fondo": ["Incienso", "Ámbar", "Cedro", "Sándalo", "Amberwood", "Pachulí", "Láudano"]
-      }
-    },
-    {
-      "id": "armani-adg-profumo",
-      "dueno": "david",
-      "nombre": "Acqua di Giò Profumo",
-      "marca": "Giorgio Armani",
-      "anio": 2015,
-      "concentracion": "Parfum",
-      "fragranticaId": 29727,
-      "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profumo-29727.html",
-      "acordes": [
-        ["aromático", 100], ["marino", 58], ["fresco especiado", 56], ["ámbar", 45],
-        ["amaderado", 41], ["ahumado", 40], ["cálido especiado", 39], ["cítrico", 39]
-      ],
-      "notas": {
-        "salida": ["Notas marinas", "Bergamota"],
-        "corazon": ["Romero", "Salvia", "Geranio"],
-        "fondo": ["Incienso", "Pachulí"]
-      }
-    },
-    {
-      "id": "dg-light-blue",
-      "dueno": "cecilia",
-      "nombre": "Light Blue",
-      "marca": "Dolce & Gabbana",
-      "anio": 2001,
-      "concentracion": "Eau de Toilette",
-      "fragranticaId": 485,
-      "url": "https://www.fragrantica.es/perfume/Dolce-Gabbana/Light-Blue-485.html",
-      "acordes": [
-        ["cítrico", 100], ["amaderado", 63], ["fresco", 47], ["afrutado", 41],
-        ["aromático", 34], ["almizclado", 28], ["atalcado", 24], ["verde", 20]
-      ],
-      "notas": {
-        "salida": ["Limón siciliano", "Manzana", "Cedro", "Campanilla"],
-        "corazon": ["Bambú", "Jazmín", "Rosa blanca"],
-        "fondo": ["Cedro", "Almizcle", "Ámbar"]
-      }
-    },
-    {
-      "id": "lancome-la-vie-est-belle",
-      "dueno": "cecilia",
-      "nombre": "La Vie Est Belle",
-      "marca": "Lancôme",
-      "anio": 2012,
-      "concentracion": "Eau de Parfum",
-      "fragranticaId": 14982,
-      "url": "https://www.fragrantica.es/perfume/Lancome/La-Vie-Est-Belle-14982.html",
-      "acordes": [
-        ["dulce", 100], ["vainilla", 88], ["afrutado", 76], ["pachulí", 66],
-        ["amaderado", 56], ["floral blanco", 48], ["atalcado", 40], ["iris", 34]
-      ],
-      "notas": {
-        "salida": ["Grosella negra", "Pera"],
-        "corazon": ["Iris", "Jazmín", "Azahar"],
-        "fondo": ["Praliné", "Vainilla", "Pachulí", "Haba tonka"]
-      }
-    },
-    {
-      "id": "ch-good-girl",
-      "dueno": "cecilia",
-      "nombre": "Good Girl",
-      "marca": "Carolina Herrera",
-      "anio": 2016,
-      "concentracion": "Eau de Parfum",
-      "fragranticaId": 39681,
-      "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-39681.html",
-      "acordes": [
-        ["dulce", 100], ["floral blanco", 90], ["vainilla", 80], ["cálido especiado", 70],
-        ["ámbar", 62], ["cacao", 54], ["amaderado", 46], ["nardo", 38]
-      ],
-      "notas": {
-        "salida": ["Almendra", "Café", "Bergamota", "Limón"],
-        "corazon": ["Nardo", "Jazmín sambac", "Azahar", "Rosa búlgara", "Lirio"],
-        "fondo": ["Haba tonka", "Cacao", "Vainilla", "Praliné", "Sándalo", "Almizcle", "Ámbar", "Cachemira", "Pachulí", "Canela", "Cedro"]
-      }
-    }
-  ]
+ "actualizado": "2026-12-11",
+ "perfumes": [
+  {
+   "id": "dior-sauvage",
+   "dueno": "david",
+   "nombre": "Sauvage",
+   "marca": "Dior",
+   "anio": 2015,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 31861,
+   "url": "https://www.fragrantica.es/perfume/Dior/Sauvage-31861.html",
+   "acordes": [
+    [
+     "fresco especiado",
+     100
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "cítrico",
+     56
+    ],
+    [
+     "aromático",
+     48
+    ],
+    [
+     "almizclado",
+     39
+    ],
+    [
+     "amaderado",
+     35
+    ],
+    [
+     "lavanda",
+     24
+    ],
+    [
+     "herbal",
+     22
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota de Calabria",
+     "Pimienta"
+    ],
+    "corazon": [
+     "Pimienta de Sichuan",
+     "Lavanda",
+     "Pimienta rosa",
+     "Vetiver",
+     "Pachulí",
+     "Geranio",
+     "Elemí"
+    ],
+    "fondo": [
+     "Ambroxan",
+     "Cedro",
+     "Láudano"
+    ]
+   },
+   "ejemplo": true
+  },
+  {
+   "id": "chanel-bleu-edp",
+   "dueno": "david",
+   "nombre": "Bleu de Chanel",
+   "marca": "Chanel",
+   "anio": 2014,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 25967,
+   "url": "https://www.fragrantica.es/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "ámbar",
+     84
+    ],
+    [
+     "amaderado",
+     64
+    ],
+    [
+     "fresco especiado",
+     58
+    ],
+    [
+     "aromático",
+     45
+    ],
+    [
+     "cálido especiado",
+     31
+    ],
+    [
+     "fresco",
+     29
+    ],
+    [
+     "ahumado",
+     29
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pomelo",
+     "Limón",
+     "Menta",
+     "Bergamota",
+     "Pimienta rosa",
+     "Aldehídos",
+     "Cilantro"
+    ],
+    "corazon": [
+     "Jengibre",
+     "Nuez moscada",
+     "Jazmín",
+     "Melón"
+    ],
+    "fondo": [
+     "Incienso",
+     "Ámbar",
+     "Cedro",
+     "Sándalo",
+     "Amberwood",
+     "Pachulí",
+     "Láudano"
+    ]
+   },
+   "ejemplo": true
+  },
+  {
+   "id": "armani-adg-profumo",
+   "dueno": "david",
+   "nombre": "Acqua di Giò Profumo",
+   "marca": "Giorgio Armani",
+   "anio": 2015,
+   "concentracion": "Parfum",
+   "fragranticaId": 29727,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profumo-29727.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "marino",
+     58
+    ],
+    [
+     "fresco especiado",
+     56
+    ],
+    [
+     "ámbar",
+     45
+    ],
+    [
+     "amaderado",
+     41
+    ],
+    [
+     "ahumado",
+     40
+    ],
+    [
+     "cálido especiado",
+     39
+    ],
+    [
+     "cítrico",
+     39
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Notas marinas",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Romero",
+     "Salvia",
+     "Geranio"
+    ],
+    "fondo": [
+     "Incienso",
+     "Pachulí"
+    ]
+   },
+   "ejemplo": true
+  },
+  {
+   "id": "jpg-divine",
+   "dueno": "cecilia",
+   "nombre": "Divine",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 83889,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Gaultier-Divine-83889.html",
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "acuático",
+     76
+    ],
+    [
+     "marino",
+     66
+    ],
+    [
+     "aromático",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "floral amarillo",
+     42
+    ],
+    [
+     "salado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Calypsone",
+     "Bergamota",
+     "Bayas rojas"
+    ],
+    "corazon": [
+     "Azucena",
+     "Ylang-ylang",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Merengue",
+     "Almizcle",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "jpg-la-belle",
+   "dueno": "cecilia",
+   "nombre": "La Belle",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2019,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 55786,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/La-Belle-55786.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "dulce",
+     73
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "acuático",
+     41
+    ],
+    [
+     "aromático",
+     37
+    ],
+    [
+     "ámbar",
+     37
+    ],
+    [
+     "amaderado",
+     33
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pera",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Notas florales",
+     "Cuero"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Vetiver",
+     "Ámbar",
+     "Almizcle"
+    ]
+   }
+  },
+  {
+   "id": "ysl-libre-edp",
+   "dueno": "cecilia",
+   "nombre": "Libre",
+   "marca": "Yves Saint Laurent",
+   "anio": 2019,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 56077,
+   "url": "https://www.fragrantica.es/perfume/Yves-Saint-Laurent/Libre-56077.html",
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "cítrico",
+     73
+    ],
+    [
+     "lavanda",
+     65
+    ],
+    [
+     "vainilla",
+     49
+    ],
+    [
+     "aromático",
+     39
+    ],
+    [
+     "dulce",
+     36
+    ],
+    [
+     "atalcado",
+     33
+    ],
+    [
+     "animálico",
+     32
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Mandarina",
+     "Grosella negra",
+     "Petitgrain"
+    ],
+    "corazon": [
+     "Lavanda",
+     "Azahar",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Vainilla de Madagascar",
+     "Almizcle",
+     "Cedro",
+     "Ámbar gris"
+    ]
+   }
+  },
+  {
+   "id": "dg-light-blue",
+   "dueno": "cecilia",
+   "nombre": "Light Blue",
+   "marca": "Dolce & Gabbana",
+   "anio": 2001,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 485,
+   "url": "https://www.fragrantica.es/perfume/Dolce-Gabbana/Light-Blue-485.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "amaderado",
+     63
+    ],
+    [
+     "fresco",
+     47
+    ],
+    [
+     "afrutado",
+     41
+    ],
+    [
+     "aromático",
+     34
+    ],
+    [
+     "almizclado",
+     28
+    ],
+    [
+     "atalcado",
+     24
+    ],
+    [
+     "verde",
+     20
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón siciliano",
+     "Manzana",
+     "Cedro",
+     "Campanilla"
+    ],
+    "corazon": [
+     "Bambú",
+     "Jazmín",
+     "Rosa blanca"
+    ],
+    "fondo": [
+     "Cedro",
+     "Almizcle",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "dg-devotion",
+   "dueno": "cecilia",
+   "nombre": "Devotion",
+   "marca": "Dolce & Gabbana",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 84951,
+   "url": "https://www.fragrantica.es/perfume/Dolce-Gabbana/Devotion-84951.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "dulce",
+     89
+    ],
+    [
+     "floral blanco",
+     51
+    ],
+    [
+     "lactónico",
+     31
+    ],
+    [
+     "ron",
+     31
+    ],
+    [
+     "atalcado",
+     30
+    ],
+    [
+     "cítrico",
+     25
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón confitado"
+    ],
+    "corazon": [
+     "Panacota",
+     "Azahar",
+     "Ron"
+    ],
+    "fondo": [
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "burberry-goddess",
+   "dueno": "cecilia",
+   "nombre": "Goddess",
+   "marca": "Burberry",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 83483,
+   "url": "https://www.fragrantica.es/perfume/Burberry/Goddess-83483.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "lavanda",
+     41
+    ],
+    [
+     "fresco especiado",
+     29
+    ],
+    [
+     "cacao",
+     23
+    ],
+    [
+     "dulce",
+     19
+    ],
+    [
+     "atalcado",
+     19
+    ],
+    [
+     "aromático",
+     16
+    ],
+    [
+     "cálido especiado",
+     14
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Vainilla",
+     "Lavanda",
+     "Cacao",
+     "Jengibre"
+    ],
+    "corazon": [
+     "Caviar de vainilla"
+    ],
+    "fondo": [
+     "Absoluto de vainilla"
+    ]
+   }
+  },
+  {
+   "id": "rabanne-fame",
+   "dueno": "cecilia",
+   "nombre": "Fame",
+   "marca": "Rabanne",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 74962,
+   "url": "https://www.fragrantica.es/perfume/Rabanne/Fame-74962.html",
+   "acordes": [
+    [
+     "tropical",
+     100
+    ],
+    [
+     "afrutado",
+     80
+    ],
+    [
+     "vainilla",
+     79
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "amaderado",
+     59
+    ],
+    [
+     "floral blanco",
+     50
+    ],
+    [
+     "atalcado",
+     47
+    ],
+    [
+     "terpénico",
+     30
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Mango",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Jazmín",
+     "Olíbano"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Sándalo"
+    ]
+   }
+  },
+  {
+   "id": "rabanne-fame-intense",
+   "dueno": "cecilia",
+   "nombre": "Fame Intense",
+   "marca": "Rabanne",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum Intense",
+   "fragranticaId": 89716,
+   "url": "https://www.fragrantica.es/perfume/Rabanne/Fame-Intense-89716.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "floral blanco",
+     88
+    ],
+    [
+     "atalcado",
+     76
+    ],
+    [
+     "cálido especiado",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "ahumado",
+     50
+    ],
+    [
+     "balsámico",
+     42
+    ],
+    [
+     "almizclado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Agua de coco",
+     "Pimienta rosa",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Jazmín",
+     "Incienso",
+     "Ylang-ylang"
+    ],
+    "fondo": [
+     "Sándalo",
+     "Almizcle",
+     "Cedro de Virginia"
+    ]
+   }
+  },
+  {
+   "id": "rabanne-fame-in-love",
+   "dueno": "cecilia",
+   "nombre": "Fame in Love",
+   "marca": "Rabanne",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum Intense",
+   "fragranticaId": 120952,
+   "url": "https://www.fragrantica.es/perfume/Rabanne/Fame-in-Love-120952.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "vainilla",
+     76
+    ],
+    [
+     "mineral",
+     66
+    ],
+    [
+     "cítrico",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Fresa",
+     "Mandarina verde",
+     "Albahaca"
+    ],
+    "corazon": [
+     "Jazmín",
+     "Raíz de lirio",
+     "Incienso"
+    ],
+    "fondo": [
+     "Absoluto de vainilla",
+     "Notas minerales",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "gucci-guilty-elixir-femme",
+   "dueno": "cecilia",
+   "nombre": "Guilty Elixir de Parfum",
+   "marca": "Gucci",
+   "anio": 2023,
+   "concentracion": "Elixir de Parfum",
+   "fragranticaId": 84546,
+   "url": "https://www.fragrantica.es/perfume/Gucci/Gucci-Guilty-Elixir-de-Parfum-pour-Femme-84546.html",
+   "acordes": [
+    [
+     "floral",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "atalcado",
+     76
+    ],
+    [
+     "violeta",
+     66
+    ],
+    [
+     "dulce",
+     58
+    ],
+    [
+     "cítrico",
+     50
+    ],
+    [
+     "pachulí",
+     42
+    ],
+    [
+     "fresco",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Violeta",
+     "Mandora",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Glicinia",
+     "Rosa",
+     "Osmanto"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Vainilla",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "moschino-toy-2",
+   "dueno": "cecilia",
+   "nombre": "Toy 2",
+   "marca": "Moschino",
+   "anio": 2018,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 51589,
+   "url": "https://www.fragrantica.es/perfume/Moschino/Toy-2-51589.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "floral",
+     61
+    ],
+    [
+     "fresco",
+     54
+    ],
+    [
+     "cítrico",
+     44
+    ],
+    [
+     "almizclado",
+     43
+    ],
+    [
+     "dulce",
+     41
+    ],
+    [
+     "atalcado",
+     28
+    ],
+    [
+     "verde",
+     28
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Manzana",
+     "Mandarina",
+     "Magnolia"
+    ],
+    "corazon": [
+     "Grosella blanca",
+     "Peonía",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Sándalo",
+     "Amberwood"
+    ]
+   }
+  },
+  {
+   "id": "lancome-la-vie-est-belle",
+   "dueno": "cecilia",
+   "nombre": "La Vie Est Belle",
+   "marca": "Lancôme",
+   "anio": 2012,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 14982,
+   "url": "https://www.fragrantica.es/perfume/Lancome/La-Vie-Est-Belle-14982.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "pachulí",
+     66
+    ],
+    [
+     "amaderado",
+     56
+    ],
+    [
+     "floral blanco",
+     48
+    ],
+    [
+     "atalcado",
+     40
+    ],
+    [
+     "iris",
+     34
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Grosella negra",
+     "Pera"
+    ],
+    "corazon": [
+     "Iris",
+     "Jazmín",
+     "Azahar"
+    ],
+    "fondo": [
+     "Praliné",
+     "Vainilla",
+     "Pachulí",
+     "Haba tonka"
+    ]
+   }
+  },
+  {
+   "id": "ch-good-girl",
+   "dueno": "cecilia",
+   "nombre": "Good Girl",
+   "marca": "Carolina Herrera",
+   "anio": 2016,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 39681,
+   "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-39681.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "floral blanco",
+     90
+    ],
+    [
+     "vainilla",
+     80
+    ],
+    [
+     "cálido especiado",
+     70
+    ],
+    [
+     "ámbar",
+     62
+    ],
+    [
+     "cacao",
+     54
+    ],
+    [
+     "amaderado",
+     46
+    ],
+    [
+     "nardo",
+     38
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Almendra",
+     "Café",
+     "Bergamota",
+     "Limón"
+    ],
+    "corazon": [
+     "Nardo",
+     "Jazmín sambac",
+     "Azahar",
+     "Rosa búlgara",
+     "Lirio"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Cacao",
+     "Vainilla",
+     "Praliné",
+     "Sándalo",
+     "Almizcle",
+     "Ámbar",
+     "Cachemira",
+     "Pachulí",
+     "Canela",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "armani-my-way",
+   "dueno": "cecilia",
+   "nombre": "My Way",
+   "marca": "Giorgio Armani",
+   "anio": 2020,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 62036,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/My-Way-62036.html",
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "nardo",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "animálico",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Azahar",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Nardo",
+     "Jazmín de la India"
+    ],
+    "fondo": [
+     "Vainilla de Madagascar",
+     "Almizcle blanco",
+     "Cedro de Virginia"
+    ]
+   }
+  },
+  {
+   "id": "armani-power-of-you",
+   "dueno": "cecilia",
+   "nombre": "Power of You",
+   "marca": "Giorgio Armani",
+   "anio": 2026,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 121870,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Power-Of-You-121870.html",
+   "acordes": [
+    [
+     "tropical",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "afrutado",
+     66
+    ],
+    [
+     "cítrico",
+     58
+    ],
+    [
+     "fresco",
+     50
+    ],
+    [
+     "floral",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Maracuyá",
+     "Naranja amarga",
+     "Limón"
+    ],
+    "corazon": [
+     "Frangipani",
+     "Notas solares"
+    ],
+    "fondo": [
+     "Vainilla de Madagascar",
+     "Benjuí",
+     "Láudano"
+    ]
+   }
+  },
+  {
+   "id": "dior-jadore-edt",
+   "dueno": "cecilia",
+   "nombre": "J'adore",
+   "marca": "Dior",
+   "anio": 2016,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 36495,
+   "url": "https://www.fragrantica.es/perfume/Dior/J-adore-Lumiere-Eau-de-Toilette-36495.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "floral",
+     88
+    ],
+    [
+     "rosa",
+     76
+    ],
+    [
+     "floral blanco",
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja sanguina",
+     "Limón"
+    ],
+    "corazon": [
+     "Magnolia",
+     "Neroli",
+     "Rosa de Damasco"
+    ],
+    "fondo": [
+     "Sándalo",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "dior-miss-dior-edp",
+   "dueno": "cecilia",
+   "nombre": "Miss Dior",
+   "marca": "Dior",
+   "anio": 2021,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 68905,
+   "url": "https://www.fragrantica.es/perfume/Dior/Miss-Dior-Eau-de-Parfum-2021-68905.html",
+   "acordes": [
+    [
+     "atalcado",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "rosa",
+     76
+    ],
+    [
+     "floral",
+     66
+    ],
+    [
+     "afrutado",
+     58
+    ],
+    [
+     "dulce",
+     50
+    ],
+    [
+     "fresco",
+     42
+    ],
+    [
+     "iris",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Iris",
+     "Peonía",
+     "Muguete"
+    ],
+    "corazon": [
+     "Rosa",
+     "Damasco",
+     "Durazno"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Almizcle",
+     "Haba tonka",
+     "Sándalo",
+     "Benjuí"
+    ]
+   }
+  },
+  {
+   "id": "nr-for-her",
+   "dueno": "cecilia",
+   "nombre": "For Her",
+   "marca": "Narciso Rodriguez",
+   "anio": 2003,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 209,
+   "url": "https://www.fragrantica.es/perfume/Narciso-Rodriguez/Narciso-Rodriguez-For-Her-209.html",
+   "acordes": [
+    [
+     "almizclado",
+     100
+    ],
+    [
+     "atalcado",
+     63
+    ],
+    [
+     "floral blanco",
+     56
+    ],
+    [
+     "cítrico",
+     52
+    ],
+    [
+     "floral",
+     50
+    ],
+    [
+     "afrutado",
+     42
+    ],
+    [
+     "amaderado",
+     37
+    ],
+    [
+     "ámbar",
+     33
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Azahar africano",
+     "Osmanto",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Almizcle",
+     "Ámbar"
+    ],
+    "fondo": [
+     "Vetiver",
+     "Pachulí",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "armani-adg-intense",
+   "dueno": "cecilia",
+   "nombre": "Acqua di Gioia Intense",
+   "marca": "Giorgio Armani",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum Intense",
+   "fragranticaId": 90952,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gioia-Intense-90952.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "fresco",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "floral blanco",
+     66
+    ],
+    [
+     "almizclado",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "rosa",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Cítricos",
+     "Frutas rojas"
+    ],
+    "corazon": [
+     "Jazmín",
+     "Rosa de Damasco"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Notas amaderadas"
+    ]
+   }
+  },
+  {
+   "id": "versace-bright-crystal",
+   "dueno": "cecilia",
+   "nombre": "Bright Crystal",
+   "marca": "Versace",
+   "anio": 2006,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 632,
+   "url": "https://www.fragrantica.es/perfume/Versace/Bright-Crystal-632.html",
+   "acordes": [
+    [
+     "floral",
+     100
+    ],
+    [
+     "fresco",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "amaderado",
+     66
+    ],
+    [
+     "rosa",
+     58
+    ],
+    [
+     "fresco especiado",
+     50
+    ],
+    [
+     "acuático",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Yuzu",
+     "Granada",
+     "Hielo"
+    ],
+    "corazon": [
+     "Peonía",
+     "Flor de loto",
+     "Magnolia"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Caoba",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "shl-pink-boa",
+   "dueno": "cecilia",
+   "nombre": "Pink Boa",
+   "marca": "Stéphane Humbert Lucas 777",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 75021,
+   "url": "https://www.fragrantica.es/perfume/Stephane-Humbert-Lucas-777/Pink-Boa-75021.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "vodka",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Grosella negra",
+     "Zarzamora",
+     "Romero",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Frambuesa",
+     "Vodka",
+     "Albahaca",
+     "Muguete"
+    ],
+    "fondo": [
+     "Fresa",
+     "Almizcle",
+     "Durazno",
+     "Sándalo",
+     "Ámbar",
+     "Pachulí",
+     "Incienso"
+    ]
+   }
+  },
+  {
+   "id": "xerjoff-erba-pura",
+   "dueno": "cecilia",
+   "nombre": "Erba Pura",
+   "marca": "Xerjoff",
+   "anio": 2019,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 55157,
+   "url": "https://www.fragrantica.es/perfume/Xerjoff/Erba-Pura-55157.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "almizclado",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "vainilla",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja siciliana",
+     "Bergamota de Calabria",
+     "Limón siciliano"
+    ],
+    "corazon": [
+     "Frutas"
+    ],
+    "fondo": [
+     "Almizcle blanco",
+     "Vainilla de Madagascar",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "vs-hardcore-rose",
+   "dueno": "cecilia",
+   "nombre": "Hardcore Rose",
+   "marca": "Victoria's Secret",
+   "anio": 2019,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 55654,
+   "url": "https://www.fragrantica.es/perfume/Victoria-s-Secret/Hardcore-Rose-55654.html",
+   "acordes": [
+    [
+     "rosa",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "floral",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Ciruela"
+    ],
+    "corazon": [
+     "Rosa negra"
+    ],
+    "fondo": [
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "afnan-9am-femme",
+   "dueno": "cecilia",
+   "nombre": "9am pour Femme",
+   "marca": "Afnan",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 78541,
+   "url": "https://www.fragrantica.es/perfume/Afnan/9am-pour-Femme-78541.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "almizclado",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pomelo",
+     "Mandarina",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Frambuesa",
+     "Grosella negra"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Ámbar",
+     "Naranja"
+    ]
+   }
+  },
+  {
+   "id": "armaf-cdn-woman",
+   "dueno": "cecilia",
+   "nombre": "Club de Nuit Woman",
+   "marca": "Armaf",
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 27655,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Club-de-Nuit-Woman-27655.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "pachulí",
+     88
+    ],
+    [
+     "rosa",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "terroso",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja",
+     "Bergamota",
+     "Pomelo",
+     "Durazno"
+    ],
+    "corazon": [
+     "Rosa",
+     "Jazmín",
+     "Geranio",
+     "Lichi"
+    ],
+    "fondo": [
+     "Pachulí",
+     "Almizcle",
+     "Vainilla",
+     "Vetiver"
+    ]
+   }
+  },
+  {
+   "id": "armaf-tag-her-colorata",
+   "dueno": "cecilia",
+   "nombre": "Tag Her Donna Colorata",
+   "marca": "Armaf",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 90408,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Tag-Her-Donna-Colorata-90408.html",
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "vainilla",
+     66
+    ],
+    [
+     "animálico",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "amaderado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Petitgrain",
+     "Grosella negra",
+     "Mandarina"
+    ],
+    "corazon": [
+     "Azahar",
+     "Jazmín",
+     "Lavanda"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Ámbar gris",
+     "Almizcle",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-diva",
+   "dueno": "cecilia",
+   "nombre": "Hawas Diva",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 113190,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Diva-113190.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "ámbar",
+     76
+    ],
+    [
+     "dulce",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "rosa",
+     50
+    ],
+    [
+     "almizclado",
+     42
+    ],
+    [
+     "verde",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Frutas rojas",
+     "Ruibarbo",
+     "Lichi"
+    ],
+    "corazon": [
+     "Rosa",
+     "Incienso",
+     "Cedro"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Almizcle",
+     "Ámbar gris"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-delilah",
+   "dueno": "cecilia",
+   "nombre": "Delilah",
+   "marca": "Maison Alhambra",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 90273,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Delilah-90273.html",
+   "acordes": [
+    [
+     "rosa",
+     100
+    ],
+    [
+     "floral",
+     64
+    ],
+    [
+     "afrutado",
+     59
+    ],
+    [
+     "almizclado",
+     52
+    ],
+    [
+     "fresco",
+     47
+    ],
+    [
+     "atalcado",
+     40
+    ],
+    [
+     "verde",
+     36
+    ],
+    [
+     "aromático",
+     30
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Ruibarbo",
+     "Lichi",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Rosa turca",
+     "Peonía",
+     "Azucena"
+    ],
+    "fondo": [
+     "Almizcle blanco",
+     "Cashmeran",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "millanel-girl-suprema-263",
+   "dueno": "cecilia",
+   "nombre": "Girl Suprema N°263",
+   "marca": "Millanel",
+   "concentracion": "Eau de Parfum",
+   "acordes": [],
+   "notas": {},
+   "pendiente": true
+  }
+ ]
 }
