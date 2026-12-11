@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Perfumería">
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -88,24 +88,17 @@
             <span class="mini-seg__pill" aria-hidden="true"></span>
           </div>
         </div>
-        <div class="chips chips--oc" id="ocasion" role="radiogroup" aria-label="Ocasión">
-          <button class="chip" role="radio" aria-checked="true" data-o="todas">Cualquier ocasión</button>
-          <button class="chip" role="radio" aria-checked="false" data-o="trabajo">Trabajo</button>
-          <button class="chip" role="radio" aria-checked="false" data-o="cita">Cita</button>
-          <button class="chip" role="radio" aria-checked="false" data-o="salida">Salida</button>
-        </div>
         <div class="recs__list" id="recs"></div>
-        <button class="wheel-cta" id="open-wheel">
-          <svg class="wheel-cta__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
-          <span><b>Girar la ruleta</b><small>Que la suerte elija el perfume</small></span>
-          <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
-        </button>
       </div>
     </section>
 
     <section class="collection" id="coleccion" aria-labelledby="col-title">
       <div class="collection__head">
-        <h2 class="section-title" id="col-title">Colección</h2>
+        <h2 class="section-title section-title--big" id="col-title">Colección</h2>
+        <button class="wheel-pill" id="open-wheel" aria-label="Girar la ruleta">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2" stroke="currentColor" stroke-width="1.6" opacity=".6"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/></svg>
+          Ruleta
+        </button>
         <div class="viewtoggle" role="radiogroup" aria-label="Forma de ver">
           <button role="radio" aria-checked="true" data-view="carrusel" aria-label="Carrusel"><svg class="ic"><use href="#i-carousel"/></svg></button>
           <button role="radio" aria-checked="false" data-view="cuadricula" aria-label="Cuadrícula"><svg class="ic"><use href="#i-grid"/></svg></button>
@@ -180,6 +173,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=10"></script>
 </body>
 </html>

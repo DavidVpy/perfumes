@@ -102,10 +102,10 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 /* ---------- Estado ---------- */
 const state = {
   base: [], locales: [], ejemplo: false,
-  owner: localStorage.getItem(LS.owner) === "cecilia" ? "cecilia" : "todos",  // al abrir: Todos o Cecilia
+  owner: "todos",  // al abrir: siempre Todos, en orden alfabético
   view: localStorage.getItem(LS.view) || "carrusel",
   filtro: "todos", q: "",
-  weather: null, recIdx: { david: 0, cecilia: 0 }, recStart: { david: Math.random(), cecilia: Math.random() }, momento: "ahora", ocasion: "todas",
+  weather: null, recIdx: { david: 0, cecilia: 0 }, recStart: { david: Math.random(), cecilia: Math.random() }, momento: "ahora", ocasion: "todas", recOpen: null,
 };
 try { state.locales = JSON.parse(localStorage.getItem(LS.locales) || "[]"); } catch { state.locales = []; }
 const all = () => [...state.base, ...state.locales];
@@ -449,9 +449,10 @@ function recPick(o) {
   return { top, main, alts };
 }
 function renderRecs(swapOwner) {
-  const owners = state.owner === "todos" ? ["david", "cecilia"] : [state.owner];
+  const owners = state.owner === "todos" ? ["cecilia", "david"] : [state.owner];
   const box = $("#recs");
   box.classList.toggle("two", owners.length === 2);
+  box.classList.toggle("has-open", !!state.recOpen);
   box.innerHTML = owners.map((o) => {
     let pick = recPick(o);
     if (state.weather && !state.recChecked?.[o]) {         // primera vez en esta apertura: no repetir la anterior
@@ -462,22 +463,32 @@ function renderRecs(swapOwner) {
     const { top, main: p, alts } = pick;
     if (p && state.weather) { try { localStorage.setItem("pf.last." + o, p.id); } catch {} }
     const color = `--who:var(--${o})`;
-    if (!p) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why">Todavía no hay perfumes cargados.</p></div></div>`;
-    return `<article class="rec ${swapOwner === o ? "swap" : ""}" style="${color}">
-      <div class="rec__img">${imgHTML(p, true)}</div>
-      <div class="rec__body">
-        <span class="rec__who">Para ${OWNERS[o]}</span>
-        <h3 class="rec__name">${esc(p.nombre)}</h3>
-        <p class="rec__brand">${esc(p.marca)}</p>
+    if (!p) return `<div class="rec rec--empty" style="${color}"><span class="rec__who">${OWNERS[o]}</span><p class="rec__why">Todavía no hay perfumes cargados.</p></div>`;
+    const open = state.recOpen === o;
+    return `<article class="rec ${open ? "open" : ""} ${swapOwner === o ? "swap" : ""}" style="${color}">
+      <button class="rec__top" data-toggle="${o}" aria-expanded="${open}">
+        <span class="rec__img">${imgHTML(p, true)}</span>
+        <span class="rec__head">
+          <span class="rec__who">${OWNERS[o]}</span>
+          <span class="rec__name">${esc(p.nombre)}</span>
+          <span class="rec__brand">${esc(p.marca)}</span>
+        </span>
+        <svg class="ic rec__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      ${open ? `<div class="rec__more">
         <p class="rec__why">${esc(porQue(p))}</p>
         <div class="rec__actions">
           <button class="pill pill--tint" data-open="${esc(p.id)}">Ver ficha</button>
-          ${top.length > 1 ? `<button class="pill pill--gray pill--icon" data-next="${o}" aria-label="Otra opción para ${OWNERS[o]}">${icon("i-refresh")}</button>` : ""}
+          ${top.length > 1 ? `<button class="pill pill--gray" data-next="${o}">${icon("i-refresh")} Otra</button>` : ""}
         </div>
-      </div>
-      ${alts.length ? `<div class="rec__alts">
-        <span class="rec__alts-label">También van bien</span>
-        <div class="rec__alts-list">${alts.map((a) => `<button class="alt" data-open="${esc(a.id)}"><span class="alt__img">${imgHTML(a)}</span><span class="alt__txt"><b>${esc(a.nombre)}</b><small>${esc(a.marca)}</small></span></button>`).join("")}</div>
+        <div class="chips chips--oc" role="radiogroup" aria-label="Ocasión">
+          ${[["todas", "Cualquier ocasión"], ["trabajo", "Trabajo"], ["cita", "Cita"], ["salida", "Salida"]].map(([k, l]) =>
+            `<button class="chip" role="radio" aria-checked="${state.ocasion === k}" data-o="${k}">${l}</button>`).join("")}
+        </div>
+        ${alts.length ? `<div class="rec__alts">
+          <span class="rec__alts-label">También van bien</span>
+          <div class="rec__alts-list">${alts.map((a) => `<button class="alt" data-open="${esc(a.id)}"><span class="alt__img">${imgHTML(a)}</span><span class="alt__txt"><b>${esc(a.nombre)}</b><small>${esc(a.marca)}</small></span></button>`).join("")}</div>
+        </div>` : ""}
       </div>` : ""}
     </article>`;
   }).join("");
@@ -500,7 +511,7 @@ function openWheel() {
         <svg class="wh__wheel" id="wh-wheel" viewBox="-150 -150 300 300" role="img" aria-label="Ruleta de perfumes"></svg>
         <button class="wh__hub" id="wh-spin" aria-label="Girar">Girar</button>
       </div>
-      <div class="wh__result" id="wh-result" aria-live="polite"></div>
+      <div class="wh__result" id="wh-result" aria-live="polite"><p class="wh__hint">Tocá «Girar» en el centro</p></div>
     </div>`;
   wheelRot = 0; buildWheel(pool);
   $("#wh-spin").addEventListener("click", () => spinWheel(pool));
@@ -530,13 +541,13 @@ function buildWheel(pool) {
 function spinWheel(pool) {
   if (wheelBusy) return;
   const svg = $("#wh-wheel");
-  if (svg.dataset.spun) { buildWheel(pool); wheelRot = 0; void svg.getBoundingClientRect(); }
+  if (svg.dataset.spun) return;
   const picks = svg._picks, n = picks.length, seg = 360 / n;
   const win = Math.floor(Math.random() * n);
   const jitter = (Math.random() - 0.5) * seg * 0.7;
   const target = 360 * (6 + Math.floor(Math.random() * 3)) + (360 - (win * seg + seg / 2)) + jitter;
   wheelBusy = true; svg.dataset.spun = "1";
-  $("#wh-result").innerHTML = ""; $("#wh-spin").textContent = "…";
+  $("#wh-result").innerHTML = `<p class="wh__hint">Girando…</p>`; $("#wh-spin").disabled = true;
   const dur = reduceMotion ? 10 : 4800;
   svg.style.transition = `transform ${dur}ms cubic-bezier(.12, .66, .1, 1)`;
   requestAnimationFrame(() => { svg.style.transform = `rotate(${target}deg)`; });
@@ -554,20 +565,49 @@ function spinWheel(pool) {
   };
   if (!reduceMotion) requestAnimationFrame(tick);
   setTimeout(() => {
-    wheelBusy = false; $("#wh-spin").textContent = "Otra vez";
-    if (navigator.vibrate) navigator.vibrate([18, 40, 30]);
     const p = picks[win];
-    $("#wh-result").innerHTML = `
-      <div class="wh__card" style="--oc:var(--${esc(p.dueno)})">
-        <div class="wh__img">${imgHTML(p, true)}</div>
-        <div class="wh__txt">
-          <span class="wh__owner">${OWNERS[p.dueno] || ""}</span>
-          <b>${esc(p.nombre)}</b><small>${esc(p.marca)}</small>
-          <button class="pill pill--tint" data-wopen="${esc(p.id)}">Ver ficha</button>
-        </div>
-      </div>`;
-    wireImages($("#wh-result"));
+    if (navigator.vibrate) navigator.vibrate([18, 40, 30]);
+    const stage = $(".wh__stage");
+    stage.insertAdjacentHTML("beforeend", `<div class="wh__win" style="--tone:${acorde(p.acordes?.[0]?.[0]).c}"><div class="wh__win-img">${imgHTML(p, true)}</div></div>`);
+    wireImages(stage);
+    $("#wh-result").innerHTML = `<p class="wh__winner"><span>¡Salió!</span><b>${esc(p.nombre)}</b><small>${esc(p.marca)} · ${OWNERS[p.dueno] || ""}</small></p>`;
+    confetti($("#wheel"));
+    setTimeout(() => {
+      wheelBusy = false;
+      if (!$("#wheel").open) return;
+      closeSheet($("#wheel"));
+      setTimeout(() => openDetail(p.id), 320);
+    }, reduceMotion ? 1200 : 2600);
   }, dur + 60);
+}
+
+function confetti(host) {
+  if (reduceMotion) return;
+  const cv = document.createElement("canvas");
+  cv.className = "confetti"; host.appendChild(cv);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
+  const ctx = cv.getContext("2d");
+  const colors = ["#E0306A", "#0A84FF", "#F2C94C", "#34C759", "#AF52DE", "#FF9500", "#FFFFFF"];
+  const stage = host.querySelector(".wh__stage")?.getBoundingClientRect();
+  const cx = (stage ? stage.left + stage.width / 2 : innerWidth / 2) * dpr, cy = (stage ? stage.top + stage.height / 2 : innerHeight / 2) * dpr;
+  const parts = Array.from({ length: 170 }, () => {
+    const a = Math.random() * Math.PI * 2, v = (6 + Math.random() * 13) * dpr;
+    return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6 * dpr, w: (6 + Math.random() * 6) * dpr, h: (9 + Math.random() * 9) * dpr,
+      r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: colors[(Math.random() * colors.length) | 0], f: Math.random() * 6 };
+  });
+  const t0 = performance.now();
+  (function frame(t) {
+    const k = (t - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.38 * dpr; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.f += 0.15;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(Math.cos(p.f), 1);
+      ctx.globalAlpha = Math.max(0, 1 - Math.max(0, k - 1.6) / 0.9);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    }
+    if (k < 2.6) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
 }
 
 /* ---------- Agregar (solo en este dispositivo) ---------- */
@@ -629,6 +669,10 @@ function bind() {
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
   $("#recs").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-toggle]");
+    if (t) { state.recOpen = state.recOpen === t.dataset.toggle ? null : t.dataset.toggle; renderRecs(); return; }
+    const oc = e.target.closest("[data-o]");
+    if (oc) { state.ocasion = oc.dataset.o; state.recIdx = { david: 0, cecilia: 0 }; renderRecs(); return; }
     const o = e.target.closest("[data-open]"); if (o) return openDetail(o.dataset.open);
     const n = e.target.closest("[data-next]");
     if (n) { state.recIdx[n.dataset.next]++; renderRecs(n.dataset.next); }
@@ -639,12 +683,6 @@ function bind() {
     state.momento = b.dataset.m;
     $$("#momento button").forEach((x) => x.setAttribute("aria-checked", x === b));
     $("#momento").style.setProperty("--i", state.momento === "noche" ? 1 : 0);
-    state.recIdx = { david: 0, cecilia: 0 }; renderRecs();
-  });
-  $("#ocasion").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    state.ocasion = b.dataset.o;
-    $$("#ocasion button").forEach((x) => x.setAttribute("aria-checked", x === b));
     state.recIdx = { david: 0, cecilia: 0 }; renderRecs();
   });
   $("#open-wheel").addEventListener("click", openWheel);
@@ -711,6 +749,24 @@ function setupChrome() {
   }
 }
 
+/* Carrusel automático: si nadie toca la pantalla por 20 s, avanza solo */
+let idleT = 0, autoT = 0;
+function stopAuto() {
+  clearInterval(autoT); autoT = 0; clearTimeout(idleT);
+  idleT = setTimeout(startAuto, 20000);
+}
+function startAuto() {
+  if (reduceMotion || state.view !== "carrusel" || document.hidden || $("#detail").open || $("#wheel").open || $("#add").open) { stopAuto(); return; }
+  autoT = setInterval(() => {
+    const list = $("#list");
+    if (state.view !== "carrusel" || $("#detail").open || $("#wheel").open) return stopAuto();
+    if (list.scrollLeft + list.clientWidth >= list.scrollWidth - 8) list.scrollTo({ left: 0, behavior: "smooth" });
+    else step(1);
+  }, 3200);
+}
+["pointerdown", "touchstart", "wheel", "keydown"].forEach((ev) => addEventListener(ev, stopAuto, { passive: true }));
+document.addEventListener("visibilitychange", stopAuto);
+
 async function init() {
   try { setupChrome(); bind(); } catch (e) { console.error(e); }
   setView(state.view, false);
@@ -729,6 +785,7 @@ async function init() {
       : "Estos son perfumes de ejemplo. Cuando pases la lista de David y Cecilia, se reemplazan por los suyos.";
   }
   setOwner(state.owner, false);
+  stopAuto();
   loadWeather();
   setInterval(() => { if (document.visibilityState === "visible") loadWeather(); }, 15 * 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadWeather(); });
