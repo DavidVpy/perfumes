@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Perfumería">
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,18 +59,17 @@
 
   <main class="page">
     <div class="hero">
-      <div class="hero__row">
-        <div class="hero__text">
-          <p class="hero__date" id="today"></p>
-          <h1 class="hero__title" id="big-title">Perfumería</h1>
-        </div>
-        <button class="wx" id="weather" aria-live="polite" aria-label="Clima en Asunción. Tocá para actualizar">
-          <span class="wx__top"><svg class="ic wx__icon" id="w-icon"><use href="#i-cloud-sun"/></svg><span class="wx__temp"><span id="w-temp" class="skel">--</span>°</span></span>
-          <span class="wx__desc" id="w-desc"><span class="skel">Cargando</span></span>
-          <span class="wx__meta">Sens. <b id="w-feel">--</b> · Hum. <b id="w-hum">--</b></span>
-          <span class="sr"><span id="w-range"></span> <span id="w-wind"></span> <span id="w-time"></span></span>
-        </button>
-      </div>
+      <p class="hero__date" id="today"></p>
+      <h1 class="hero__title" id="big-title">Perfumería</h1>
+      <button class="wx" id="weather" aria-live="polite" aria-label="Clima en Asunción. Tocá para actualizar">
+        <svg class="ic wx__icon" id="w-icon"><use href="#i-cloud-sun"/></svg>
+        <span class="wx__temp"><span id="w-temp" class="skel">--</span>°</span>
+        <span class="wx__dot" aria-hidden="true"></span>
+        <span class="wx__desc" id="w-desc"><span class="skel">Cargando</span></span>
+        <span class="wx__dot wx__dot--2" aria-hidden="true"></span>
+        <span class="wx__meta">Sens. <b id="w-feel">--</b></span>
+        <span class="sr">Humedad <span id="w-hum"></span> <span id="w-range"></span> <span id="w-wind"></span> <span id="w-time"></span></span>
+      </button>
       <div class="seg" role="radiogroup" aria-label="Ver perfumes de">
         <button class="seg__btn" role="radio" aria-checked="true" data-owner="todos">Todos</button>
         <button class="seg__btn" role="radio" aria-checked="false" data-owner="david">David</button>
@@ -129,7 +128,7 @@
     </footer>
   </main>
 
-  <dialog class="sheet" id="detail" aria-labelledby="d-name">
+  <dialog class="sheet sheet--card" id="detail" aria-labelledby="d-name">
     <div class="sheet__panel" id="detail-body"></div>
   </dialog>
 
@@ -159,6 +158,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

@@ -230,6 +230,8 @@ function step(dir) {
 function openSheet(dlg) {
   dlg.classList.remove("closing");
   dlg.showModal();
+  const panel = dlg.querySelector(".sheet__panel");
+  panel.setAttribute("tabindex", "-1"); panel.focus({ preventScroll: true });
   requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("open")));
 }
 function closeSheet(dlg) {
@@ -244,53 +246,55 @@ function openDetail(id) {
   const pf = perfil(p);
   const has = !!p.acordes?.length;
   const topSeason = SEASONS.reduce((a, s) => (pf.temporadas[s.k] > pf.temporadas[a.k] ? s : a), SEASONS[0]);
+  const tone = acorde(p.acordes?.[0]?.[0]).c;
   const maxV = Math.max(1, ...(p.acordes || []).map((a) => a[1]));
-  const accords = (p.acordes || []).map(([a, v], n) =>
-    `<div class="accord" style="--c:${acorde(a).c};--v:${(v / maxV).toFixed(3)};--n:${n}"><span>${esc(a)}</span><div class="accord__track"><div class="accord__bar"></div></div></div>`).join("");
+  const accords = (p.acordes || []).slice(0, 8).map(([a, v], n) =>
+    `<div style="--c:${acorde(a).c};--v:${(v / maxV).toFixed(3)};--n:${n}"><span>${esc(a)}</span><em></em></div>`).join("");
   const tiers = [["salida", "Salida"], ["corazon", "Corazón"], ["fondo", "Fondo"]]
     .filter(([k]) => p.notas?.[k]?.length)
-    .map(([k, l]) => `<div class="tier"><div class="tier__name">${l}</div><div class="notes">${p.notas[k].map((x, n) => `<span class="note" style="--n:${n}">${esc(x)}</span>`).join("")}</div></div>`).join("");
-  const seasons = SEASONS.map((s) => `<div class="season ${s === topSeason ? "is-top" : ""}">${icon(s.icon)}<span>${s.label}</span><div class="season__lvl"><i style="--v:${pf.temporadas[s.k].toFixed(2)}"></i></div></div>`).join("");
+    .map(([k, l]) => `<div class="dc__tier"><b>${l}</b><p>${p.notas[k].map(esc).join(", ")}</p></div>`).join("");
+  const seasonIcons = SEASONS.map((s) => `<span class="${has && (s === topSeason || pf.temporadas[s.k] >= 0.8) ? "on" : ""}" title="${s.label}" aria-label="${s.label}">${icon(s.icon)}</span>`).join("");
+  const night = pf.nocheLvl > pf.dia;
+  const goodSeasons = SEASONS.filter((s) => pf.temporadas[s.k] >= 0.8).map((s) => s.label.toLowerCase());
   const isLocal = state.locales.some((x) => x.id === p.id);
   const meta = [p.concentracion, p.anio].filter(Boolean).map(esc).join(" · ");
+  const mist = reduceMotion ? "" : Array.from({ length: 30 }, () => {
+    const ang = (-90 + (Math.random() * 110 - 55)) * Math.PI / 180;   // hacia arriba y a los costados
+    const dist = 30 + Math.random() * 70;
+    return `<i style="--dx:${(Math.cos(ang) * dist).toFixed(0)}px;--dy:${(Math.sin(ang) * dist).toFixed(0)}px;--s:${(2 + Math.random() * 3.5).toFixed(2)};--t:${(0.15 + Math.random() * 0.35).toFixed(2)}s"></i>`;
+  }).join("") + "<b></b>";
 
   $("#detail-body").innerHTML = `
-    <div class="sheet__grab" aria-hidden="true"></div>
-    <button class="sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
-    <article style="--oc:var(--${esc(p.dueno)})">
-      <div class="d__hero">
-        ${imgHTML(p, true)}
-        <span class="d__owner">${OWNERS[p.dueno] || ""}</span>
-        <h2 class="d__name" id="d-name">${esc(p.nombre)}</h2>
-        <p class="d__brand">${esc(p.marca)}</p>
-        ${meta ? `<p class="d__meta">${meta}</p>` : ""}
-      </div>
-      <div class="d__body">
-        ${p.inspiradoEn ? `<p class="d__insp">Inspirado en <b>${esc(p.inspiradoEn)}</b>. Las notas son las del original.</p>` : ""}
-        ${has ? `
-          <p class="group-label">Cuándo usarlo</p>
-          <div class="group">
-            <div class="climate">${seasons}</div>
-            <div class="daynight">
-              <div class="season ${pf.dia >= pf.nocheLvl ? "is-top" : ""}">${icon("i-sun")}<span>Día</span><div class="season__lvl"><i style="--v:${pf.dia.toFixed(2)}"></i></div></div>
-              <div class="season ${pf.nocheLvl > pf.dia ? "is-top" : ""}">${icon("i-moon")}<span>Noche</span><div class="season__lvl"><i style="--v:${pf.nocheLvl.toFixed(2)}"></i></div></div>
-            </div>
-            <p class="ideal">Brilla con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>. ${climaFrase(pf)}</p>
-          </div>
-          <p class="group-label">Acordes principales</p>
-          <div class="group accords">${accords}</div>` : `<p class="d__insp">Todavía no tenemos las notas de este perfume, así que no entra en las recomendaciones.</p>`}
-        ${tiers ? `<p class="group-label">Notas</p><div class="group">${tiers}</div>` : ""}
-        ${p.url || isLocal ? `<div class="group d__actions">
-          ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Fragrantica ${icon("i-external")}</a>` : ""}
-          ${isLocal ? `<button class="danger" data-del="${esc(p.id)}">Quitar de este dispositivo</button>` : ""}
+    <article class="dc" style="--oc:var(--${esc(p.dueno)});--tone:${tone}">
+      <div class="dc__img"><div class="dc__glow"></div>${imgHTML(p, true)}<div class="mist" aria-hidden="true">${mist}</div></div>
+      <div class="dc__head">
+        <button class="sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
+        <span class="dc__owner">${OWNERS[p.dueno] || ""}</span>
+        <h2 class="dc__name" id="d-name">${esc(p.nombre)}</h2>
+        <p class="dc__brand">${esc(p.marca)}</p>
+        ${meta ? `<p class="dc__meta">${meta}</p>` : ""}
+        ${p.inspiradoEn ? `<p class="dc__insp">Inspirado en ${esc(p.inspiradoEn)}</p>` : ""}
+        ${has ? `<div class="dc__when">
+          <div class="dc__icons">${seasonIcons}</div><div class="dc__icons"><span class="${night ? "" : "on"}" title="Día" aria-label="Día">${icon("i-sun")}</span><span class="${night ? "on" : ""}" title="Noche" aria-label="Noche">${icon("i-moon")}</span></div>
+          <p class="dc__ideal">Ideal en <b>${(goodSeasons.length ? goodSeasons : [topSeason.label.toLowerCase()]).join(" y ")}</b>, de ${night ? "noche" : "día"}, con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>.</p>
         </div>` : ""}
+        ${p.url || isLocal ? `<div class="dc__links">
+          ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Fragrantica ${icon("i-external")}</a>` : ""}
+          ${isLocal ? `<button class="danger" data-del="${esc(p.id)}">Quitar</button>` : ""}
+        </div>` : ""}
+      </div>
+      <div class="dc__tile">
+        <p class="dc__label">Acordes</p>
+        ${has ? `<div class="dc__acc">${accords}</div>` : `<p class="dc__empty">Todavía no tenemos sus notas.</p>`}
+      </div>
+      <div class="dc__tile">
+        <p class="dc__label">Notas</p>
+        ${tiers ? `<div class="dc__notes">${tiers}</div>` : `<p class="dc__empty">Sin datos todavía.</p>`}
       </div>
     </article>`;
   wireImages($("#detail-body"));
-  $("#detail-body").scrollTop = 0;
   openSheet($("#detail"));
 }
-
 function climaFrase(pf) {
   if (pf.calor < -0.45) return "Fresco y liviano: perfecto para el calor de Asunción.";
   if (pf.calor < -0.1) return "Versátil, va bien en días templados y cálidos.";
