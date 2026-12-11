@@ -122,6 +122,7 @@ const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 
 function imgUrl(p) {
   if (p.imagen) return p.imagen;
+  if (p.img) return p.img;
   if (p.fragranticaId) return `https://fimgs.net/mdimg/perfume/375x500.${p.fragranticaId}.jpg`;
   return null;
 }
@@ -682,19 +683,56 @@ function share(p, list) {
   const ac = p.acordes || []; const tot = ac.reduce((s, a) => s + a[1], 0) || 1;
   return ac.filter((a) => list.includes(a[0])).reduce((s, a) => s + a[1], 0) / tot;
 }
+/* Tipo de clima: no es lo mismo un calor seco que un calor húmedo o un día de lluvia.
+   Con humedad el perfume proyecta más y lo dulce/denso empalaga; con lluvia templada
+   van bien maderas, tierra, musgo, iris y almizcle (lo que pide la gente en Fragrantica). */
+const LLUEVE = (w) => (w.code >= 51 && w.code <= 67) || (w.code >= 80 && w.code <= 82) || w.code >= 95;
+const PESADOS = ["dulce", "vainilla", "gourmand", "caramelo", "cacao", "café", "miel", "ámbar", "balsámico", "oud", "cuero", "tabaco",
+  "cálido especiado", "canela", "almendra", "nueces", "ron", "whisky", "animálico", "ahumado", "lactónico", "cereza"];
+function tipoClima(w) {
+  const lluvia = LLUEVE(w), hum = w.hum ?? 0, t = w.feel;
+  if (t >= 25 && (hum >= 65 || lluvia)) return {
+    id: "bochorno", ajuste: -0.22,
+    si: ["cítrico", "fresco", "acuático", "marino", "verde", "aromático", "fresco especiado", "ozónico", "herbal", "lavanda", "mineral", "salado", "almizclado", "floral blanco"],
+    no: PESADOS, fuerza: 1.1,
+    frase: lluvia ? `Lluvia con calor húmedo (${Math.round(hum)}%): fresco y limpio, lo dulce acá empalaga.` : `Calor húmedo (${Math.round(hum)}%): fresco y limpio, lo dulce acá empalaga.`,
+  };
+  if (t >= 27 && hum < 50) return {
+    id: "seco", ajuste: -0.08,
+    si: ["cítrico", "fresco", "aromático", "fresco especiado", "verde", "tropical", "afrutado", "floral blanco", "amaderado"],
+    no: ["oud", "cuero", "tabaco", "ahumado", "animálico", "balsámico", "caramelo", "cacao"], fuerza: 0.7,
+    frase: `Calor seco de ${Math.round(t)}°: fresco o frutal, nada denso.`,
+  };
+  if (lluvia && t >= 13) return {
+    id: "lluvia", ajuste: 0.08,
+    si: ["amaderado", "terroso", "pachulí", "musgoso", "iris", "almizclado", "atalcado", "aromático", "especiado suave", "verde", "conífera", "violeta", "lavanda"],
+    no: ["tropical", "acuático", "marino", "coco", "caramelo", "gourmand", "ozónico"], fuerza: 0.8,
+    frase: `Día de lluvia y ${Math.round(t)}°: maderas, tierra y almizcle van con el olor a lluvia.`,
+  };
+  if (t < 16 && hum >= 70) return {
+    id: "frio-humedo", ajuste: 0.08,
+    si: ["ámbar", "vainilla", "amaderado", "cálido especiado", "cuero", "tabaco", "oud", "balsámico", "gourmand", "almizclado", "iris"],
+    no: ["acuático", "marino", "ozónico", "cítrico", "tropical"], fuerza: 0.8,
+    frase: `Frío húmedo: cálido y envolvente, que abrigue.`,
+  };
+  return null;
+}
 function ranking(owner) {
   const w = climaUsado();
   const pool = all().filter((p) => p.dueno === owner && p.acordes?.length);
   if (!w) return pool;
+  const tc = tipoClima(w);
   let target = clamp((22 - w.feel) / 11, -1, 1);
   if (!w.day) target += 0.18;
-  if (w.hum >= 75 && w.feel >= 26) target -= 0.12;   // calor húmedo: aún más liviano
-  if (w.code >= 51 && w.code <= 82) target += 0.08;  // lluvia: algo más envolvente
+  if (tc) target += tc.ajuste;
   const oc = OCASIONES[state.ocasion];
   return pool.map((p) => {
     const pf = perfil(p);
     let s = 1 - Math.abs(pf.calor - target);
     s += w.day ? 0.3 * (0.5 - pf.noche) : 0.3 * (pf.noche - 0.5);
+    if (tc) s += 0.9 * share(p, tc.si) - 0.8 * tc.fuerza * share(p, tc.no);
+    // Con bochorno, las versiones más concentradas (parfum, elixir, intense) pesan más
+    if (tc?.id === "bochorno" && (/elixir|intense|intens|extrait|absolu|le parfum|\bparfum$/i.test(p.nombre) || /^(parfum|extrait|elixir)|intense/i.test(p.concentracion || ""))) s -= 0.1;
     if (oc) {
       const f = oc.fuerza || 1;
       s += 0.55 * f * share(p, oc.si) - 0.45 * f * share(p, oc.no) + oc.noche * (pf.noche - 0.5);
@@ -712,7 +750,8 @@ function porQue(p) {
   const extra = { trabajo: " Prolijo para el trabajo.", cita: " Seductor para una cita.", salida: " Con presencia para salir." }[state.ocasion] || "";
   if (state.momento === "noche") ctx = `Para esta noche${w.hora ? ` (${w.hora} h)` : ""}, con ${t}° de sensación.`;
   else if (!w.day && pf.noche > 0.55) ctx = `Ideal para la noche con ${t}° de sensación.`;
-  else if (t >= 30) ctx = `Liviano y fresco para aguantar ${t}° de sensación${w.hum >= 70 ? " y la humedad" : ""}.`;
+  else if (tipoClima(w) && share(p, tipoClima(w).si) >= 0.25) ctx = tipoClima(w).frase;
+  else if (t >= 30) ctx = `Liviano y fresco para aguantar ${t}° de sensación.`;
   else if (t >= 24) ctx = `Va perfecto con este clima cálido de ${t}°.`;
   else if (t >= 16) ctx = `Ideal para un día templado de ${t}°.`;
   else ctx = `Abriga y dura más con el frío de ${t}°.`;
@@ -1115,3 +1154,4 @@ async function init() {
   }
 }
 init();
+globalThis.__pf = { ranking, porQue }; // para pruebas
