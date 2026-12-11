@@ -1,7 +1,7 @@
 // Funciona sin conexión: guarda la app, los datos y las fotos ya vistas.
-const VERSION = "v8";
+const VERSION = "v9";
 const SHELL = `shell-${VERSION}`, IMG = "img-v1", DATA = "data-v1";
-const FILES = ["./", "index.html", "styles.css?v=8", "app.js?v=8", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+const FILES = ["./", "index.html", "styles.css?v=9", "app.js?v=9", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting()));

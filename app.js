@@ -102,10 +102,10 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 /* ---------- Estado ---------- */
 const state = {
   base: [], locales: [], ejemplo: false,
-  owner: localStorage.getItem(LS.owner) || "todos",
+  owner: localStorage.getItem(LS.owner) === "cecilia" ? "cecilia" : "todos",  // al abrir: Todos o Cecilia
   view: localStorage.getItem(LS.view) || "carrusel",
   filtro: "todos", q: "",
-  weather: null, recIdx: { david: 0, cecilia: 0 }, recStart: { david: Math.random(), cecilia: Math.random() },
+  weather: null, recIdx: { david: 0, cecilia: 0 }, recStart: { david: Math.random(), cecilia: Math.random() }, momento: "ahora", ocasion: "todas",
 };
 try { state.locales = JSON.parse(localStorage.getItem(LS.locales) || "[]"); } catch { state.locales = []; }
 const all = () => [...state.base, ...state.locales];
@@ -176,7 +176,7 @@ function filtered() {
       if (!hay.includes(q)) return false;
     }
     return true;
-  });
+  }).sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" }));
 }
 
 function cardHTML(p, n) {
@@ -320,14 +320,31 @@ const WMO = (code, day) => {
   return { t: "Tormenta", i: "i-storm" };
 };
 
+// Clima previsto para la noche: las 21 h de hoy (o la hora actual si ya es de noche)
+function nocheDe(j) {
+  const h = j.hourly; if (!h?.time) return null;
+  const now = j.current.time.slice(0, 13);
+  const hourNow = +j.current.time.slice(11, 13);
+  let target = j.current.time.slice(0, 10) + "T21";
+  if (hourNow >= 21 || hourNow < 5) target = now;
+  const i = h.time.findIndex((t) => t.startsWith(target));
+  if (i < 0) return null;
+  return { feel: h.apparent_temperature[i], hum: h.relative_humidity_2m[i], code: h.weather_code[i], day: false, hora: h.time[i].slice(11, 16) };
+}
+function climaUsado() {
+  const w = state.weather; if (!w) return null;
+  if (state.momento === "noche") return w.noche || { ...w, day: false };
+  return w;
+}
+
 async function loadWeather(force = false) {
   const btn = $("#weather");
   btn.classList.add("spin");
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${ASUNCION.lat}&longitude=${ASUNCION.lon}` +
     `&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m` +
-    `&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=America%2FAsuncion`;
+    `&hourly=apparent_temperature,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=America%2FAsuncion`;
   try {
-    const cached = JSON.parse(localStorage.getItem("pf.weather") || "null");
+    const cached = JSON.parse(localStorage.getItem("pf.weather2") || "null");
     if (!force && cached && Date.now() - cached.at < 15 * 60 * 1000) state.weather = cached.data;
     else {
       const r = await fetch(url, { cache: "no-store" });
@@ -337,13 +354,13 @@ async function loadWeather(force = false) {
         temp: j.current.temperature_2m, feel: j.current.apparent_temperature,
         hum: j.current.relative_humidity_2m, day: !!j.current.is_day, code: j.current.weather_code,
         wind: j.current.wind_speed_10m, max: j.daily?.temperature_2m_max?.[0], min: j.daily?.temperature_2m_min?.[0],
-        time: j.current.time,
+        time: j.current.time, noche: nocheDe(j),
       };
-      localStorage.setItem("pf.weather", JSON.stringify({ at: Date.now(), data: state.weather }));
+      localStorage.setItem("pf.weather2", JSON.stringify({ at: Date.now(), data: state.weather }));
     }
     renderWeather();
   } catch {
-    const cached = JSON.parse(localStorage.getItem("pf.weather") || "null");
+    const cached = JSON.parse(localStorage.getItem("pf.weather2") || "null");
     if (cached) { state.weather = cached.data; renderWeather(true); }
     else {
       $("#w-desc").textContent = "Sin datos";
@@ -372,33 +389,53 @@ function renderWeather(stale = false) {
 }
 
 /* ---------- Recomendación ---------- */
+const OCASIONES = {
+  trabajo: { si: ["cítrico", "aromático", "almizclado", "fresco", "verde", "fresco especiado", "iris", "atalcado", "lavanda", "herbal"],
+             no: ["dulce", "vainilla", "gourmand", "caramelo", "cacao", "oud", "tabaco", "ron", "tropical", "miel", "cuero", "coco", "canela", "whisky"], noche: -0.25, fuerza: 1.6 },
+  cita:    { si: ["vainilla", "ámbar", "dulce", "floral blanco", "rosa", "almizclado", "cálido especiado", "cacao", "tabaco", "cuero", "iris", "nardo", "whisky"],
+             no: ["marino", "acuático", "ozónico", "herbal", "terpénico"], noche: 0.15 },
+  salida:  { si: ["dulce", "tropical", "afrutado", "vainilla", "ámbar", "cálido especiado", "caramelo", "ron", "coco", "cuero", "canela"],
+             no: ["herbal", "verde", "atalcado", "aldehídico"], noche: 0.2 },
+};
+function share(p, list) {
+  const ac = p.acordes || []; const tot = ac.reduce((s, a) => s + a[1], 0) || 1;
+  return ac.filter((a) => list.includes(a[0])).reduce((s, a) => s + a[1], 0) / tot;
+}
 function ranking(owner) {
-  const w = state.weather;
+  const w = climaUsado();
   const pool = all().filter((p) => p.dueno === owner && p.acordes?.length);
   if (!w) return pool;
   let target = clamp((22 - w.feel) / 11, -1, 1);
   if (!w.day) target += 0.18;
   if (w.hum >= 75 && w.feel >= 26) target -= 0.12;   // calor húmedo: aún más liviano
   if (w.code >= 51 && w.code <= 82) target += 0.08;  // lluvia: algo más envolvente
+  const oc = OCASIONES[state.ocasion];
   return pool.map((p) => {
     const pf = perfil(p);
     let s = 1 - Math.abs(pf.calor - target);
     s += w.day ? 0.3 * (0.5 - pf.noche) : 0.3 * (pf.noche - 0.5);
+    if (oc) {
+      const f = oc.fuerza || 1;
+      s += 0.55 * f * share(p, oc.si) - 0.45 * f * share(p, oc.no) + oc.noche * (pf.noche - 0.5);
+      if (state.ocasion === "salida" && /parfum|elixir|intense|extrait/i.test(p.concentracion || "") && !/toilette/i.test(p.concentracion || "")) s += 0.08;
+    }
     return { p, s };
   }).sort((a, b) => b.s - a.s).map((x) => x.p);
 }
 function porQue(p) {
-  const w = state.weather, pf = perfil(p);
+  const w = climaUsado(), pf = perfil(p);
   const tops = (p.acordes || []).slice(0, 2).map((a) => a[0]).join(" y ");
   if (!w) return `Notas ${tops}.`;
   const t = Math.round(w.feel);
   let ctx;
-  if (!w.day && pf.noche > 0.55) ctx = `Ideal para la noche con ${t}° de sensación.`;
+  const extra = { trabajo: " Prolijo para el trabajo.", cita: " Seductor para una cita.", salida: " Con presencia para salir." }[state.ocasion] || "";
+  if (state.momento === "noche") ctx = `Para esta noche${w.hora ? ` (${w.hora} h)` : ""}, con ${t}° de sensación.`;
+  else if (!w.day && pf.noche > 0.55) ctx = `Ideal para la noche con ${t}° de sensación.`;
   else if (t >= 30) ctx = `Liviano y fresco para aguantar ${t}° de sensación${w.hum >= 70 ? " y la humedad" : ""}.`;
   else if (t >= 24) ctx = `Va perfecto con este clima cálido de ${t}°.`;
   else if (t >= 16) ctx = `Ideal para un día templado de ${t}°.`;
   else ctx = `Abriga y dura más con el frío de ${t}°.`;
-  return `${tops[0].toUpperCase() + tops.slice(1)}. ${ctx}`;
+  return `${tops[0].toUpperCase() + tops.slice(1)}. ${ctx}${extra}`;
 }
 function recPick(o) {
   // Los mejores para este clima (hasta 8). Cada vez que se abre la app arranca en uno distinto
@@ -445,6 +482,92 @@ function renderRecs(swapOwner) {
     </article>`;
   }).join("");
   wireImages(box);
+}
+
+/* ---------- Ruleta (al azar, sin reglas) ---------- */
+let wheelRot = 0, wheelBusy = false;
+function openWheel() {
+  const pool = all().filter((p) => state.owner === "todos" || p.dueno === state.owner);
+  if (!pool.length) return;
+  const who = state.owner === "todos" ? "David y Cecilia" : OWNERS[state.owner];
+  $("#wheel-body").innerHTML = `
+    <div class="wh">
+      <button class="sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
+      <p class="wh__eyebrow">Ruleta · ${esc(who)}</p>
+      <h2 class="wh__title" id="wheel-title">¿Qué perfume hoy?</h2>
+      <div class="wh__stage">
+        <div class="wh__pointer" id="wh-pointer" aria-hidden="true"></div>
+        <svg class="wh__wheel" id="wh-wheel" viewBox="-150 -150 300 300" role="img" aria-label="Ruleta de perfumes"></svg>
+        <button class="wh__hub" id="wh-spin" aria-label="Girar">Girar</button>
+      </div>
+      <div class="wh__result" id="wh-result" aria-live="polite"></div>
+    </div>`;
+  wheelRot = 0; buildWheel(pool);
+  $("#wh-spin").addEventListener("click", () => spinWheel(pool));
+  openSheet($("#wheel"));
+}
+function buildWheel(pool) {
+  const n = Math.min(12, pool.length);
+  const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, n);
+  const seg = 360 / n, R = 146;
+  const pt = (ang, r) => { const a = (ang - 90) * Math.PI / 180; return [(Math.cos(a) * r).toFixed(2), (Math.sin(a) * r).toFixed(2)]; };
+  const shades = ["#F8E7EC", "#E9F1FB", "#FBF1DF", "#EAF5EC", "#F1ECFA", "#FDEBE3"];
+  const svg = $("#wh-wheel");
+  svg.innerHTML = picks.map((p, i) => {
+    const a0 = i * seg, a1 = a0 + seg, mid = a0 + seg / 2;
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+    const path = n === 1 ? `<circle r="${R}" fill="${shades[0]}"/>` :
+      `<path d="M0 0 L${x0} ${y0} A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${x1} ${y1} Z" fill="${shades[i % shades.length]}" stroke="#fff" stroke-width="2"/>`;
+    const dot = pt(mid, R - 13);
+    const name = p.nombre.length > 15 ? p.nombre.slice(0, 14) + "…" : p.nombre;
+    return `<g>${path}
+      <circle cx="${dot[0]}" cy="${dot[1]}" r="4.5" fill="${acorde(p.acordes?.[0]?.[0]).c}" stroke="#fff" stroke-width="1"/>
+      <text transform="${mid < 180 ? `rotate(${mid - 90}) translate(${R - 26} 0)` : `rotate(${mid - 90}) translate(${R - 26} 0) rotate(180)`}" text-anchor="${mid < 180 ? "end" : "start"}" dominant-baseline="middle" class="wh__label">${esc(name)}</text></g>`;
+  }).join("") + `<circle r="${R}" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="1"/>`;
+  svg.dataset.n = n; svg._picks = picks;
+  svg.style.transition = "none"; svg.style.transform = "rotate(0deg)";
+}
+function spinWheel(pool) {
+  if (wheelBusy) return;
+  const svg = $("#wh-wheel");
+  if (svg.dataset.spun) { buildWheel(pool); wheelRot = 0; void svg.getBoundingClientRect(); }
+  const picks = svg._picks, n = picks.length, seg = 360 / n;
+  const win = Math.floor(Math.random() * n);
+  const jitter = (Math.random() - 0.5) * seg * 0.7;
+  const target = 360 * (6 + Math.floor(Math.random() * 3)) + (360 - (win * seg + seg / 2)) + jitter;
+  wheelBusy = true; svg.dataset.spun = "1";
+  $("#wh-result").innerHTML = ""; $("#wh-spin").textContent = "…";
+  const dur = reduceMotion ? 10 : 4800;
+  svg.style.transition = `transform ${dur}ms cubic-bezier(.12, .66, .1, 1)`;
+  requestAnimationFrame(() => { svg.style.transform = `rotate(${target}deg)`; });
+  // "tic" de la aguja al pasar cada porción
+  const pointer = $("#wh-pointer"); let lastSeg = -1, t0 = performance.now();
+  const tick = () => {
+    const m = getComputedStyle(svg).transform;
+    if (m && m !== "none") {
+      const [a, b] = m.slice(7, -1).split(",").map(Number);
+      const ang = ((Math.atan2(b, a) * 180 / Math.PI) + 360) % 360;
+      const s = Math.floor(((360 - ang) % 360) / seg);
+      if (s !== lastSeg) { lastSeg = s; pointer.classList.remove("tick"); void pointer.offsetWidth; pointer.classList.add("tick"); }
+    }
+    if (wheelBusy && performance.now() - t0 < dur + 200) requestAnimationFrame(tick);
+  };
+  if (!reduceMotion) requestAnimationFrame(tick);
+  setTimeout(() => {
+    wheelBusy = false; $("#wh-spin").textContent = "Otra vez";
+    if (navigator.vibrate) navigator.vibrate([18, 40, 30]);
+    const p = picks[win];
+    $("#wh-result").innerHTML = `
+      <div class="wh__card" style="--oc:var(--${esc(p.dueno)})">
+        <div class="wh__img">${imgHTML(p, true)}</div>
+        <div class="wh__txt">
+          <span class="wh__owner">${OWNERS[p.dueno] || ""}</span>
+          <b>${esc(p.nombre)}</b><small>${esc(p.marca)}</small>
+          <button class="pill pill--tint" data-wopen="${esc(p.id)}">Ver ficha</button>
+        </div>
+      </div>`;
+    wireImages($("#wh-result"));
+  }, dur + 60);
 }
 
 /* ---------- Agregar (solo en este dispositivo) ---------- */
@@ -511,6 +634,24 @@ function bind() {
     if (n) { state.recIdx[n.dataset.next]++; renderRecs(n.dataset.next); }
   });
   $("#weather").addEventListener("click", () => loadWeather(true));
+  $("#momento").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.momento = b.dataset.m;
+    $$("#momento button").forEach((x) => x.setAttribute("aria-checked", x === b));
+    $("#momento").style.setProperty("--i", state.momento === "noche" ? 1 : 0);
+    state.recIdx = { david: 0, cecilia: 0 }; renderRecs();
+  });
+  $("#ocasion").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.ocasion = b.dataset.o;
+    $$("#ocasion button").forEach((x) => x.setAttribute("aria-checked", x === b));
+    state.recIdx = { david: 0, cecilia: 0 }; renderRecs();
+  });
+  $("#open-wheel").addEventListener("click", openWheel);
+  $("#wheel-body").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-wopen]"); if (!b) return;
+    closeSheet($("#wheel")); setTimeout(() => openDetail(b.dataset.wopen), 300);
+  });
 
   // Hojas: cerrar con botón, tocando afuera o con Escape
   $$(".sheet").forEach((dlg) => {

@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Perfumería">
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -80,8 +80,26 @@
 
     <section class="now" aria-labelledby="now-title">
       <div class="recs">
-        <h2 class="section-title" id="now-title">Para este momento</h2>
+        <div class="recs__head">
+          <h2 class="section-title" id="now-title">Te recomiendo</h2>
+          <div class="mini-seg" id="momento" role="radiogroup" aria-label="Cuándo">
+            <button role="radio" aria-checked="true" data-m="ahora">Ahora</button>
+            <button role="radio" aria-checked="false" data-m="noche">Esta noche</button>
+            <span class="mini-seg__pill" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="chips chips--oc" id="ocasion" role="radiogroup" aria-label="Ocasión">
+          <button class="chip" role="radio" aria-checked="true" data-o="todas">Cualquier ocasión</button>
+          <button class="chip" role="radio" aria-checked="false" data-o="trabajo">Trabajo</button>
+          <button class="chip" role="radio" aria-checked="false" data-o="cita">Cita</button>
+          <button class="chip" role="radio" aria-checked="false" data-o="salida">Salida</button>
+        </div>
         <div class="recs__list" id="recs"></div>
+        <button class="wheel-cta" id="open-wheel">
+          <svg class="wheel-cta__icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg>
+          <span><b>Girar la ruleta</b><small>Que la suerte elija el perfume</small></span>
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
       </div>
     </section>
 
@@ -132,6 +150,10 @@
     <div class="sheet__panel" id="detail-body"></div>
   </dialog>
 
+  <dialog class="sheet sheet--wheel" id="wheel" aria-labelledby="wheel-title">
+    <div class="sheet__panel" id="wheel-body"></div>
+  </dialog>
+
   <dialog class="sheet" id="add" aria-labelledby="add-title">
     <form class="sheet__panel form" id="add-form" method="dialog">
       <div class="sheet__bar">
@@ -158,6 +180,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
 </body>
 </html>
