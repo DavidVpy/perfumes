@@ -52,6 +52,7 @@ module.exports = async (req, res) => {
     const o = await leer(id);
     if (b.accion === "nota") o.nota = b.nota;
     else if (b.accion === "agregar") o.comentarios = [...(o.comentarios || []).filter((c) => c.fecha !== b.item?.fecha), b.item];
+    else if (b.accion === "editar") o.comentarios = (o.comentarios || []).map((c) => (c.fecha === b.fecha ? { ...c, texto: String(b.texto || "") } : c));
     else if (b.accion === "borrar") o.comentarios = (o.comentarios || []).filter((c) => c.fecha !== b.fecha);
     else return res.status(400).json({ error: "accion" });
     const limpio = limpiar(o);

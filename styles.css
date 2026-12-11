@@ -638,3 +638,25 @@ a { color: var(--blue); text-decoration: none; }
 }
 .zoom__pop[hidden] { display: none; }
 @media (min-width: 820px) { .dc__pane--op .op__rate-row, .dc__pane--op .op__hint { max-width: 460px; width: 100%; margin-left: auto; margin-right: auto; } }
+
+/* ====== v14: Mi opinión en modo ver / editar ====== */
+.op__edit, .op__done { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 14px; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.op__edit .ic { width: 14px; height: 14px; stroke-width: 2.2; }
+.op__done { background: var(--blue); color: #fff; }
+.op__edit:active, .op__done:active { transform: scale(.95); }
+.op__score { display: flex; align-items: center; gap: 12px; }
+.op__score .op__val { flex: none; }
+.op__score .fr { height: 26px; pointer-events: none; cursor: default; }
+.op__score .fr__row svg { height: 26px; }
+.op__noscore { font-size: 14px; color: var(--label-3); }
+.op--edit { animation: moreIn .25s var(--ease) both; }
+.op__hint b { color: #C2446E; font-weight: 700; font-variant-numeric: tabular-nums; }
+.op__note-tools { margin-left: auto; display: inline-flex; gap: 4px; }
+.op__tool { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--label-2); background: var(--bg); }
+.op__tool .ic { width: 14px; height: 14px; stroke-width: 2.2; }
+.op__tool--del { color: #FF3B30; }
+.op__note--edit textarea { width: 100%; margin-top: 6px; resize: none; border: 0; border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 15px; background: var(--bg); color: var(--label); }
+.op__note--edit textarea:focus { outline: 2px solid rgba(0,122,255,.35); }
+.op__note-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.op__btn { height: 32px; padding: 0 14px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 600; }
+.op__btn--plain { background: transparent; color: var(--label-2); }

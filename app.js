@@ -305,6 +305,7 @@ function openDetail(id) {
         <section class="dc__pane dc__pane--op" aria-label="Mi opinión"></section>
       </div>
     </article>`;
+  opUI.editar = false; opUI.notaEdit = null;
   renderOpinion(p.id);
   wireImages($("#detail-body"));
   openSheet($("#detail"));
@@ -349,7 +350,7 @@ function sincronizar() {
       localStorage.setItem(OPIN_KEY, JSON.stringify(datos));
       renderList();
       const pid = $(".dc__bottom")?.dataset.pid;
-      if (pid && document.activeElement?.id !== "op-text") renderOpinion(pid);
+      if (pid && !opUI.editar) renderOpinion(pid);
     } catch (e) {
       if (e.code === 401) { try { localStorage.removeItem(CLAVE_KEY); } catch {} toast("La clave de la casa cambió: volvé a escribirla"); }
     } finally { sincronizando = null; }
@@ -385,47 +386,82 @@ function climaAhoraResumen() {
   const d = WMO(w.code, w.day);
   return { temp: Math.round(w.temp), feel: Math.round(w.feel), hum: Math.round(w.hum), desc: d.t, icon: d.i };
 }
+// Modo de la sección: "ver" (solo lectura, no se cambia nada sin querer) o "editar"
+const opUI = { editar: false, notaEdit: null };
 function renderOpinion(id) {
   const pane = $(".dc__pane--op"); if (!pane) return;
   const o = opinion(id);
   const notas = (o.comentarios || []).slice().reverse();
-  pane.innerHTML = `
-    <div class="op">
-      <div class="op__rate">
+  const vacio = !o.nota && !notas.length;
+  const editar = opUI.editar || vacio;
+  const fecha = (c) => esc(new Date(c.fecha).toLocaleDateString("es-PY", { day: "numeric", month: "short", year: "numeric" }));
+  const clima = (c) => c.clima ? `<span class="op__wx">${icon(c.clima.icon)} ${c.clima.temp}° · ${esc(c.clima.desc)}${c.clima.feel != null ? ` · sens. ${c.clima.feel}°` : ""}</span>` : "";
+  const nota = (c) => {
+    if (editar && opUI.notaEdit === c.fecha) return `
+      <div class="op__note op__note--edit">
+        <div class="op__meta"><span>${fecha(c)}</span>${clima(c)}</div>
+        <textarea id="op-edit-text" rows="3" maxlength="400" aria-label="Editar nota">${esc(c.texto)}</textarea>
+        <div class="op__note-actions">
+          <button type="button" class="op__btn op__btn--plain" data-cancelnote>Cancelar</button>
+          <button type="button" class="op__btn" data-savenote="${esc(c.fecha)}">Guardar cambios</button>
+        </div>
+      </div>`;
+    return `
+      <div class="op__note">
+        <div class="op__meta">
+          <span>${fecha(c)}</span>${clima(c)}
+          ${editar ? `<span class="op__note-tools">
+            <button class="op__tool" data-editnote="${esc(c.fecha)}" aria-label="Editar nota">${icon("i-edit")}</button>
+            <button class="op__tool op__tool--del" data-delnote="${esc(c.fecha)}" aria-label="Borrar nota">${icon("i-x")}</button>
+          </span>` : ""}
+        </div>
+        <p>${esc(c.texto)}</p>
+      </div>`;
+  };
+  const sync = `<p class="op__sync">${clave() ? `${icon("i-check")} Compartido con la familia` : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>`;
+  if (!editar) {
+    pane.innerHTML = `
+      <div class="op op--view">
         <div class="op__rate-top">
           <span class="dc__label">Mi opinión</span>
-          <span class="op__val"><b id="op-val">${o.nota ? fmtNota(o.nota) : "–"}</b><small>/10</small></span>
+          <button type="button" class="op__edit" data-opedit>${icon("i-edit")} Editar</button>
+        </div>
+        <div class="op__score">
+          <span class="op__val"><b>${o.nota ? fmtNota(o.nota) : "–"}</b><small>/10</small></span>
+          ${o.nota ? frascos(o.nota, "fr--static") : `<span class="op__noscore">Sin calificar</span>`}
+        </div>
+        <div class="op__list">${notas.map(nota).join("") || `<p class="op__empty">Sin notas todavía. Tocá Editar para agregar una.</p>`}</div>
+        ${sync}
+      </div>`;
+    return;
+  }
+  pane.innerHTML = `
+    <div class="op op--edit">
+      <div class="op__rate">
+        <div class="op__rate-top">
+          <span class="dc__label">${vacio ? "Mi opinión" : "Editando mi opinión"}</span>
+          ${vacio ? `<span class="op__val"><b id="op-val">–</b><small>/10</small></span>` : `<button type="button" class="op__done" data-opdone>Listo</button>`}
         </div>
         <div class="op__rate-row">
           <button class="op__step" data-step="-0.1" aria-label="Bajar una décima">−</button>
           ${frascos(o.nota || 0)}
           <button class="op__step" data-step="0.1" aria-label="Subir una décima">+</button>
         </div>
-        <p class="op__hint">Deslizá sobre los frasquitos o usá − / + para los decimales.</p>
+        <p class="op__hint">${vacio ? "Deslizá sobre los frasquitos o usá − / + para los decimales." : `Calificación: <b id="op-val">${o.nota ? fmtNota(o.nota) : "–"}</b>/10 · deslizá o usá − / +`}</p>
       </div>
       <form class="op__form" id="op-form">
-        <textarea id="op-text" rows="2" maxlength="400" placeholder="¿Qué te pareció? Ej: duró todo el día, me lo elogiaron…" aria-label="Tu comentario"></textarea>
+        <textarea id="op-text" rows="2" maxlength="400" placeholder="Agregar una nota: ¿qué te pareció?" aria-label="Nueva nota"></textarea>
         <button class="pill pill--blue" type="submit">Guardar</button>
       </form>
-      <p class="op__sync">${clave() ? `${icon("i-check")} Compartido con la familia` : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>
-      <div class="op__list">
-        ${notas.length ? notas.map((c) => `
-          <div class="op__note">
-            <div class="op__meta">
-              <span>${esc(new Date(c.fecha).toLocaleDateString("es-PY", { day: "numeric", month: "short", year: "numeric" }))}</span>
-              ${c.clima ? `<span class="op__wx">${icon(c.clima.icon)} ${c.clima.temp}° · ${esc(c.clima.desc)}${c.clima.feel != null ? ` · sens. ${c.clima.feel}°` : ""}</span>` : ""}
-              <button class="op__del" data-delnote="${esc(c.fecha)}" aria-label="Borrar nota">${icon("i-x")}</button>
-            </div>
-            <p>${esc(c.texto)}</p>
-          </div>`).join("") : `<p class="op__empty">Todavía no dejaste notas. Cada nota guarda la fecha y el clima de ese momento.</p>`}
-      </div>
+      ${notas.length ? `<div class="op__list">${notas.map(nota).join("")}</div>` : `<p class="op__empty">Cada nota guarda la fecha y el clima de ese momento.</p>`}
+      ${sync}
     </div>`;
 }
 function setNota(id, n, save = true) {
   n = Math.round(clamp(n, 0, 10) * 10) / 10;
   const fr = $(".dc__pane--op .fr");
   if (fr) { fr.querySelector(".fr__row--on").style.clipPath = `inset(0 ${(100 - n * 10).toFixed(1)}% 0 0)`; fr.setAttribute("aria-valuenow", n); fr.setAttribute("aria-valuetext", fmtNota(n) + " de 10"); }
-  $("#op-val").textContent = n ? fmtNota(n) : "–";
+  const ov = $("#op-val"); if (ov) ov.textContent = n ? fmtNota(n) : "–";
   const tv = $("#op-tabval"); if (tv) tv.textContent = n ? " · " + fmtNota(n) : "";
   if (save) { const o = opinion(id); if (o.nota === n) return; o.nota = n; guardarOpinion(id, o, { accion: "nota", nota: n }); }
 }
@@ -435,14 +471,14 @@ function bindOpinion() {
   let drag = null;
   const valFromX = (fr, x) => { const r = fr.getBoundingClientRect(); return ((x - r.left) / r.width) * 10; };
   body.addEventListener("pointerdown", (e) => {
-    const fr = e.target.closest(".dc__pane--op .fr"); if (!fr) return;
+    const fr = e.target.closest(".dc__pane--op .fr:not(.fr--static)"); if (!fr) return;
     drag = fr; fr.setPointerCapture(e.pointerId); setNota(pidOf(), valFromX(fr, e.clientX), false); e.preventDefault();
   });
   body.addEventListener("pointermove", (e) => { if (drag) setNota(pidOf(), valFromX(drag, e.clientX), false); });
   const end = (e) => { if (!drag) return; setNota(pidOf(), valFromX(drag, e.clientX), true); drag = null; if (navigator.vibrate) navigator.vibrate(8); };
   body.addEventListener("pointerup", end); body.addEventListener("pointercancel", () => { drag = null; });
   body.addEventListener("keydown", (e) => {
-    const fr = e.target.closest(".dc__pane--op .fr"); if (!fr) return;
+    const fr = e.target.closest(".dc__pane--op .fr:not(.fr--static)"); if (!fr) return;
     const n = +fr.getAttribute("aria-valuenow");
     if (e.key === "ArrowRight" || e.key === "ArrowUp") { setNota(pidOf(), n + 0.1); e.preventDefault(); }
     if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setNota(pidOf(), n - 0.1); e.preventDefault(); }
@@ -457,6 +493,20 @@ function bindOpinion() {
       return;
     }
     if (e.target.closest("[data-sync]")) { pedirClave(); return; }
+    if (e.target.closest("[data-opedit]")) { opUI.editar = true; opUI.notaEdit = null; renderOpinion(pidOf()); $(".dc__pane--op").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+    if (e.target.closest("[data-opdone]")) { opUI.editar = false; opUI.notaEdit = null; renderOpinion(pidOf()); renderList(); return; }
+    const en = e.target.closest("[data-editnote]");
+    if (en) { opUI.notaEdit = en.dataset.editnote; renderOpinion(pidOf()); const t = $("#op-edit-text"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } return; }
+    if (e.target.closest("[data-cancelnote]")) { opUI.notaEdit = null; renderOpinion(pidOf()); return; }
+    const sn = e.target.closest("[data-savenote]");
+    if (sn) {
+      const txt = $("#op-edit-text").value.trim(); if (!txt) { $("#op-edit-text").focus(); return; }
+      const id = pidOf(), o = opinion(id), fecha = sn.dataset.savenote;
+      o.comentarios = (o.comentarios || []).map((c) => (c.fecha === fecha ? { ...c, texto: txt } : c));
+      opUI.notaEdit = null;
+      guardarOpinion(id, o, { accion: "editar", fecha, texto: txt }); renderOpinion(id); toast("Nota actualizada");
+      return;
+    }
     const st = e.target.closest("[data-step]");
     if (st) { setNota(pidOf(), opinion(pidOf()).nota + +st.dataset.step); return; }
     const del = e.target.closest("[data-delnote]");
