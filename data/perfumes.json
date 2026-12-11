@@ -2,200 +2,3546 @@
  "actualizado": "2026-12-11",
  "perfumes": [
   {
-   "id": "dior-sauvage",
+   "id": "rayhaan-tropical-vibe",
    "dueno": "david",
-   "nombre": "Sauvage",
-   "marca": "Dior",
-   "anio": 2015,
-   "concentracion": "Eau de Toilette",
-   "fragranticaId": 31861,
-   "url": "https://www.fragrantica.es/perfume/Dior/Sauvage-31861.html",
+   "nombre": "Tropical Vibe",
+   "marca": "Rayhaan",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 118507,
+   "url": "https://www.fragrantica.es/perfume/Rayhaan/Tropical-Vibe-118507.html",
    "acordes": [
     [
-     "fresco especiado",
+     "tropical",
      100
     ],
     [
-     "ámbar",
-     58
+     "dulce",
+     88
     ],
     [
-     "cítrico",
-     56
+     "afrutado",
+     76
     ],
     [
-     "aromático",
-     48
-    ],
-    [
-     "almizclado",
-     39
+     "coco",
+     66
     ],
     [
      "amaderado",
-     35
+     58
     ],
     [
-     "lavanda",
-     24
+     "atalcado",
+     50
     ],
     [
-     "herbal",
-     22
+     "almizclado",
+     42
+    ],
+    [
+     "cítrico",
+     36
     ]
    ],
    "notas": {
     "salida": [
-     "Bergamota de Calabria",
-     "Pimienta"
+     "Mango",
+     "Piña",
+     "Bergamota",
+     "Ron"
     ],
     "corazon": [
-     "Pimienta de Sichuan",
-     "Lavanda",
-     "Pimienta rosa",
-     "Vetiver",
-     "Pachulí",
-     "Geranio",
-     "Elemí"
+     "Coco",
+     "Flores blancas",
+     "Notas marinas"
     ],
     "fondo": [
-     "Ambroxan",
-     "Cedro",
-     "Láudano"
+     "Almizcle",
+     "Ámbar",
+     "Sándalo",
+     "Vetiver"
     ]
-   },
-   "ejemplo": true
+   }
   },
   {
-   "id": "chanel-bleu-edp",
+   "id": "rayhaan-aquatica",
    "dueno": "david",
-   "nombre": "Bleu de Chanel",
-   "marca": "Chanel",
-   "anio": 2014,
+   "nombre": "Aquatica",
+   "marca": "Rayhaan",
+   "anio": 2025,
    "concentracion": "Eau de Parfum",
-   "fragranticaId": 25967,
-   "url": "https://www.fragrantica.es/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
+   "fragranticaId": 120605,
+   "url": "https://www.fragrantica.es/perfume/Rayhaan/Aquatica-120605.html",
    "acordes": [
     [
      "cítrico",
      100
     ],
     [
-     "ámbar",
-     84
+     "dulce",
+     88
     ],
     [
-     "amaderado",
-     64
+     "coco",
+     76
+    ],
+    [
+     "vainilla",
+     66
     ],
     [
      "fresco especiado",
      58
     ],
     [
+     "conífera",
+     50
+    ],
+    [
+     "lactónico",
+     42
+    ],
+    [
+     "verde",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lima",
+     "Leche de coco",
+     "Bergamota",
+     "Mandarina"
+    ],
+    "corazon": [
+     "Caña de azúcar",
+     "Jazmín",
+     "Hibisco",
+     "Gardenia"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Ron",
+     "Haba tonka",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "rayhaan-lion",
+   "dueno": "david",
+   "nombre": "Lion",
+   "marca": "Rayhaan",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 105031,
+   "url": "https://www.fragrantica.es/perfume/Rayhaan/Lion-105031.html",
+   "acordes": [
+    [
      "aromático",
-     45
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "lavanda",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "dulce",
+     58
+    ],
+    [
+     "verde",
+     50
+    ],
+    [
+     "afrutado",
+     42
+    ],
+    [
+     "canela",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Pera",
+     "Menta",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Canela",
+     "Esclarea",
+     "Comino"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Ámbar",
+     "Cedro",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "armaf-odyssey-mandarin-sky-elixir",
+   "dueno": "david",
+   "nombre": "Odyssey Mandarin Sky Elixir",
+   "marca": "Armaf",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 106709,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Odyssey-Mandarin-Sky-Elixir-106709.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "caramelo",
+     66
+    ],
+    [
+     "aromático",
+     58
     ],
     [
      "cálido especiado",
-     31
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Mandarina",
+     "Naranja",
+     "Lavanda",
+     "Cardamomo",
+     "Pimienta negra"
+    ],
+    "corazon": [
+     "Caramelo",
+     "Haba tonka",
+     "Pachulí",
+     "Incienso"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Vetiver"
+    ]
+   }
+  },
+  {
+   "id": "armaf-odyssey-aqua",
+   "dueno": "david",
+   "nombre": "Odyssey Aqua Edition",
+   "marca": "Armaf",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 83134,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Odyssey-Aqua-Edition-83134.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "verde",
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ],
+    [
+     "ámbar",
+     50
+    ],
+    [
+     "herbal",
+     42
+    ],
+    [
+     "lavanda",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja",
+     "Pomelo",
+     "Artemisa"
+    ],
+    "corazon": [
+     "Menta",
+     "Lavanda"
+    ],
+    "fondo": [
+     "Ambroxan",
+     "Ciprés",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "lattafa-fakhar-black",
+   "dueno": "david",
+   "nombre": "Fakhar Black",
+   "marca": "Lattafa",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 70465,
+   "url": "https://www.fragrantica.es/perfume/Lattafa-Perfumes/Fakhar-Black-70465.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "afrutado",
+     66
     ],
     [
      "fresco",
-     29
+     58
+    ],
+    [
+     "cítrico",
+     50
+    ],
+    [
+     "lavanda",
+     42
+    ],
+    [
+     "verde",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Manzana",
+     "Bergamota",
+     "Jengibre"
+    ],
+    "corazon": [
+     "Lavanda",
+     "Salvia",
+     "Bayas de enebro",
+     "Geranio"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Cedro",
+     "Amberwood",
+     "Vetiver"
+    ]
+   }
+  },
+  {
+   "id": "fa-liquid-brun",
+   "dueno": "david",
+   "nombre": "Liquid Brun",
+   "marca": "French Avenue",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 94713,
+   "url": "https://www.fragrantica.es/perfume/French-Avenue/Liquid-Brun-94713.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "cálido especiado",
+     88
+    ],
+    [
+     "vainilla",
+     76
+    ],
+    [
+     "canela",
+     66
+    ],
+    [
+     "floral blanco",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "aromático",
+     42
+    ],
+    [
+     "cítrico",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Canela",
+     "Azahar",
+     "Cardamomo",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Vainilla bourbon",
+     "Elemí"
+    ],
+    "fondo": [
+     "Praliné",
+     "Ambroxan",
+     "Almizcle",
+     "Madera de guayaco"
+    ]
+   }
+  },
+  {
+   "id": "fa-vulcan-feu",
+   "dueno": "david",
+   "nombre": "Vulcan Feu",
+   "marca": "French Avenue",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 105520,
+   "url": "https://www.fragrantica.es/perfume/French-Avenue/Vulcan-Feu-105520.html",
+   "acordes": [
+    [
+     "tropical",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "cítrico",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ],
+    [
+     "aromático",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Mango",
+     "Limón",
+     "Jengibre",
+     "Ruibarbo"
+    ],
+    "corazon": [
+     "Pimienta rosa",
+     "Jazmín",
+     "Violeta",
+     "Praliné"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Cedro",
+     "Ámbar gris",
+     "Musgo"
+    ]
+   }
+  },
+  {
+   "id": "fa-atlantis",
+   "dueno": "david",
+   "nombre": "Atlantis",
+   "marca": "French Avenue",
+   "anio": 2025,
+   "concentracion": "Extrait de Parfum",
+   "fragranticaId": 113595,
+   "url": "https://www.fragrantica.es/perfume/French-Avenue/Atlantis-Extrait-113595.html",
+   "acordes": [
+    [
+     "ozónico",
+     100
+    ],
+    [
+     "acuático",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "coco",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "dulce",
+     50
+    ],
+    [
+     "afrutado",
+     42
+    ],
+    [
+     "lactónico",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja",
+     "Mandarina",
+     "Limón"
+    ],
+    "corazon": [
+     "Sandía",
+     "Coco"
+    ],
+    "fondo": [
+     "Ámbar gris",
+     "Cacao",
+     "Amberwood"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-ice",
+   "dueno": "david",
+   "nombre": "Hawas Ice",
+   "marca": "Rasasi",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 89050,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Ice-89050.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "fresco",
+     66
+    ],
+    [
+     "aromático",
+     58
+    ],
+    [
+     "almizclado",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Manzana",
+     "Limón italiano",
+     "Bergamota siciliana",
+     "Anís estrellado"
+    ],
+    "corazon": [
+     "Ciruela",
+     "Azahar",
+     "Cardamomo"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Ámbar",
+     "Madera flotante",
+     "Musgo"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-fire",
+   "dueno": "david",
+   "nombre": "Hawas Fire",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 101665,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Fire-101665.html",
+   "acordes": [
+    [
+     "ámbar",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "mineral",
+     76
+    ],
+    [
+     "marino",
+     66
+    ],
+    [
+     "especiado suave",
+     58
+    ],
+    [
+     "animálico",
+     50
+    ],
+    [
+     "floral blanco",
+     42
+    ],
+    [
+     "salado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Esclarea"
+    ],
+    "corazon": [
+     "Notas marinas",
+     "Jazmín egipcio"
+    ],
+    "fondo": [
+     "Ámbar",
+     "Notas minerales",
+     "Ámbar gris"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-malibu",
+   "dueno": "david",
+   "nombre": "Hawas Malibu",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 112707,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Malibu-112707.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "ámbar",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "afrutado",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "vainilla",
+     50
+    ],
+    [
+     "almizclado",
+     42
+    ],
+    [
+     "aromático",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Piña",
+     "Naranja",
+     "Pomelo"
+    ],
+    "corazon": [
+     "Ámbar",
+     "Raíz de lirio",
+     "Lavanda"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Almizcle",
+     "Pachulí",
+     "Cashmeran"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-verde",
+   "dueno": "david",
+   "nombre": "Hawas Verde",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 117625,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Verde-117625.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "fresco especiado",
+     76
+    ],
+    [
+     "amaderado",
+     66
+    ],
+    [
+     "afrutado",
+     58
+    ],
+    [
+     "verde",
+     50
+    ],
+    [
+     "pachulí",
+     42
+    ],
+    [
+     "conífera",
+     36
+    ]
+   ],
+   "notas": {
+    "general": [
+     "Lima",
+     "Romero",
+     "Manzana verde",
+     "Pachulí",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-nautilus",
+   "dueno": "david",
+   "nombre": "Hawas Nautilus",
+   "marca": "Rasasi",
+   "anio": 2026,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 138571,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Nautilus-138571.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "marino",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "ámbar",
+     66
+    ],
+    [
+     "arena",
+     58
+    ],
+    [
+     "salado",
+     50
+    ],
+    [
+     "animálico",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Ámbar gris",
+     "Agua de mar"
+    ],
+    "corazon": [
+     "Ciprés",
+     "Cedro"
+    ],
+    "fondo": [
+     "Madera flotante",
+     "Arena"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-atlantis",
+   "dueno": "david",
+   "nombre": "Hawas Atlantis",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 112309,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Atlantis-112309.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "acuático",
+     76
+    ],
+    [
+     "afrutado",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "cálido especiado",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "marino",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Manzana",
+     "Limón",
+     "Canela"
+    ],
+    "corazon": [
+     "Notas acuosas",
+     "Ciruela",
+     "Azahar",
+     "Cardamomo"
+    ],
+    "fondo": [
+     "Madera flotante",
+     "Ámbar gris",
+     "Pachulí",
+     "Almizcle"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-tropical",
+   "dueno": "david",
+   "nombre": "Hawas Tropical",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 108054,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Tropical-108054.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "verde",
+     88
+    ],
+    [
+     "coco",
+     76
+    ],
+    [
+     "amaderado",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "atalcado",
+     42
+    ],
+    [
+     "lactónico",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Agua de coco",
+     "Hoja de higuera",
+     "Jengibre"
+    ],
+    "corazon": [
+     "Coco",
+     "Higo",
+     "Menta"
+    ],
+    "fondo": [
+     "Sándalo",
+     "Haba tonka",
+     "Almizcle"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-black",
+   "dueno": "david",
+   "nombre": "Hawas Black",
+   "marca": "Rasasi",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 96817,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Black-96817.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "musgoso",
+     76
+    ],
+    [
+     "terroso",
+     66
+    ],
+    [
+     "fresco especiado",
+     58
+    ],
+    [
+     "afrutado",
+     50
+    ],
+    [
+     "pachulí",
+     42
+    ],
+    [
+     "dulce",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Piña",
+     "Pomelo"
+    ],
+    "corazon": [
+     "Pachulí",
+     "Cedro",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Musgo de roble",
+     "Notas amaderadas",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "rasasi-hawas-kobra",
+   "dueno": "david",
+   "nombre": "Hawas Kobra",
+   "marca": "Rasasi",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 112706,
+   "url": "https://www.fragrantica.es/perfume/Rasasi/Hawas-Kobra-112706.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "fresco",
+     76
+    ],
+    [
+     "verde",
+     66
+    ],
+    [
+     "almizclado",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "atalcado",
+     42
+    ],
+    [
+     "floral blanco",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Jengibre",
+     "Bergamota",
+     "Mandarina"
+    ],
+    "corazon": [
+     "Té verde",
+     "Neroli",
+     "Canela"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Notas amaderadas",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "afnan-supremacy-not-only-intense",
+   "dueno": "david",
+   "nombre": "Supremacy Not Only Intense",
+   "marca": "Afnan",
+   "anio": 2021,
+   "concentracion": "Extrait de Parfum",
+   "fragranticaId": 68271,
+   "url": "https://www.fragrantica.es/perfume/Afnan/Supremacy-Not-Only-Intense-68271.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "musgoso",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "terroso",
+     66
+    ],
+    [
+     "cítrico",
+     58
+    ],
+    [
+     "fresco especiado",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "animálico",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Grosella negra",
+     "Bergamota",
+     "Manzana"
+    ],
+    "corazon": [
+     "Musgo de roble",
+     "Pachulí",
+     "Lavanda"
+    ],
+    "fondo": [
+     "Ámbar gris",
+     "Almizcle",
+     "Azafrán"
+    ]
+   }
+  },
+  {
+   "id": "afnan-turathi-electric",
+   "dueno": "david",
+   "nombre": "Turathi Electric",
+   "marca": "Afnan",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 108244,
+   "url": "https://www.fragrantica.es/perfume/Afnan/Turathi-Electric-108244.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "almizclado",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "fresco",
+     50
+    ],
+    [
+     "floral blanco",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pera",
+     "Pomelo rosado",
+     "Mandarina",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Azahar",
+     "Manzana",
+     "Cedro"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Ámbar",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "aam-kaaf",
+   "dueno": "david",
+   "nombre": "Kaaf",
+   "marca": "Ahmed Al Maghribi",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 102460,
+   "url": "https://www.fragrantica.es/perfume/Ahmed-Al-Maghribi/Kaaf-102460.html",
+   "acordes": [
+    [
+     "almizclado",
+     100
+    ],
+    [
+     "lavanda",
+     88
+    ],
+    [
+     "ozónico",
+     76
+    ],
+    [
+     "acuático",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "floral blanco",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "amaderado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Sandía",
+     "Naranja siciliana",
+     "Frutos rojos"
+    ],
+    "corazon": [
+     "Muguete",
+     "Jazmín",
+     "Flor de loto"
+    ],
+    "fondo": [
+     "Almizcle blanco",
+     "Ambroxan",
+     "Sándalo"
+    ]
+   }
+  },
+  {
+   "id": "ah-amber-oud-aqua-dubai",
+   "dueno": "david",
+   "nombre": "Amber Oud Aqua Dubai",
+   "marca": "Al Haramain",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 96482,
+   "url": "https://www.fragrantica.es/perfume/Al-Haramain-Perfumes/Amber-Oud-Aqua-Dubai-96482.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "verde",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "almizclado",
+     66
+    ],
+    [
+     "fresco especiado",
+     58
+    ],
+    [
+     "afrutado",
+     50
+    ],
+    [
+     "atalcado",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Notas verdes",
+     "Bergamota",
+     "Mandarina"
+    ],
+    "corazon": [
+     "Melón",
+     "Ámbar",
+     "Grosella negra",
+     "Piña"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Petitgrain",
+     "Gálbano",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "ah-amber-oud-carbon",
+   "dueno": "david",
+   "nombre": "Amber Oud Carbon Edition",
+   "marca": "Al Haramain",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 73207,
+   "url": "https://www.fragrantica.es/perfume/Al-Haramain-Perfumes/Amber-Oud-Carbon-Edition-73207.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "marino",
+     66
+    ],
+    [
+     "cítrico",
+     58
+    ],
+    [
+     "herbal",
+     50
+    ],
+    [
+     "lavanda",
+     42
+    ],
+    [
+     "terroso",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Lavanda",
+     "Romero"
+    ],
+    "corazon": [
+     "Notas marinas",
+     "Geranio",
+     "Salvia"
+    ],
+    "fondo": [
+     "Musgo",
+     "Vetiver",
+     "Ámbar",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "armaf-cdnim",
+   "dueno": "david",
+   "nombre": "Club de Nuit Intense Man",
+   "marca": "Armaf",
+   "anio": 2015,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 34696,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Club-de-Nuit-Intense-Man-34696.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "cuero",
+     76
     ],
     [
      "ahumado",
-     29
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "dulce",
+     42
+    ],
+    [
+     "fresco",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón",
+     "Piña",
+     "Bergamota",
+     "Grosella negra",
+     "Manzana"
+    ],
+    "corazon": [
+     "Abedul",
+     "Jazmín",
+     "Rosa"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Ámbar gris",
+     "Pachulí",
+     "Vainilla"
+    ]
+   }
+  },
+  {
+   "id": "armaf-cdn-sillage",
+   "dueno": "david",
+   "nombre": "Club de Nuit Sillage",
+   "marca": "Armaf",
+   "anio": 2020,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 64105,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Club-de-Nuit-Sillage-64105.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "almizclado",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "afrutado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Limón",
+     "Lima",
+     "Grosella negra",
+     "Hoja de violeta",
+     "Jengibre"
+    ],
+    "corazon": [
+     "Rosa",
+     "Iris",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Ambroxan",
+     "Almizcle",
+     "Sándalo",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "armaf-cdn-urban-elixir",
+   "dueno": "david",
+   "nombre": "Club de Nuit Urban Elixir",
+   "marca": "Armaf",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 77860,
+   "url": "https://www.fragrantica.es/perfume/Armaf/Club-De-Nuit-Urban-Elixir-77860.html",
+   "acordes": [
+    [
+     "ámbar",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "cítrico",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "almizclado",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "lavanda",
+     42
+    ],
+    [
+     "especiado suave",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Pimienta rosa",
+     "Azahar",
+     "Jazmín"
+    ],
+    "corazon": [
+     "Lavanda",
+     "Elemí",
+     "Geranio",
+     "Vetiver",
+     "Azafrán",
+     "Caléndula"
+    ],
+    "fondo": [
+     "Ambroxan",
+     "Ámbar",
+     "Cedro",
+     "Pachulí",
+     "Láudano"
+    ]
+   }
+  },
+  {
+   "id": "afnan-9pm-night-out",
+   "dueno": "david",
+   "nombre": "9 PM Night Out",
+   "marca": "Afnan",
+   "anio": 2026,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 123313,
+   "url": "https://www.fragrantica.es/perfume/Afnan/9-PM-Night-Out-123313.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "cálido especiado",
+     76
+    ],
+    [
+     "dulce",
+     66
+    ],
+    [
+     "tropical",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "lavanda",
+     42
+    ],
+    [
+     "floral",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pitahaya",
+     "Coñac",
+     "Lavanda",
+     "Manzana",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Toffee",
+     "Gamuza",
+     "Cardamomo",
+     "Cedro",
+     "Mahonial"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Akigalawood",
+     "Ambrofix",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "issey-leau-dissey-homme",
+   "dueno": "david",
+   "nombre": "L'Eau d'Issey pour Homme",
+   "marca": "Issey Miyake",
+   "anio": 1994,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 721,
+   "url": "https://www.fragrantica.es/perfume/Issey-Miyake/L-Eau-d-Issey-Pour-Homme-721.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "fresco especiado",
+     76
+    ],
+    [
+     "amaderado",
+     66
+    ],
+    [
+     "floral",
+     58
+    ],
+    [
+     "verde",
+     50
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Yuzu",
+     "Limón",
+     "Bergamota",
+     "Hierba luisa",
+     "Mandarina",
+     "Ciprés",
+     "Calone",
+     "Cilantro",
+     "Salvia",
+     "Estragón"
+    ],
+    "corazon": [
+     "Loto azul",
+     "Muguete",
+     "Nuez moscada",
+     "Geranio",
+     "Azafrán",
+     "Canela",
+     "Reseda"
+    ],
+    "fondo": [
+     "Vetiver",
+     "Almizcle",
+     "Cedro",
+     "Sándalo",
+     "Ámbar",
+     "Tabaco"
+    ]
+   }
+  },
+  {
+   "id": "banderas-blue-seduction",
+   "dueno": "david",
+   "nombre": "Blue Seduction",
+   "marca": "Antonio Banderas",
+   "anio": 2007,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 1088,
+   "url": "https://www.fragrantica.es/perfume/Antonio-Banderas/Blue-Seduction-1088.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "marino",
+     76
+    ],
+    [
+     "acuático",
+     66
+    ],
+    [
+     "verde",
+     58
+    ],
+    [
+     "fresco especiado",
+     50
+    ],
+    [
+     "ozónico",
+     42
+    ],
+    [
+     "fresco",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Melón",
+     "Bergamota",
+     "Menta",
+     "Grosella negra"
+    ],
+    "corazon": [
+     "Agua de mar",
+     "Manzana verde",
+     "Capuchino",
+     "Cardamomo",
+     "Nuez moscada"
+    ],
+    "fondo": [
+     "Notas amaderadas",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "nishane-hacivat",
+   "dueno": "david",
+   "nombre": "Hacivat",
+   "marca": "Nishane",
+   "anio": 2017,
+   "concentracion": "Extrait de Parfum",
+   "fragranticaId": 44174,
+   "url": "https://www.fragrantica.es/perfume/Nishane/Hacivat-44174.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "musgoso",
+     76
+    ],
+    [
+     "terroso",
+     66
+    ],
+    [
+     "afrutado",
+     58
+    ],
+    [
+     "dulce",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ],
+    [
+     "tropical",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Piña",
+     "Pomelo",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Cedro",
+     "Pachulí",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Musgo de roble",
+     "Notas amaderadas"
+    ]
+   }
+  },
+  {
+   "id": "jomilano-full-house",
+   "dueno": "david",
+   "nombre": "Game of Spades Full House",
+   "marca": "Jo Milano Paris",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 105095,
+   "url": "https://www.fragrantica.es/perfume/Jo-Milano-Paris/Game-of-Spades-Full-House-105095.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "ámbar",
+     76
+    ],
+    [
+     "fresco",
+     66
+    ],
+    [
+     "verde",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Cidra",
+     "Bergamota de Calabria",
+     "Naranja siciliana"
+    ],
+    "corazon": [
+     "Jengibre",
+     "Neroli",
+     "Canela de Ceilán"
+    ],
+    "fondo": [
+     "Té negro",
+     "Ambroxan",
+     "Madera de guayaco",
+     "Olíbano"
+    ]
+   }
+  },
+  {
+   "id": "mancera-french-riviera",
+   "dueno": "david",
+   "nombre": "French Riviera",
+   "marca": "Mancera",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 74636,
+   "url": "https://www.fragrantica.es/perfume/Mancera/French-Riviera-74636.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "marino",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "salado",
+     66
+    ],
+    [
+     "floral blanco",
+     58
+    ],
+    [
+     "dulce",
+     50
+    ],
+    [
+     "almizclado",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón",
+     "Naranja",
+     "Mandarina",
+     "Jengibre",
+     "Pimienta"
+    ],
+    "corazon": [
+     "Notas marinas",
+     "Flor de tiaré",
+     "Pino",
+     "Mimosa",
+     "Vetiver"
+    ],
+    "fondo": [
+     "Sal marina",
+     "Almizcle blanco",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "xerjoff-torino21",
+   "dueno": "david",
+   "nombre": "Torino21",
+   "marca": "Xerjoff",
+   "anio": 2021,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 70424,
+   "url": "https://www.fragrantica.es/perfume/Xerjoff/Torino21-70424.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "verde",
+     76
+    ],
+    [
+     "cítrico",
+     66
+    ],
+    [
+     "almizclado",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Menta",
+     "Limón",
+     "Albahaca",
+     "Tomillo"
+    ],
+    "corazon": [
+     "Grosella negra",
+     "Romero",
+     "Lavanda",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Verbena"
+    ]
+   }
+  },
+  {
+   "id": "givenchy-gentleman-society",
+   "dueno": "david",
+   "nombre": "Gentleman Society",
+   "marca": "Givenchy",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 78639,
+   "url": "https://www.fragrantica.es/perfume/Givenchy/Gentleman-Society-78639.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "amaderado",
+     88
+    ],
+    [
+     "vainilla",
+     76
+    ],
+    [
+     "cálido especiado",
+     66
+    ],
+    [
+     "floral amarillo",
+     58
+    ],
+    [
+     "herbal",
+     50
+    ],
+    [
+     "verde",
+     42
+    ],
+    [
+     "especiado suave",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Cardamomo",
+     "Salvia"
+    ],
+    "corazon": [
+     "Narciso",
+     "Vetiver de Haití",
+     "Vetiver de Madagascar"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Palo santo",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "givenchy-gentleman-reserve-privee",
+   "dueno": "david",
+   "nombre": "Gentleman Réserve Privée",
+   "marca": "Givenchy",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 71272,
+   "url": "https://www.fragrantica.es/perfume/Givenchy/Gentleman-Eau-de-Parfum-Reserve-Privee-71272.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "iris",
+     88
+    ],
+    [
+     "whisky",
+     76
+    ],
+    [
+     "atalcado",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "violeta",
+     50
+    ],
+    [
+     "cálido especiado",
+     42
+    ],
+    [
+     "terroso",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota"
+    ],
+    "corazon": [
+     "Iris",
+     "Castaña"
+    ],
+    "fondo": [
+     "Whisky",
+     "Notas amaderadas",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "jpg-le-beau-le-parfum",
+   "dueno": "david",
+   "nombre": "Le Beau Le Parfum",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum Intense",
+   "fragranticaId": 72158,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Le-Beau-Le-Parfum-72158.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "amaderado",
+     88
+    ],
+    [
+     "coco",
+     76
+    ],
+    [
+     "ámbar",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "tropical",
+     50
+    ],
+    [
+     "afrutado",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Piña",
+     "Iris",
+     "Jengibre",
+     "Ciprés"
+    ],
+    "corazon": [
+     "Coco",
+     "Notas amaderadas"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Sándalo",
+     "Ámbar",
+     "Ámbar gris"
+    ]
+   }
+  },
+  {
+   "id": "jpg-le-beau-paradise-garden",
+   "dueno": "david",
+   "nombre": "Le Beau Paradise Garden",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 88836,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Le-Beau-Paradise-Garden-88836.html",
+   "acordes": [
+    [
+     "verde",
+     100
+    ],
+    [
+     "coco",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "vainilla",
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ],
+    [
+     "acuático",
+     50
+    ],
+    [
+     "aromático",
+     42
+    ],
+    [
+     "afrutado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Notas verdes",
+     "Notas acuosas",
+     "Menta",
+     "Jengibre"
+    ],
+    "corazon": [
+     "Coco",
+     "Higo",
+     "Sal"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Sándalo"
+    ]
+   }
+  },
+  {
+   "id": "jpg-le-male",
+   "dueno": "david",
+   "nombre": "Le Male",
+   "marca": "Jean Paul Gaultier",
+   "anio": 1995,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 430,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Le-Male-430.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "fresco especiado",
+     76
+    ],
+    [
+     "lavanda",
+     66
+    ],
+    [
+     "cálido especiado",
+     58
+    ],
+    [
+     "verde",
+     50
+    ],
+    [
+     "atalcado",
+     42
+    ],
+    [
+     "dulce",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Menta",
+     "Cardamomo",
+     "Bergamota",
+     "Artemisa"
+    ],
+    "corazon": [
+     "Canela",
+     "Azahar",
+     "Alcaravea"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Haba tonka",
+     "Ámbar",
+     "Sándalo",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "jpg-le-male-elixir",
+   "dueno": "david",
+   "nombre": "Le Male Elixir",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2023,
+   "concentracion": "Parfum",
+   "fragranticaId": 81642,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Le-Male-Elixir-81642.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "miel",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "ámbar",
+     58
+    ],
+    [
+     "lavanda",
+     50
+    ],
+    [
+     "tabaco",
+     42
+    ],
+    [
+     "verde",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Menta"
+    ],
+    "corazon": [
+     "Vainilla",
+     "Benjuí"
+    ],
+    "fondo": [
+     "Miel",
+     "Haba tonka",
+     "Tabaco"
+    ]
+   }
+  },
+  {
+   "id": "jpg-ultra-male",
+   "dueno": "david",
+   "nombre": "Ultra Male",
+   "marca": "Jean Paul Gaultier",
+   "anio": 2015,
+   "concentracion": "Eau de Toilette Intense",
+   "fragranticaId": 30947,
+   "url": "https://www.fragrantica.es/perfume/Jean-Paul-Gaultier/Ultra-Male-30947.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "dulce",
+     66
+    ],
+    [
+     "canela",
+     58
+    ],
+    [
+     "cálido especiado",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ],
+    [
+     "lavanda",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pera",
+     "Lavanda",
+     "Menta",
+     "Bergamota",
+     "Limón"
+    ],
+    "corazon": [
+     "Canela",
+     "Esclarea",
+     "Alcaravea"
+    ],
+    "fondo": [
+     "Vainilla negra",
+     "Ámbar",
+     "Pachulí",
+     "Cedro"
+    ]
+   }
+  },
+  {
+   "id": "ch-bad-boy",
+   "dueno": "david",
+   "nombre": "Bad Boy",
+   "marca": "Carolina Herrera",
+   "anio": 2019,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 55449,
+   "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Bad-Boy-55449.html",
+   "acordes": [
+    [
+     "cálido especiado",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "cacao",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "dulce",
+     50
+    ],
+    [
+     "cítrico",
+     42
+    ],
+    [
+     "amaderado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pimienta blanca",
+     "Bergamota",
+     "Pimienta rosa"
+    ],
+    "corazon": [
+     "Cedro",
+     "Esclarea"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Cacao"
+    ]
+   }
+  },
+  {
+   "id": "ysl-myslf-le-parfum",
+   "dueno": "david",
+   "nombre": "MYSLF Le Parfum",
+   "marca": "Yves Saint Laurent",
+   "anio": 2024,
+   "concentracion": "Parfum",
+   "fragranticaId": 94983,
+   "url": "https://www.fragrantica.es/perfume/Yves-Saint-Laurent/MYSLF-Le-Parfum-94983.html",
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "cítrico",
+     66
+    ],
+    [
+     "dulce",
+     58
+    ],
+    [
+     "ámbar",
+     50
+    ],
+    [
+     "fresco especiado",
+     42
+    ],
+    [
+     "cálido especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pimienta negra"
+    ],
+    "corazon": [
+     "Azahar"
+    ],
+    "fondo": [
+     "Vainilla bourbon",
+     "Ámbar",
+     "Notas amaderadas",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "ysl-y-edp",
+   "dueno": "david",
+   "nombre": "Y Eau de Parfum",
+   "marca": "Yves Saint Laurent",
+   "anio": 2018,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 50757,
+   "url": "https://www.fragrantica.es/perfume/Yves-Saint-Laurent/Y-Eau-de-Parfum-50757.html",
+   "acordes": [
+    [
+     "aromático",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "amaderado",
+     76
+    ],
+    [
+     "afrutado",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "ámbar",
+     50
+    ],
+    [
+     "cítrico",
+     42
+    ],
+    [
+     "herbal",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Manzana",
+     "Jengibre",
+     "Bergamota"
+    ],
+    "corazon": [
+     "Salvia",
+     "Bayas de enebro",
+     "Geranio"
+    ],
+    "fondo": [
+     "Amberwood",
+     "Haba tonka",
+     "Cedro",
+     "Vetiver",
+     "Olíbano"
+    ]
+   }
+  },
+  {
+   "id": "valentino-born-in-roma",
+   "dueno": "david",
+   "nombre": "Born in Roma Uomo",
+   "marca": "Valentino",
+   "anio": 2019,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 55963,
+   "url": "https://www.fragrantica.es/perfume/Valentino/Valentino-Uomo-Born-in-Roma-55963.html",
+   "acordes": [
+    [
+     "mineral",
+     100
+    ],
+    [
+     "amaderado",
+     88
+    ],
+    [
+     "ozónico",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "acuático",
+     58
+    ],
+    [
+     "salado",
+     50
+    ],
+    [
+     "herbal",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Notas minerales",
+     "Hoja de violeta",
+     "Sal"
+    ],
+    "corazon": [
+     "Salvia",
+     "Jengibre"
+    ],
+    "fondo": [
+     "Notas amaderadas",
+     "Vetiver"
+    ]
+   }
+  },
+  {
+   "id": "dg-the-one-edp",
+   "dueno": "david",
+   "nombre": "The One for Men",
+   "marca": "Dolce & Gabbana",
+   "anio": 2015,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 31909,
+   "url": "https://www.fragrantica.es/perfume/Dolce-Gabbana/The-One-for-Men-Eau-de-Parfum-31909.html",
+   "acordes": [
+    [
+     "ámbar",
+     100
+    ],
+    [
+     "tabaco",
+     88
+    ],
+    [
+     "fresco especiado",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "cítrico",
+     58
+    ],
+    [
+     "cálido especiado",
+     50
+    ],
+    [
+     "dulce",
+     42
+    ],
+    [
+     "amaderado",
+     36
     ]
    ],
    "notas": {
     "salida": [
      "Pomelo",
-     "Limón",
-     "Menta",
-     "Bergamota",
-     "Pimienta rosa",
-     "Aldehídos",
-     "Cilantro"
+     "Cilantro",
+     "Albahaca"
     ],
     "corazon": [
+     "Cardamomo",
      "Jengibre",
-     "Nuez moscada",
-     "Jazmín",
-     "Melón"
+     "Azahar"
     ],
     "fondo": [
-     "Incienso",
      "Ámbar",
-     "Cedro",
-     "Sándalo",
-     "Amberwood",
-     "Pachulí",
-     "Láudano"
+     "Tabaco",
+     "Cedro"
     ]
-   },
-   "ejemplo": true
+   }
   },
   {
-   "id": "armani-adg-profumo",
+   "id": "versace-pour-homme",
    "dueno": "david",
-   "nombre": "Acqua di Giò Profumo",
-   "marca": "Giorgio Armani",
-   "anio": 2015,
-   "concentracion": "Parfum",
-   "fragranticaId": 29727,
-   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profumo-29727.html",
+   "nombre": "Versace Pour Homme",
+   "marca": "Versace",
+   "anio": 2008,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 2318,
+   "url": "https://www.fragrantica.es/perfume/Versace/Versace-Pour-Homme-2318.html",
    "acordes": [
     [
-     "aromático",
+     "cítrico",
      100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "fresco especiado",
+     76
+    ],
+    [
+     "floral",
+     66
+    ],
+    [
+     "rosa",
+     58
+    ],
+    [
+     "verde",
+     50
+    ],
+    [
+     "fresco",
+     42
+    ],
+    [
+     "almizclado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón",
+     "Bergamota",
+     "Neroli",
+     "Rosa de mayo"
+    ],
+    "corazon": [
+     "Jacinto",
+     "Cedro",
+     "Esclarea",
+     "Geranio"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Haba tonka",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "chanel-allure-homme-sport",
+   "dueno": "david",
+   "nombre": "Allure Homme Sport",
+   "marca": "Chanel",
+   "anio": 2004,
+   "concentracion": "Eau de Toilette",
+   "fragranticaId": 607,
+   "url": "https://www.fragrantica.es/perfume/Chanel/Allure-Homme-Sport-607.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "vainilla",
+     76
+    ],
+    [
+     "aldehídico",
+     66
     ],
     [
      "marino",
      58
     ],
     [
-     "fresco especiado",
-     56
+     "dulce",
+     50
     ],
     [
-     "ámbar",
-     45
+     "fresco especiado",
+     42
+    ],
+    [
+     "fresco",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja",
+     "Notas marinas",
+     "Aldehídos",
+     "Mandarina sanguina"
+    ],
+    "corazon": [
+     "Pimienta",
+     "Neroli",
+     "Cedro"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Haba tonka",
+     "Almizcle blanco",
+     "Ámbar",
+     "Vetiver",
+     "Elemí"
+    ]
+   }
+  },
+  {
+   "id": "hermes-terre-eau-givree",
+   "dueno": "david",
+   "nombre": "Terre d'Hermès Eau Givrée",
+   "marca": "Hermès",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 72439,
+   "url": "https://www.fragrantica.es/perfume/Hermes/Terre-d-Hermes-Eau-Givree-72439.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
     ],
     [
      "amaderado",
-     41
+     88
     ],
     [
-     "ahumado",
-     40
+     "fresco especiado",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "mineral",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Cidra"
+    ],
+    "corazon": [
+     "Bayas de enebro",
+     "Pimienta timur"
+    ],
+    "fondo": [
+     "Notas minerales",
+     "Notas amaderadas"
+    ]
+   }
+  },
+  {
+   "id": "rabanne-1-million-black",
+   "dueno": "david",
+   "nombre": "1 Million Black",
+   "marca": "Rabanne",
+   "anio": 2026,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 136741,
+   "url": "https://www.fragrantica.es/perfume/Rabanne/1-Million-Black-136741.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "tropical",
+     66
+    ],
+    [
+     "coco",
+     58
     ],
     [
      "cálido especiado",
-     39
+     50
+    ],
+    [
+     "aromático",
+     42
+    ],
+    [
+     "amaderado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Piña",
+     "Naranja sanguina",
+     "Cardamomo",
+     "Piña asada"
+    ],
+    "corazon": [
+     "Vainilla",
+     "Coco",
+     "Esclarea"
+    ],
+    "fondo": [
+     "Haba tonka",
+     "Ébano",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "rabanne-invictus-victory-elixir",
+   "dueno": "david",
+   "nombre": "Invictus Victory Elixir",
+   "marca": "Rabanne",
+   "anio": 2023,
+   "concentracion": "Parfum",
+   "fragranticaId": 78575,
+   "url": "https://www.fragrantica.es/perfume/Rabanne/Invictus-Victory-Elixir-78575.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "cálido especiado",
+     88
+    ],
+    [
+     "ámbar",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "dulce",
+     58
+    ],
+    [
+     "balsámico",
+     50
+    ],
+    [
+     "lavanda",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Cardamomo",
+     "Pimienta negra"
+    ],
+    "corazon": [
+     "Incienso",
+     "Pachulí"
+    ],
+    "fondo": [
+     "Vaina de vainilla",
+     "Haba tonka"
+    ]
+   }
+  },
+  {
+   "id": "armani-adg-profondo",
+   "dueno": "david",
+   "nombre": "Acqua di Giò Profondo",
+   "marca": "Giorgio Armani",
+   "anio": 2020,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 59532,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profondo-59532.html",
+   "acordes": [
+    [
+     "marino",
+     100
+    ],
+    [
+     "aromático",
+     88
     ],
     [
      "cítrico",
-     39
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "mineral",
+     42
+    ],
+    [
+     "salado",
+     36
     ]
    ],
    "notas": {
     "salida": [
      "Notas marinas",
+     "Aquozone",
+     "Bergamota",
+     "Mandarina verde"
+    ],
+    "corazon": [
+     "Romero",
+     "Lavanda",
+     "Ciprés",
+     "Lentisco"
+    ],
+    "fondo": [
+     "Notas minerales",
+     "Almizcle",
+     "Pachulí",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "armani-adg-profondo-parfum",
+   "dueno": "david",
+   "nombre": "Acqua di Giò Profondo Parfum",
+   "marca": "Giorgio Armani",
+   "anio": 2024,
+   "concentracion": "Parfum",
+   "fragranticaId": 90451,
+   "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profondo-Parfum-90451.html",
+   "acordes": [
+    [
+     "marino",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "pachulí",
+     66
+    ],
+    [
+     "salado",
+     58
+    ],
+    [
+     "floral amarillo",
+     50
+    ],
+    [
+     "amaderado",
+     42
+    ],
+    [
+     "ámbar",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Notas marinas",
+     "Mandarina verde"
+    ],
+    "corazon": [
+     "Mimosa"
+    ],
+    "fondo": [
+     "Pachulí",
+     "Láudano"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-jorge-di-profumo",
+   "dueno": "david",
+   "nombre": "Jorge di Profumo",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 92629,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Jorge-di-Profumo-92629.html",
+   "acordes": [
+    [
+     "fresco especiado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "lavanda",
+     66
+    ],
+    [
+     "amaderado",
+     58
+    ],
+    [
+     "tabaco",
+     50
+    ],
+    [
+     "cálido especiado",
+     42
+    ],
+    [
+     "atalcado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Pimienta negra",
+     "Limón siciliano"
+    ],
+    "corazon": [
+     "Lavanda",
+     "Tabaco",
+     "Geranio"
+    ],
+    "fondo": [
+     "Sándalo",
+     "Vetiver",
+     "Almizcle"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-fusion-intense",
+   "dueno": "david",
+   "nombre": "Fusion Intense",
+   "marca": "Maison Alhambra",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 100477,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Fusion-Intense-100477.html",
+   "acordes": [
+    [
+     "amaderado",
+     100
+    ],
+    [
+     "aromático",
+     88
+    ],
+    [
+     "cuero",
+     76
+    ],
+    [
+     "almendra",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "ámbar",
+     50
+    ],
+    [
+     "atalcado",
+     42
+    ],
+    [
+     "lavanda",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Lavanda",
+     "Esclarea"
+    ],
+    "corazon": [
+     "Almendra amarga",
+     "Cuero",
+     "Vainilla",
+     "Iris"
+    ],
+    "fondo": [
+     "Cuero",
+     "Maderas blancas",
+     "Haba tonka",
+     "Cashmeran",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-jean-lowe-immortal",
+   "dueno": "david",
+   "nombre": "Jean Lowe Immortal",
+   "marca": "Maison Alhambra",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 83666,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Jean-Lowe-Immortal-83666.html",
+   "acordes": [
+    [
+     "fresco especiado",
+     100
+    ],
+    [
+     "cítrico",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "ámbar",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "almizclado",
+     50
+    ],
+    [
+     "herbal",
+     42
+    ],
+    [
+     "acuático",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Jengibre",
+     "Pomelo",
      "Bergamota"
     ],
     "corazon": [
      "Romero",
+     "Notas acuosas",
      "Salvia",
      "Geranio"
     ],
     "fondo": [
-     "Incienso",
-     "Pachulí"
+     "Ambroxan",
+     "Ámbar",
+     "Láudano"
     ]
-   },
-   "ejemplo": true
+   }
+  },
+  {
+   "id": "alhambra-philos-pura",
+   "dueno": "david",
+   "nombre": "Philos Pura",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 95874,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Philos-Pura-95874.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "vainilla",
+     66
+    ],
+    [
+     "almizclado",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ],
+    [
+     "fresco especiado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Naranja",
+     "Bergamota",
+     "Limón"
+    ],
+    "corazon": [
+     "Frutas"
+    ],
+    "fondo": [
+     "Vainilla de Madagascar",
+     "Almizcle blanco",
+     "Ámbar"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-maitre-de-blue",
+   "dueno": "david",
+   "nombre": "Maître de Blue",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 95880,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Maitre-de-Blue-95880.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "fresco especiado",
+     88
+    ],
+    [
+     "ámbar",
+     76
+    ],
+    [
+     "aromático",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ],
+    [
+     "amaderado",
+     50
+    ],
+    [
+     "aldehídico",
+     42
+    ],
+    [
+     "verde",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pomelo",
+     "Limón",
+     "Aldehídos",
+     "Menta",
+     "Bergamota",
+     "Pimienta rosa"
+    ],
+    "corazon": [
+     "Jengibre",
+     "Jazmín",
+     "Nuez moscada",
+     "Melón"
+    ],
+    "fondo": [
+     "Ámbar",
+     "Pachulí",
+     "Láudano",
+     "Sándalo",
+     "Incienso",
+     "Agarwood"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-bad-homme",
+   "dueno": "david",
+   "nombre": "B.A.D. Homme",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 94156,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/B-A-D-Homme-94156.html",
+   "acordes": [
+    [
+     "cacao",
+     100
+    ],
+    [
+     "cálido especiado",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "dulce",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "cítrico",
+     50
+    ],
+    [
+     "amaderado",
+     42
+    ],
+    [
+     "especiado suave",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón",
+     "Pimienta blanca",
+     "Pimienta rosa"
+    ],
+    "corazon": [
+     "Cedro",
+     "Salvia"
+    ],
+    "fondo": [
+     "Cacao",
+     "Haba tonka"
+    ]
+   }
   },
   {
    "id": "jpg-divine",

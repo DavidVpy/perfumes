@@ -54,6 +54,14 @@ const ACORDES = {
   "lactónico":        { c: "#F1E8D6", t: "#3A3330", calor: 0.4, noche: .60 },
   "animálico":        { c: "#8C6A4E", t: "#fff", calor: 0.5, noche: .70 },
   "ron":              { c: "#9A5A2B", t: "#fff", calor: 0.8, noche: .80 },
+  "coco":             { c: "#F2E8D8", t: "#3A3330", calor: -0.3, noche: .45 },
+  "arena":            { c: "#E2CFA5", t: "#3A3330", calor: -0.4, noche: .30 },
+  "aldehídico":       { c: "#E6ECF0", t: "#3A3330", calor: -0.2, noche: .45 },
+  "conífera":         { c: "#3F7A5A", t: "#fff", calor: 0.0, noche: .40 },
+  "musgoso":          { c: "#6F8A5A", t: "#fff", calor: 0.3, noche: .55 },
+  "especiado suave":  { c: "#C9906B", t: "#fff", calor: 0.4, noche: .60 },
+  "caramelo":         { c: "#C47F3A", t: "#fff", calor: 0.8, noche: .80 },
+  "whisky":           { c: "#B0702C", t: "#fff", calor: 0.9, noche: .85 },
 };
 const acorde = (n) => ACORDES[n] || { c: "#CFC4B6", calor: 0.2, noche: .5 };
 const OWNERS = { david: "David", cecilia: "Cecilia" };
@@ -250,7 +258,7 @@ function openDetail(id) {
   const maxV = Math.max(1, ...(p.acordes || []).map((a) => a[1]));
   const accords = (p.acordes || []).slice(0, 8).map(([a, v], n) =>
     `<div style="--c:${acorde(a).c};--v:${(v / maxV).toFixed(3)};--n:${n}"><span>${esc(a)}</span><em></em></div>`).join("");
-  const tiers = [["salida", "Salida"], ["corazon", "Corazón"], ["fondo", "Fondo"]]
+  const tiers = [["salida", "Salida"], ["corazon", "Corazón"], ["fondo", "Fondo"], ["general", "Principales"]]
     .filter(([k]) => p.notas?.[k]?.length)
     .map(([k, l]) => `<div class="dc__tier"><b>${l}</b><p>${p.notas[k].map(esc).join(", ")}</p></div>`).join("");
   const seasonIcons = SEASONS.map((s) => `<span class="${has && (s === topSeason || pf.temporadas[s.k] >= 0.8) ? "on" : ""}" title="${s.label}" aria-label="${s.label}">${icon(s.icon)}</span>`).join("");
