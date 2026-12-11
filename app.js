@@ -322,6 +322,8 @@ function guardarOpinion(id, o, cambio) {
 }
 /* ---------- Compartido en la nube (Vercel + Upstash), protegido con la clave de la casa ---------- */
 const CLAVE_KEY = "pf.clave", PEND_KEY = "pf.pend";
+const QUIEN_KEY = "pf.quien";
+const quien = () => { try { const q = localStorage.getItem(QUIEN_KEY); return q === "david" || q === "cecilia" ? q : ""; } catch { return ""; } };
 const clave = () => { try { return localStorage.getItem(CLAVE_KEY) || ""; } catch { return ""; } };
 const pendientes = () => { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "[]"); } catch { return []; } };
 const setPend = (l) => { try { localStorage.setItem(PEND_KEY, JSON.stringify(l)); } catch {} };
@@ -366,7 +368,7 @@ async function pedirClave() {
     const local = opiniones();
     if (Object.keys(local).length) await api("POST", { accion: "importar", datos: local }, k);
     await sincronizar();
-    toast("Listo: ahora se comparte con la familia");
+    toast(quien() ? "Listo: ahora se comparte con la familia" : "Listo. Ahora elegí quién usa este celular");
     const pid = $(".dc__bottom")?.dataset.pid; if (pid) renderOpinion(pid);
   } catch (e) {
     toast(e.code === 401 ? "Clave incorrecta" : e.code === 404 ? "Esta dirección no puede compartir: abrí la app desde Vercel" : "No se pudo conectar, probá de nuevo");
@@ -409,6 +411,7 @@ function renderOpinion(id) {
     return `
       <div class="op__note">
         <div class="op__meta">
+          ${c.autor ? `<span class="op__who" style="--w:var(--${c.autor})">${OWNERS[c.autor] || ""}</span>` : ""}
           <span>${fecha(c)}</span>${clima(c)}
           ${editar ? `<span class="op__note-tools">
             <button class="op__tool" data-editnote="${esc(c.fecha)}" aria-label="Editar nota">${icon("i-edit")}</button>
@@ -418,7 +421,10 @@ function renderOpinion(id) {
         <p>${esc(c.texto)}</p>
       </div>`;
   };
-  const sync = `<p class="op__sync">${clave() ? `${icon("i-check")} Compartido con la familia` : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>`;
+  const elegir = `<span class="op__ask">¿Quién usa este celular? <button type="button" class="op__who-btn" data-quien="david">David</button><button type="button" class="op__who-btn" data-quien="cecilia">Cecilia</button></span>`;
+  const sync = `<p class="op__sync">${clave()
+    ? (quien() ? `${icon("i-check")} Compartido · sos <b style="color:var(--${quien()})">${OWNERS[quien()]}</b> · <button type="button" data-quien-cambiar>Cambiar</button>` : `${icon("i-check")} Compartido con la familia · ${elegir}`)
+    : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>`;
   if (!editar) {
     pane.innerHTML = `
       <div class="op op--view">
@@ -449,12 +455,13 @@ function renderOpinion(id) {
         </div>
         <p class="op__hint">${vacio ? "Deslizá sobre los frasquitos o usá − / + para los decimales." : `Calificación: <b id="op-val">${o.nota ? fmtNota(o.nota) : "–"}</b>/10 · deslizá o usá − / +`}</p>
       </div>
+      ${clave() && !quien() ? `<p class="op__sync op__sync--ask">${elegir}</p>` : ""}
       <form class="op__form" id="op-form">
         <textarea id="op-text" rows="2" maxlength="400" placeholder="Agregar una nota: ¿qué te pareció?" aria-label="Nueva nota"></textarea>
         <button class="pill pill--blue" type="submit">Guardar</button>
       </form>
       ${notas.length ? `<div class="op__list">${notas.map(nota).join("")}</div>` : `<p class="op__empty">Cada nota guarda la fecha y el clima de ese momento.</p>`}
-      ${sync}
+      ${clave() && !quien() ? `<p class="op__sync">${icon("i-check")} Compartido con la familia</p>` : sync}
     </div>`;
 }
 function setNota(id, n, save = true) {
@@ -493,6 +500,9 @@ function bindOpinion() {
       return;
     }
     if (e.target.closest("[data-sync]")) { pedirClave(); return; }
+    const qb = e.target.closest("[data-quien]");
+    if (qb) { try { localStorage.setItem(QUIEN_KEY, qb.dataset.quien); } catch {} toast(`Listo: tus notas van a decir ${OWNERS[qb.dataset.quien]}`); renderOpinion(pidOf()); return; }
+    if (e.target.closest("[data-quien-cambiar]")) { try { localStorage.removeItem(QUIEN_KEY); } catch {} renderOpinion(pidOf()); return; }
     if (e.target.closest("[data-opedit]")) { opUI.editar = true; opUI.notaEdit = null; renderOpinion(pidOf()); $(".dc__pane--op").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     if (e.target.closest("[data-opdone]")) { opUI.editar = false; opUI.notaEdit = null; renderOpinion(pidOf()); renderList(); return; }
     const en = e.target.closest("[data-editnote]");
@@ -521,7 +531,7 @@ function bindOpinion() {
     e.preventDefault();
     const txt = $("#op-text").value.trim(); if (!txt) { $("#op-text").focus(); return; }
     const id = pidOf(), o = opinion(id);
-    const item = { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen() };
+    const item = { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen(), ...(quien() ? { autor: quien() } : {}) };
     o.comentarios = [...(o.comentarios || []), item];
     guardarOpinion(id, o, { accion: "agregar", item }); renderOpinion(id); toast("Nota guardada con el clima de ahora");
   });

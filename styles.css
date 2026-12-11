@@ -660,3 +660,12 @@ a { color: var(--blue); text-decoration: none; }
 .op__note-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
 .op__btn { height: 32px; padding: 0 14px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 600; }
 .op__btn--plain { background: transparent; color: var(--label-2); }
+
+/* ====== v15: quién escribió cada nota ====== */
+.op__who { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--w); }
+.op__who::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.op__ask { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.op__sync .op__who-btn { height: 28px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.op__sync .op__who-btn[data-quien="david"] { color: var(--david); }
+.op__sync .op__who-btn[data-quien="cecilia"] { color: var(--cecilia); }
+.op__sync--ask { margin: 0; padding: 8px 10px; border-radius: 12px; background: #fff; color: var(--label); }

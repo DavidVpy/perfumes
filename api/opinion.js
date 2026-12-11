@@ -20,6 +20,7 @@ const limpiar = (o) => ({
   nota: Math.round(Math.min(10, Math.max(0, +o.nota || 0)) * 10) / 10,
   comentarios: (Array.isArray(o.comentarios) ? o.comentarios : []).slice(-200).map((c) => ({
     texto: String(c.texto || "").slice(0, 400), fecha: String(c.fecha || ""), clima: c.clima && typeof c.clima === "object" ? c.clima : null,
+    ...(c.autor === "david" || c.autor === "cecilia" ? { autor: c.autor } : {}),
   })).filter((c) => c.texto && c.fecha),
 });
 const unir = (a, b) => {
