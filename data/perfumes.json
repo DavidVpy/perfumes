@@ -1843,9 +1843,55 @@
    "nombre": "Girl Suprema N°263",
    "marca": "Millanel",
    "concentracion": "Eau de Parfum",
-   "acordes": [],
-   "notas": {},
-   "pendiente": true
+   "acordes": [
+    [
+     "floral blanco",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "amaderado",
+     66
+    ],
+    [
+     "aromático",
+     58
+    ],
+    [
+     "ámbar",
+     50
+    ],
+    [
+     "nardo",
+     42
+    ],
+    [
+     "dulce",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Frutas del bosque",
+     "Jazmín egipcio"
+    ],
+    "corazon": [
+     "Haba tonka",
+     "Nardo"
+    ],
+    "fondo": [
+     "Vetiver"
+    ]
+   },
+   "inspiradoEn": "Good Girl Suprême de Carolina Herrera",
+   "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-Supreme-61769.html"
   }
  ]
 }

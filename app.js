@@ -173,21 +173,17 @@ function filtered() {
 
 function cardHTML(p, n) {
   const pf = perfil(p);
-  const tops = SEASONS.filter((s) => pf.temporadas[s.k] >= 0.75).slice(0, 2);
+  const tops = p.acordes?.length ? SEASONS.filter((s) => pf.temporadas[s.k] >= 0.75).slice(0, 2) : [];
   const climate = [...tops.map((s) => `<span title="${s.label}">${icon(s.icon)}</span>`),
-    pf.nocheLvl >= 0.65 ? `<span title="Noche">${icon("i-moon")}</span>` : ""].join("");
+    p.acordes?.length && pf.nocheLvl >= 0.65 ? `<span title="Noche">${icon("i-moon")}</span>` : ""].join("");
   const bars = (p.acordes || []).slice(0, 5).map(([a, v]) => `<i style="--c:${acorde(a).c};--v:${v}"></i>`).join("");
-  const tags = (p.acordes || []).slice(0, 3).map((a) => a[0]).join(" · ");
   return `<button class="card" data-id="${esc(p.id)}" data-owner="${esc(p.dueno)}" style="--n:${n}" aria-label="${esc(p.nombre)} de ${esc(p.marca)}, de ${OWNERS[p.dueno] || ""}">
-    <div class="card__img">${imgHTML(p)}
-      <span class="card__owner">${OWNERS[p.dueno] || ""}</span>
-      <span class="card__climate">${climate}</span>
-    </div>
+    <div class="card__img">${imgHTML(p)}<span class="card__climate">${climate}</span></div>
     <div class="card__body">
-      <span class="card__brand">${esc(p.marca)}</span>
+      <span class="card__owner">${OWNERS[p.dueno] || ""}</span>
       <h3 class="card__name">${esc(p.nombre)}</h3>
+      <span class="card__brand">${esc(p.marca)}</span>
       <div class="card__accords" aria-hidden="true">${bars}</div>
-      <span class="card__tags">${esc(tags)}</span>
     </div>
   </button>`;
 }
@@ -246,51 +242,55 @@ function openDetail(id) {
   const p = all().find((x) => x.id === id);
   if (!p) return;
   const pf = perfil(p);
+  const has = !!p.acordes?.length;
   const topSeason = SEASONS.reduce((a, s) => (pf.temporadas[s.k] > pf.temporadas[a.k] ? s : a), SEASONS[0]);
-  const maxV = Math.max(...(p.acordes || [[0, 1]]).map((a) => a[1]));
-  const accords = (p.acordes || []).map(([a, v], n) => {
-    const A = acorde(a);
-    return `<div class="accord" style="--c:${A.c};--v:${(v / maxV).toFixed(3)};--n:${n};--t:${v / maxV > .35 && A.t ? A.t : "var(--ink)"}"><div class="accord__bar"></div><span>${esc(a)}</span></div>`;
-  }).join("");
-  const tiers = [["salida", "Salida", "lo primero"], ["corazon", "Corazón", "a la hora"], ["fondo", "Fondo", "lo que queda"]]
+  const maxV = Math.max(1, ...(p.acordes || []).map((a) => a[1]));
+  const accords = (p.acordes || []).map(([a, v], n) =>
+    `<div class="accord" style="--c:${acorde(a).c};--v:${(v / maxV).toFixed(3)};--n:${n}"><span>${esc(a)}</span><div class="accord__track"><div class="accord__bar"></div></div></div>`).join("");
+  const tiers = [["salida", "Salida"], ["corazon", "Corazón"], ["fondo", "Fondo"]]
     .filter(([k]) => p.notas?.[k]?.length)
-    .map(([k, l, s]) => `<div class="tier"><div class="tier__name">${l}<small>${s}</small></div><div class="notes">${p.notas[k].map((x, n) => `<span class="note" style="--n:${n}">${esc(x)}</span>`).join("")}</div></div>`).join("");
+    .map(([k, l]) => `<div class="tier"><div class="tier__name">${l}</div><div class="notes">${p.notas[k].map((x, n) => `<span class="note" style="--n:${n}">${esc(x)}</span>`).join("")}</div></div>`).join("");
   const seasons = SEASONS.map((s) => `<div class="season ${s === topSeason ? "is-top" : ""}">${icon(s.icon)}<span>${s.label}</span><div class="season__lvl"><i style="--v:${pf.temporadas[s.k].toFixed(2)}"></i></div></div>`).join("");
   const isLocal = state.locales.some((x) => x.id === p.id);
+  const meta = [p.concentracion, p.anio].filter(Boolean).map(esc).join(" · ");
 
   $("#detail-body").innerHTML = `
     <div class="sheet__grab" aria-hidden="true"></div>
-    <button class="btn-icon sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
-    <article class="d" data-owner="${esc(p.dueno)}" style="--os:var(--${p.dueno}-soft);--oc:var(--${p.dueno})">
-      <div class="d__hero">${imgHTML(p, true)}</div>
-      <div class="d__info">
-        <div class="d__meta"><span class="d__owner">${OWNERS[p.dueno] || ""}</span>${p.concentracion ? `<span>${esc(p.concentracion)}</span>` : ""}${p.anio ? `<span class="dot"></span><span>${p.anio}</span>` : ""}</div>
+    <button class="sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
+    <article style="--oc:var(--${esc(p.dueno)})">
+      <div class="d__hero">
+        ${imgHTML(p, true)}
+        <span class="d__owner">${OWNERS[p.dueno] || ""}</span>
         <h2 class="d__name" id="d-name">${esc(p.nombre)}</h2>
         <p class="d__brand">${esc(p.marca)}</p>
-
-        ${accords ? `<section class="d__section"><h3 class="d__label">Acordes principales</h3><div class="accords">${accords}</div></section>` : ""}
-        ${tiers ? `<section class="d__section"><h3 class="d__label">Notas</h3><div class="pyramid">${tiers}</div></section>` : ""}
-
-        ${!p.acordes?.length ? `<p class="ideal">Todavía no tenemos las notas de este perfume, así que no entra en las recomendaciones.</p>` : `<section class="d__section">
-          <h3 class="d__label">Cuándo usarlo</h3>
-          <div class="climate">${seasons}</div>
-          <div class="daynight">
-            <div class="season ${pf.dia >= pf.nocheLvl ? "is-top" : ""}">${icon("i-sun")}<span>Día</span><div class="season__lvl"><i style="--v:${pf.dia.toFixed(2)}"></i></div></div>
-            <div class="season ${pf.nocheLvl > pf.dia ? "is-top" : ""}">${icon("i-moon")}<span>Noche</span><div class="season__lvl"><i style="--v:${pf.nocheLvl.toFixed(2)}"></i></div></div>
+        ${meta ? `<p class="d__meta">${meta}</p>` : ""}
+      </div>
+      <div class="d__body">
+        ${p.inspiradoEn ? `<p class="d__insp">Inspirado en <b>${esc(p.inspiradoEn)}</b>. Las notas son las del original.</p>` : ""}
+        ${has ? `
+          <p class="group-label">Cuándo usarlo</p>
+          <div class="group">
+            <div class="climate">${seasons}</div>
+            <div class="daynight">
+              <div class="season ${pf.dia >= pf.nocheLvl ? "is-top" : ""}">${icon("i-sun")}<span>Día</span><div class="season__lvl"><i style="--v:${pf.dia.toFixed(2)}"></i></div></div>
+              <div class="season ${pf.nocheLvl > pf.dia ? "is-top" : ""}">${icon("i-moon")}<span>Noche</span><div class="season__lvl"><i style="--v:${pf.nocheLvl.toFixed(2)}"></i></div></div>
+            </div>
+            <p class="ideal">Brilla con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>. ${climaFrase(pf)}</p>
           </div>
-          <p class="ideal">Brilla con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>. ${climaFrase(pf)}</p>
-        </section>`}
-
-        <div class="d__actions">
-          ${p.url ? `<a class="btn btn--ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${icon("i-external")} Ver en Fragrantica</a>` : ""}
-          ${isLocal ? `<button class="btn btn--ghost" data-del="${esc(p.id)}">${icon("i-trash")} Quitar</button>` : ""}
-        </div>
+          <p class="group-label">Acordes principales</p>
+          <div class="group accords">${accords}</div>` : `<p class="d__insp">Todavía no tenemos las notas de este perfume, así que no entra en las recomendaciones.</p>`}
+        ${tiers ? `<p class="group-label">Notas</p><div class="group">${tiers}</div>` : ""}
+        ${p.url || isLocal ? `<div class="group d__actions">
+          ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Fragrantica ${icon("i-external")}</a>` : ""}
+          ${isLocal ? `<button class="danger" data-del="${esc(p.id)}">Quitar de este dispositivo</button>` : ""}
+        </div>` : ""}
       </div>
     </article>`;
   wireImages($("#detail-body"));
   $("#detail-body").scrollTop = 0;
   openSheet($("#detail"));
 }
+
 function climaFrase(pf) {
   if (pf.calor < -0.45) return "Fresco y liviano: perfecto para el calor de Asunción.";
   if (pf.calor < -0.1) return "Versátil, va bien en días templados y cálidos.";
@@ -350,7 +350,8 @@ function renderWeather(stale = false) {
   const d = WMO(w.code, w.day);
   $("#w-temp").textContent = Math.round(w.temp);
   $("#w-temp").classList.remove("skel");
-  $("#w-desc").textContent = d.t + (w.max != null ? ` · máx ${Math.round(w.max)}° mín ${Math.round(w.min)}°` : "") + (stale ? " · sin conexión" : "");
+  $("#w-desc").textContent = d.t + (stale ? " · sin conexión" : "");
+  $("#w-range").textContent = w.max != null ? `Máx ${Math.round(w.max)}°  Mín ${Math.round(w.min)}°` : "";
   $("#w-icon use").setAttribute("href", "#" + d.i);
   $("#w-feel").textContent = Math.round(w.feel) + "°";
   $("#w-hum").textContent = Math.round(w.hum) + "%";
@@ -396,25 +397,26 @@ function renderRecs(swapOwner) {
   box.classList.toggle("two", owners.length === 2);
   box.innerHTML = owners.map((o) => {
     const r = ranking(o);
-    const color = `--who:var(--${o});--tint:var(--${o}-soft)`;
-    if (!r.length) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why" style="margin-top:10px">Todavía no hay perfumes cargados.</p></div></div>`;
+    const color = `--who:var(--${o})`;
+    if (!r.length) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why">Todavía no hay perfumes cargados.</p></div></div>`;
     const p = r[state.recIdx[o] % r.length];
     return `<article class="rec ${swapOwner === o ? "swap" : ""}" style="${color}">
-      <div>
+      <div class="rec__img">${imgHTML(p, true)}</div>
+      <div class="rec__body">
         <span class="rec__who">Para ${OWNERS[o]}</span>
-        <p class="rec__brand">${esc(p.marca)}</p>
         <h3 class="rec__name">${esc(p.nombre)}</h3>
+        <p class="rec__brand">${esc(p.marca)}</p>
         <p class="rec__why">${esc(porQue(p))}</p>
         <div class="rec__actions">
-          <button class="btn btn--solid" data-open="${esc(p.id)}">Ver ficha</button>
-          ${r.length > 1 ? `<button class="btn btn--ghost" data-next="${o}">${icon("i-refresh")} Otra</button>` : ""}
+          <button class="pill pill--tint" data-open="${esc(p.id)}">Ver ficha</button>
+          ${r.length > 1 ? `<button class="pill pill--gray pill--icon" data-next="${o}" aria-label="Otra opción para ${OWNERS[o]}">${icon("i-refresh")}</button>` : ""}
         </div>
       </div>
-      <div class="rec__img">${imgHTML(p, true)}</div>
     </article>`;
   }).join("");
   wireImages(box);
 }
+
 
 /* ---------- Agregar (solo en este dispositivo) ---------- */
 function parseFragrantica(u) {
@@ -444,6 +446,7 @@ function setOwner(o, save = true) {
   if (save) localStorage.setItem(LS.owner, o);
   const btns = $$(".seg__btn");
   btns.forEach((b, i) => { const on = b.dataset.owner === o; b.setAttribute("aria-checked", on); if (on) $(".seg__pill").style.setProperty("--i", i); });
+  $("#notice").hidden = !state.base.some((p) => p.ejemplo && (o === "todos" || p.dueno === o));
   renderRecs(); renderList();
 }
 function setView(v, animate = true) {
@@ -529,7 +532,17 @@ function bind() {
 }
 
 /* ---------- Inicio ---------- */
+function setupChrome() {
+  const d = new Date();
+  $("#today").textContent = d.toLocaleDateString("es-PY", { weekday: "long", day: "numeric", month: "long" });
+  const nav = $("#nav");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => nav.classList.toggle("is-scrolled", !e.isIntersecting), { rootMargin: "-44px 0px 0px 0px" }).observe($("#big-title"));
+  }
+}
+
 async function init() {
+  setupChrome();
   bind();
   setView(state.view, false);
   try {

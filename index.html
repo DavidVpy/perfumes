@@ -5,18 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Perfumería · David &amp; Cecilia</title>
   <meta name="description" content="Nuestra colección de perfumes, con notas, clima ideal y una recomendación según el clima de Asunción.">
-  <meta name="theme-color" content="#F6F1EA">
+  <meta name="theme-color" content="#F2F2F7">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Perfumería">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,20 +44,23 @@
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9Z"/><path d="M19 17v4M17 19h4"/></symbol>
       <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
     </defs>
   </svg>
 
   <a class="skip" href="#coleccion">Ir a la colección</a>
 
-  <header class="topbar">
-    <div class="topbar__inner">
-      <div class="brand">
-        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="5" rx="1.2"/><path d="M14 8h4v3h-4z"/><rect x="6" y="11" width="20" height="18" rx="5"/></svg>
-        <div>
-          <p class="brand__eyebrow">David &amp; Cecilia</p>
-          <h1 class="brand__title">Perfumería</h1>
-        </div>
-      </div>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <span class="nav__title" aria-hidden="true">Perfumería</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="hero">
+      <p class="hero__date" id="today"></p>
+      <h1 class="hero__title" id="big-title">Perfumería</h1>
       <div class="seg" role="radiogroup" aria-label="Ver perfumes de">
         <button class="seg__btn" role="radio" aria-checked="true" data-owner="todos">Todos</button>
         <button class="seg__btn" role="radio" aria-checked="false" data-owner="david">David</button>
@@ -68,51 +68,49 @@
         <span class="seg__pill" aria-hidden="true"></span>
       </div>
     </div>
-  </header>
 
-  <main>
     <section class="now" aria-labelledby="now-title">
       <div class="weather" id="weather" aria-live="polite">
-        <div class="weather__place"><svg class="ic"><use href="#i-pin"/></svg> Asunción · <span id="w-time">ahora</span></div>
-        <div class="weather__main">
-          <svg class="weather__icon ic" id="w-icon"><use href="#i-cloud-sun"/></svg>
+        <div class="weather__top">
           <div>
-            <p class="weather__temp"><span id="w-temp" class="skel">--</span><sup>°C</sup></p>
-            <p class="weather__desc" id="w-desc"><span class="skel">Cargando clima…</span></p>
+            <p class="weather__place">Asunción <svg class="ic"><use href="#i-nav"/></svg></p>
+            <p class="weather__temp"><span id="w-temp" class="skel">--</span>°</p>
+          </div>
+          <div class="weather__right">
+            <svg class="weather__icon ic" id="w-icon"><use href="#i-cloud-sun"/></svg>
+            <p class="weather__desc" id="w-desc"><span class="skel">Cargando…</span></p>
+            <p class="weather__range" id="w-range"></p>
           </div>
         </div>
         <ul class="weather__meta">
-          <li><svg class="ic"><use href="#i-sun"/></svg> Sensación <b id="w-feel">--</b></li>
-          <li><svg class="ic"><use href="#i-drop"/></svg> Humedad <b id="w-hum">--</b></li>
-          <li><svg class="ic"><use href="#i-wind"/></svg> Viento <b id="w-wind">--</b></li>
+          <li><span>Sensación</span><b id="w-feel">--</b></li>
+          <li><span>Humedad</span><b id="w-hum">--</b></li>
+          <li><span>Viento</span><b id="w-wind">--</b></li>
         </ul>
-        <button class="btn-icon weather__refresh" id="w-refresh" aria-label="Actualizar clima"><svg class="ic"><use href="#i-refresh"/></svg></button>
+        <button class="weather__refresh" id="w-refresh" aria-label="Actualizar clima"><svg class="ic"><use href="#i-refresh"/></svg></button>
+        <span class="sr" id="w-time"></span>
       </div>
 
       <div class="recs">
-        <h2 class="recs__title" id="now-title"><svg class="ic"><use href="#i-sparkle"/></svg> Para este momento</h2>
+        <h2 class="section-title" id="now-title">Para este momento</h2>
         <div class="recs__list" id="recs"></div>
       </div>
     </section>
 
     <section class="collection" id="coleccion" aria-labelledby="col-title">
       <div class="collection__head">
-        <div>
-          <h2 class="collection__title" id="col-title">La colección</h2>
-          <p class="collection__count" id="count"></p>
-        </div>
-        <div class="collection__tools">
-          <label class="search">
-            <svg class="ic"><use href="#i-search"/></svg>
-            <span class="sr">Buscar perfume</span>
-            <input id="q" type="search" placeholder="Buscar perfume, marca o nota" autocomplete="off">
-          </label>
-          <div class="viewtoggle" role="radiogroup" aria-label="Forma de ver">
-            <button role="radio" aria-checked="true" data-view="carrusel" aria-label="Carrusel"><svg class="ic"><use href="#i-carousel"/></svg></button>
-            <button role="radio" aria-checked="false" data-view="cuadricula" aria-label="Cuadrícula"><svg class="ic"><use href="#i-grid"/></svg></button>
-          </div>
+        <h2 class="section-title" id="col-title">Colección <span class="count" id="count"></span></h2>
+        <div class="viewtoggle" role="radiogroup" aria-label="Forma de ver">
+          <button role="radio" aria-checked="true" data-view="carrusel" aria-label="Carrusel"><svg class="ic"><use href="#i-carousel"/></svg></button>
+          <button role="radio" aria-checked="false" data-view="cuadricula" aria-label="Cuadrícula"><svg class="ic"><use href="#i-grid"/></svg></button>
         </div>
       </div>
+
+      <label class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span class="sr">Buscar perfume</span>
+        <input id="q" type="search" placeholder="Buscar perfume, marca o nota" autocomplete="off">
+      </label>
 
       <div class="chips" role="radiogroup" aria-label="Filtrar por clima" id="chips">
         <button class="chip" role="radio" aria-checked="true" data-f="todos">Todos</button>
@@ -126,21 +124,21 @@
       <p class="notice" id="notice" hidden></p>
 
       <div class="stage" id="stage">
-        <button class="nav nav--prev btn-icon" id="prev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button class="arrow arrow--prev" id="prev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button>
         <div class="list list--carrusel" id="list"></div>
-        <button class="nav nav--next btn-icon" id="next" aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="arrow arrow--next" id="next" aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
       </div>
       <p class="empty" id="empty" hidden>No hay perfumes con ese filtro.</p>
 
-      <div class="addrow">
-        <button class="btn btn--ghost" id="open-add"><svg class="ic"><use href="#i-plus"/></svg> Agregar perfume</button>
+      <div class="group addrow">
+        <button class="row-btn" id="open-add"><svg class="ic"><use href="#i-plus"/></svg> Agregar perfume</button>
       </div>
     </section>
-  </main>
 
-  <footer class="foot">
-    <p>Notas y acordes: <a href="https://www.fragrantica.es/" target="_blank" rel="noopener">Fragrantica</a> · Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
-  </footer>
+    <footer class="foot">
+      <p>Notas y acordes: <a href="https://www.fragrantica.es/" target="_blank" rel="noopener">Fragrantica</a> · Clima: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </footer>
+  </main>
 
   <dialog class="sheet" id="detail" aria-labelledby="d-name">
     <div class="sheet__panel" id="detail-body"></div>
@@ -148,30 +146,25 @@
 
   <dialog class="sheet" id="add" aria-labelledby="add-title">
     <form class="sheet__panel form" id="add-form" method="dialog">
-      <button type="button" class="btn-icon sheet__close" data-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
-      <h2 class="form__title" id="add-title">Agregar perfume</h2>
-      <p class="form__help">Se guarda solo en este dispositivo. Para que aparezca en todos los celulares con notas completas, pasale el nombre a Claude y lo carga en la lista.</p>
-      <label class="field">
-        <span>Link de Fragrantica</span>
-        <input name="url" type="url" inputmode="url" required placeholder="https://www.fragrantica.es/perfume/…">
-        <small class="field__hint" id="url-hint">Abrí el perfume en Fragrantica, copiá el link y pegalo acá. La foto, el nombre y la marca salen solos.</small>
-      </label>
-      <fieldset class="field">
-        <legend>¿De quién es?</legend>
-        <div class="radios">
-          <label><input type="radio" name="dueno" value="david" checked> David</label>
-          <label><input type="radio" name="dueno" value="cecilia"> Cecilia</label>
-        </div>
-      </fieldset>
-      <fieldset class="field">
-        <legend>Acordes principales <small>(opcional, tocá en orden de importancia)</small></legend>
-        <div class="pick" id="pick"></div>
-      </fieldset>
-      <p class="form__error" id="add-error" role="alert"></p>
-      <div class="form__actions">
-        <button type="button" class="btn btn--ghost" data-close>Cancelar</button>
-        <button type="submit" class="btn btn--solid">Guardar</button>
+      <div class="sheet__bar">
+        <button type="button" class="link-btn" data-close>Cancelar</button>
+        <h2 class="sheet__bar-title" id="add-title">Agregar perfume</h2>
+        <button type="submit" class="link-btn link-btn--strong">Guardar</button>
       </div>
+      <p class="form__help">Se guarda solo en este dispositivo. Para que aparezca en todos los celulares con notas completas, pasale el nombre a Claude y lo carga en la lista.</p>
+      <p class="group-label">Link de Fragrantica</p>
+      <div class="group">
+        <input class="field" name="url" type="url" inputmode="url" required placeholder="https://www.fragrantica.es/perfume/…" aria-label="Link de Fragrantica">
+      </div>
+      <p class="group-foot" id="url-hint">Abrí el perfume en Fragrantica, copiá el link y pegalo acá. La foto, el nombre y la marca salen solos.</p>
+      <p class="group-label">De quién es</p>
+      <div class="group radios">
+        <label><span>David</span><input type="radio" name="dueno" value="david" checked></label>
+        <label><span>Cecilia</span><input type="radio" name="dueno" value="cecilia"></label>
+      </div>
+      <p class="group-label">Acordes principales <span>(opcional, en orden)</span></p>
+      <div class="pick" id="pick"></div>
+      <p class="form__error" id="add-error" role="alert"></p>
     </form>
   </dialog>
 
