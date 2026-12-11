@@ -680,3 +680,32 @@ a { color: var(--blue); text-decoration: none; }
 .op__askbar p { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
 .op__askbar div { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .op__btn--soft { background: var(--bg); color: var(--blue); }
+
+/* ====== v17: botones y zona de comentarios más grandes (cómodos aunque la app esté achicada) ====== */
+.dc__pane--op { padding: 16px; }
+.dc__pane--op .dc__label { font-size: 13px; }
+.op__edit, .op__done { height: 42px; padding: 0 18px; font-size: 16px; gap: 6px; }
+.op__edit .ic { width: 17px; height: 17px; }
+.op__step { width: 44px; height: 44px; font-size: 22px; }
+.op__rate-row { gap: 8px; }
+.fr, .fr__row svg { height: 40px; }
+.op__score .fr, .op__score .fr__row svg { height: 32px; }
+.op__val b { font-size: 32px; }
+.op__val small { font-size: 15px; }
+.op__hint { font-size: 13.5px; margin-top: 6px; }
+.op__askbar { padding: 14px; border-radius: 16px; }
+.op__askbar p { font-size: 16.5px; margin-bottom: 12px; }
+.op__askbar div { flex-direction: column; gap: 10px; }
+.op__askbar .op__btn { height: 48px; font-size: 16.5px; width: 100%; }
+.op__form { flex-direction: column; align-items: stretch; gap: 10px; }
+.op__form textarea { min-height: 96px; max-height: 180px; font-size: 17px; padding: 14px; border-radius: 14px; }
+.op__form .pill { height: 48px; font-size: 17px; justify-content: center; border-radius: 14px; }
+.op__note { padding: 12px 14px; border-radius: 14px; }
+.op__note p { font-size: 16.5px; line-height: 1.4; }
+.op__meta { font-size: 13px; flex-wrap: wrap; row-gap: 4px; }
+.op__tool { width: 40px; height: 40px; }
+.op__tool .ic { width: 17px; height: 17px; }
+.op__note--edit textarea { min-height: 90px; font-size: 17px; padding: 12px; }
+.op__btn { height: 44px; padding: 0 18px; font-size: 16px; }
+.op__sync { font-size: 14px; }
+.op__sync .op__who-btn { height: 40px; padding: 0 18px; font-size: 16px; }

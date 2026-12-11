@@ -208,6 +208,16 @@ function renderList() {
   if (isCar) { list.scrollLeft = 0; requestAnimationFrame(updateCarousel); }
 }
 
+// Actualiza solo las insignias de calificación, sin redibujar ni mover el carrusel
+function updateBadges() {
+  $$("#list [data-id]").forEach((card) => {
+    const n = opinion(card.dataset.id).nota, img = card.querySelector(".card__img"); if (!img) return;
+    let b = img.querySelector(".card__rate");
+    if (!n) { b?.remove(); return; }
+    if (!b) { b = document.createElement("span"); b.className = "card__rate"; img.appendChild(b); }
+    const html = BOTTLE + fmtNota(n); if (b.innerHTML !== html) b.innerHTML = html;
+  });
+}
 /* Carrusel: escala y opacidad según la distancia al centro */
 let carRAF = 0;
 function updateCarousel() {
@@ -241,7 +251,7 @@ function openSheet(dlg) {
 }
 function closeSheet(dlg) {
   if (!dlg.open) return;
-  if (dlg.id === "detail") setTimeout(renderList, 320);
+  if (dlg.id === "detail") setTimeout(updateBadges, 320);
   dlg.classList.add("closing"); dlg.classList.remove("open");
   setTimeout(() => { dlg.close(); dlg.classList.remove("closing"); }, reduceMotion ? 0 : 280);
 }
@@ -349,8 +359,10 @@ function sincronizar() {
       // Lo que aún no se pudo subir se mantiene como está en este celular
       const pend = new Set(pendientes().map((x) => x.id)), local = opiniones();
       pend.forEach((id) => { if (local[id]) datos[id] = local[id]; });
-      localStorage.setItem(OPIN_KEY, JSON.stringify(datos));
-      renderList();
+      const nuevo = JSON.stringify(datos), cambio = nuevo !== localStorage.getItem(OPIN_KEY);
+      localStorage.setItem(OPIN_KEY, nuevo);
+      if (!cambio) return;
+      updateBadges();
       const pid = $(".dc__bottom")?.dataset.pid;
       if (pid && !opUI.editar && opUI.pend == null && document.activeElement?.id !== "op-text") renderOpinion(pid);
     } catch (e) {
@@ -524,7 +536,7 @@ function bindOpinion() {
     if (e.target.closest("[data-opedit]")) { opUI.editar = true; opUI.notaEdit = null; renderOpinion(pidOf()); $(".dc__pane--op").scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
     if (e.target.closest("[data-opdone]") || e.target.closest("[data-savenota]")) {
       const id = pidOf(), hubo = guardarPend(id);
-      opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); renderList();
+      opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); updateBadges();
       if (hubo) toast("Calificación guardada");
       return;
     }
@@ -551,7 +563,7 @@ function bindOpinion() {
     if (del && confirm("¿Borrar esta nota?")) {
       const id = pidOf(), o = opinion(id);
       o.comentarios = (o.comentarios || []).filter((c) => c.fecha !== del.dataset.delnote);
-      guardarOpinion(id, o, { accion: "borrar", fecha: del.dataset.delnote }); renderOpinion(id); renderList();
+      guardarOpinion(id, o, { accion: "borrar", fecha: del.dataset.delnote }); renderOpinion(id); updateBadges();
     }
   });
   body.addEventListener("submit", (e) => {
@@ -563,7 +575,7 @@ function bindOpinion() {
     const item = { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen(), ...(quien() ? { autor: quien() } : {}) };
     o.comentarios = [...(o.comentarios || []), item];
     guardarOpinion(id, o, { accion: "agregar", item });
-    opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); renderList(); toast("Guardado con el clima de ahora");
+    opUI.editar = false; opUI.notaEdit = null; renderOpinion(id); updateBadges(); toast("Guardado con el clima de ahora");
   });
 }
 
