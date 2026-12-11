@@ -542,8 +542,7 @@ function setupChrome() {
 }
 
 async function init() {
-  setupChrome();
-  bind();
+  try { setupChrome(); bind(); } catch (e) { console.error(e); }
   setView(state.view, false);
   try {
     const r = await fetch("data/perfumes.json", { cache: "no-cache" });

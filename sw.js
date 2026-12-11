@@ -1,10 +1,10 @@
 // Funciona sin conexión: guarda la app, los datos y las fotos ya vistas.
-const VERSION = "v4";
+const VERSION = "v5";
 const SHELL = `shell-${VERSION}`, IMG = "img-v1", DATA = "data-v1";
-const FILES = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+const FILES = ["./", "index.html", "styles.css?v=5", "app.js?v=5", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => ![SHELL, IMG, DATA].includes(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -28,13 +28,13 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   // Lista de perfumes: primero internet (para ver cambios), si no hay, la guardada
   if (url.pathname.endsWith("/data/perfumes.json")) {
-    e.respondWith(fetch(req).then((res) => { caches.open(DATA).then((c) => c.put(req, res.clone())); return res; })
+    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => { const copy = res.clone(); caches.open(DATA).then((c) => c.put(req, copy)); return res; })
       .catch(() => caches.match(req)));
     return;
   }
-  // App: rápido desde memoria y se actualiza en segundo plano
-  e.respondWith(caches.match(req).then((hit) => {
-    const net = fetch(req).then((res) => { if (res.ok) caches.open(SHELL).then((c) => c.put(req, res.clone())); return res; }).catch(() => hit);
-    return hit || net;
-  }));
+  // App: siempre la versión de internet; la guardada solo si no hay conexión
+  e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
+    if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" }).then((hit) => hit || caches.match("index.html"))));
 });
