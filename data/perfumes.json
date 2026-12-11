@@ -312,7 +312,8 @@
      "Ciprés",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": 2
   },
   {
    "id": "lattafa-fakhar-black",
@@ -561,7 +562,8 @@
      "Cacao",
      "Amberwood"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "rasasi-hawas-ice",
@@ -624,7 +626,8 @@
      "Madera flotante",
      "Musgo"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "rasasi-hawas-fire",
@@ -744,7 +747,8 @@
      "Pachulí",
      "Cashmeran"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "rasasi-hawas-verde",
@@ -797,7 +801,8 @@
      "Pachulí",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 2
   },
   {
    "id": "rasasi-hawas-nautilus",
@@ -976,7 +981,8 @@
      "Haba tonka",
      "Almizcle"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "rasasi-hawas-black",
@@ -1098,7 +1104,8 @@
      "Notas amaderadas",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -2
   },
   {
    "id": "afnan-supremacy-not-only-intense",
@@ -1533,7 +1540,8 @@
      "Sándalo",
      "Cedro"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "armaf-cdn-urban-elixir",
@@ -1796,7 +1804,8 @@
      "Notas amaderadas",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -1
   },
   {
    "id": "nishane-hacivat",
@@ -1975,7 +1984,8 @@
      "Almizcle blanco",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 2
   },
   {
    "id": "xerjoff-torino21",
@@ -2025,7 +2035,8 @@
      "Almizcle",
      "Verbena"
     ]
-   }
+   },
+   "humedad": -1
   },
   {
    "id": "givenchy-gentleman-society",
@@ -2266,7 +2277,8 @@
      "Haba tonka",
      "Sándalo"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "jpg-le-male",
@@ -2634,7 +2646,8 @@
      "Vetiver",
      "Olíbano"
     ]
-   }
+   },
+   "humedad": -1
   },
   {
    "id": "valentino-born-in-roma",
@@ -2817,7 +2830,8 @@
      "Haba tonka",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "chanel-allure-homme-sport",
@@ -2882,7 +2896,8 @@
      "Vetiver",
      "Elemí"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "hermes-terre-eau-givree",
@@ -2927,7 +2942,8 @@
      "Notas minerales",
      "Notas amaderadas"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "rabanne-1-million-black",
@@ -3112,7 +3128,8 @@
      "Pachulí",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "armani-adg-profondo-parfum",
@@ -3169,7 +3186,8 @@
      "Pachulí",
      "Láudano"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "alhambra-jorge-di-profumo",
@@ -3787,7 +3805,8 @@
      "Almizcle",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -1
   },
   {
    "id": "dg-devotion",
@@ -3956,7 +3975,8 @@
      "Vainilla",
      "Sándalo"
     ]
-   }
+   },
+   "humedad": -1
   },
   {
    "id": "rabanne-fame-intense",
@@ -5590,7 +5610,8 @@
     ]
    },
    "inspiradoEn": "Bright Crystal de Versace",
-   "img": "https://cdn.fragrancenet.com/images/photos/bottle/600x600/505184.png"
+   "img": "https://cdn.fragrancenet.com/images/photos/bottle/600x600/505184.png",
+   "humedad": 1
   },
   {
    "id": "lattafa-yara-tous",
@@ -5651,7 +5672,8 @@
      "Almizcle",
      "Cachemira"
     ]
-   }
+   },
+   "humedad": 1
   },
   {
    "id": "lattafa-yara-candy",
