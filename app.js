@@ -312,14 +312,67 @@ function openDetail(id) {
   wireImages($("#detail-body"));
   openSheet($("#detail"));
 }
-/* ---------- Mi opinión: calificación en frasquitos y notas (se guardan en este dispositivo) ---------- */
+/* ---------- Mi opinión: calificación en frasquitos y notas (en el celular y, con la clave de la casa, compartidas) ---------- */
 const OPIN_KEY = "pf.opinion";
 function opiniones() { try { return JSON.parse(localStorage.getItem(OPIN_KEY) || "{}"); } catch { return {}; } }
 function opinion(id) { return opiniones()[id] || { nota: 0, comentarios: [] }; }
-function guardarOpinion(id, o) {
+function guardarOpinion(id, o, cambio) {
   const all = opiniones();
   if (!o.nota && !o.comentarios?.length) delete all[id]; else all[id] = o;
   try { localStorage.setItem(OPIN_KEY, JSON.stringify(all)); } catch { toast("No se pudo guardar en este celular"); }
+  if (cambio && clave()) { encolar({ ...cambio, id }); sincronizar(); }
+}
+/* ---------- Compartido en la nube (Vercel + Upstash), protegido con la clave de la casa ---------- */
+const CLAVE_KEY = "pf.clave", PEND_KEY = "pf.pend";
+const clave = () => { try { return localStorage.getItem(CLAVE_KEY) || ""; } catch { return ""; } };
+const pendientes = () => { try { return JSON.parse(localStorage.getItem(PEND_KEY) || "[]"); } catch { return []; } };
+const setPend = (l) => { try { localStorage.setItem(PEND_KEY, JSON.stringify(l)); } catch {} };
+function encolar(c) {
+  let l = pendientes();
+  if (c.accion === "nota") l = l.filter((x) => !(x.accion === "nota" && x.id === c.id));
+  l.push(c); setPend(l);
+}
+async function api(method, body, k = clave()) {
+  const r = await fetch("api/opinion", { method, cache: "no-store", headers: { "x-clave": k, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) { const e = new Error("clave"); e.code = 401; throw e; }
+  if (!r.ok) { const e = new Error("red"); e.code = r.status; throw e; }
+  return r.json();
+}
+let sincronizando = null;
+function sincronizar() {
+  if (!clave()) return Promise.resolve();
+  if (sincronizando) return sincronizando.then(() => sincronizar());
+  sincronizando = (async () => {
+    try {
+      for (let l = pendientes(); l.length; l = pendientes()) { await api("POST", l[0]); setPend(pendientes().slice(1)); }
+      const { datos } = await api("GET");
+      // Lo que aún no se pudo subir se mantiene como está en este celular
+      const pend = new Set(pendientes().map((x) => x.id)), local = opiniones();
+      pend.forEach((id) => { if (local[id]) datos[id] = local[id]; });
+      localStorage.setItem(OPIN_KEY, JSON.stringify(datos));
+      renderList();
+      const pid = $(".dc__bottom")?.dataset.pid;
+      if (pid && !$(".dc__pane--op")?.hidden && document.activeElement?.id !== "op-text") renderOpinion(pid);
+    } catch (e) {
+      if (e.code === 401) { try { localStorage.removeItem(CLAVE_KEY); } catch {} toast("La clave de la casa cambió: volvé a escribirla"); }
+    } finally { sincronizando = null; }
+  })();
+  return sincronizando;
+}
+async function pedirClave() {
+  const k = (prompt("Escribí la clave de la casa (la misma en los dos celulares):") || "").trim();
+  if (!k) return;
+  try {
+    await api("GET", null, k);
+    localStorage.setItem(CLAVE_KEY, k);
+    const local = opiniones();
+    if (Object.keys(local).length) await api("POST", { accion: "importar", datos: local }, k);
+    await sincronizar();
+    toast("Listo: ahora se comparte con la familia");
+    const pid = $(".dc__bottom")?.dataset.pid; if (pid) renderOpinion(pid);
+  } catch (e) {
+    toast(e.code === 401 ? "Clave incorrecta" : e.code === 404 ? "Esta dirección no puede compartir: abrí la app desde Vercel" : "No se pudo conectar, probá de nuevo");
+  }
 }
 const fmtNota = (n) => n.toLocaleString("es-PY", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const BOTTLE = `<svg viewBox="0 0 24 32" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1.2"/><rect x="10.5" y="6" width="3" height="3"/><rect x="3" y="9" width="18" height="22" rx="5"/></svg>`;
@@ -357,6 +410,7 @@ function renderOpinion(id) {
         <textarea id="op-text" rows="2" maxlength="400" placeholder="¿Qué te pareció? Ej: duró todo el día, me lo elogiaron…" aria-label="Tu comentario"></textarea>
         <button class="pill pill--blue" type="submit">Guardar</button>
       </form>
+      <p class="op__sync">${clave() ? `${icon("i-check")} Compartido con la familia` : `Guardado solo en este celular · <button type="button" data-sync>Compartir con la familia</button>`}</p>
       <div class="op__list">
         ${notas.length ? notas.map((c) => `
           <div class="op__note">
@@ -376,7 +430,7 @@ function setNota(id, n, save = true) {
   if (fr) { fr.querySelector(".fr__row--on").style.clipPath = `inset(0 ${(100 - n * 10).toFixed(1)}% 0 0)`; fr.setAttribute("aria-valuenow", n); fr.setAttribute("aria-valuetext", fmtNota(n) + " de 10"); }
   $("#op-val").textContent = n ? fmtNota(n) : "–";
   $("#op-tabval").textContent = n ? " · " + fmtNota(n) : "";
-  if (save) { const o = opinion(id); o.nota = n; guardarOpinion(id, o); }
+  if (save) { const o = opinion(id); if (o.nota === n) return; o.nota = n; guardarOpinion(id, o, { accion: "nota", nota: n }); }
 }
 function bindOpinion() {
   const body = $("#detail-body");
@@ -405,13 +459,14 @@ function bindOpinion() {
       $(".dc__pane--info").hidden = op; $(".dc__pane--op").hidden = !op;
       return;
     }
+    if (e.target.closest("[data-sync]")) { pedirClave(); return; }
     const st = e.target.closest("[data-step]");
     if (st) { setNota(pidOf(), opinion(pidOf()).nota + +st.dataset.step); return; }
     const del = e.target.closest("[data-delnote]");
     if (del && confirm("¿Borrar esta nota?")) {
       const id = pidOf(), o = opinion(id);
       o.comentarios = (o.comentarios || []).filter((c) => c.fecha !== del.dataset.delnote);
-      guardarOpinion(id, o); renderOpinion(id); renderList();
+      guardarOpinion(id, o, { accion: "borrar", fecha: del.dataset.delnote }); renderOpinion(id); renderList();
     }
   });
   body.addEventListener("submit", (e) => {
@@ -419,8 +474,9 @@ function bindOpinion() {
     e.preventDefault();
     const txt = $("#op-text").value.trim(); if (!txt) { $("#op-text").focus(); return; }
     const id = pidOf(), o = opinion(id);
-    o.comentarios = [...(o.comentarios || []), { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen() }];
-    guardarOpinion(id, o); renderOpinion(id); toast("Nota guardada con el clima de ahora");
+    const item = { texto: txt, fecha: new Date().toISOString(), clima: climaAhoraResumen() };
+    o.comentarios = [...(o.comentarios || []), item];
+    guardarOpinion(id, o, { accion: "agregar", item }); renderOpinion(id); toast("Nota guardada con el clima de ahora");
   });
 }
 
@@ -943,8 +999,11 @@ async function init() {
   setOwner(state.owner, false);
   stopAuto();
   loadWeather();
+  sincronizar();
+  setInterval(() => { if (document.visibilityState === "visible") sincronizar(); }, 60 * 1000);
+  addEventListener("online", () => sincronizar());
   setInterval(() => { if (document.visibilityState === "visible") loadWeather(); }, 15 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadWeather(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { loadWeather(); sincronizar(); } });
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => {});

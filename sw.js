@@ -1,7 +1,7 @@
 // Funciona sin conexión: guarda la app, los datos y las fotos ya vistas.
-const VERSION = "v11";
+const VERSION = "v12";
 const SHELL = `shell-${VERSION}`, IMG = "img-v1", DATA = "data-v1";
-const FILES = ["./", "index.html", "styles.css?v=11", "app.js?v=11", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+const FILES = ["./", "index.html", "styles.css?v=12", "app.js?v=12", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))).then(() => self.skipWaiting()));
@@ -26,6 +26,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // Calificaciones compartidas: siempre en vivo
+  if (url.pathname.includes("/api/")) return;
   // Lista de perfumes: primero internet (para ver cambios), si no hay, la guardada
   if (url.pathname.endsWith("/data/perfumes.json")) {
     e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => { const copy = res.clone(); caches.open(DATA).then((c) => c.put(req, copy)); return res; })
