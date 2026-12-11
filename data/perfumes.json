@@ -62,7 +62,9 @@
      "Sándalo",
      "Vetiver"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": -1
   },
   {
    "id": "rayhaan-aquatica",
@@ -126,7 +128,9 @@
      "Haba tonka",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "rayhaan-lion",
@@ -189,7 +193,9 @@
      "Cedro",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "armaf-odyssey-mandarin-sky-elixir",
@@ -252,7 +258,9 @@
      "Vainilla",
      "Vetiver"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "armaf-odyssey-aqua",
@@ -313,7 +321,8 @@
      "Pachulí"
     ]
    },
-   "humedad": 2
+   "humedad": 1.5,
+   "lluvia": 1
   },
   {
    "id": "lattafa-fakhar-black",
@@ -376,7 +385,9 @@
      "Amberwood",
      "Vetiver"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "fa-liquid-brun",
@@ -438,7 +449,9 @@
      "Almizcle",
      "Madera de guayaco"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "fa-vulcan-feu",
@@ -502,7 +515,9 @@
      "Ámbar gris",
      "Musgo"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "fa-atlantis",
@@ -563,7 +578,8 @@
      "Amberwood"
     ]
    },
-   "humedad": 1
+   "humedad": 0.5,
+   "lluvia": 2
   },
   {
    "id": "rasasi-hawas-ice",
@@ -627,7 +643,8 @@
      "Musgo"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-fire",
@@ -685,7 +702,9 @@
      "Notas minerales",
      "Ámbar gris"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-malibu",
@@ -748,7 +767,8 @@
      "Cashmeran"
     ]
    },
-   "humedad": 1
+   "humedad": 0,
+   "lluvia": 2
   },
   {
    "id": "rasasi-hawas-verde",
@@ -802,7 +822,8 @@
      "Ámbar"
     ]
    },
-   "humedad": 2
+   "humedad": 2,
+   "lluvia": -1
   },
   {
    "id": "rasasi-hawas-nautilus",
@@ -856,7 +877,9 @@
      "Madera flotante",
      "Arena"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-atlantis",
@@ -920,7 +943,9 @@
      "Pachulí",
      "Almizcle"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "rasasi-hawas-tropical",
@@ -982,7 +1007,8 @@
      "Almizcle"
     ]
    },
-   "humedad": 1
+   "humedad": 0.5,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-black",
@@ -1043,7 +1069,9 @@
      "Notas amaderadas",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-kobra",
@@ -1105,7 +1133,8 @@
      "Ámbar"
     ]
    },
-   "humedad": -2
+   "humedad": -0.5,
+   "lluvia": 2
   },
   {
    "id": "afnan-supremacy-not-only-intense",
@@ -1166,7 +1195,9 @@
      "Almizcle",
      "Azafrán"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "afnan-turathi-electric",
@@ -1228,7 +1259,9 @@
      "Ámbar",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "aam-kaaf",
@@ -1290,7 +1323,9 @@
      "Ambroxan",
      "Sándalo"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 1
   },
   {
    "id": "ah-amber-oud-aqua-dubai",
@@ -1349,7 +1384,9 @@
      "Gálbano",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "ah-amber-oud-carbon",
@@ -1411,7 +1448,9 @@
      "Ámbar",
      "Cedro"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": -1
   },
   {
    "id": "armaf-cdnim",
@@ -1475,7 +1514,9 @@
      "Pachulí",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "armaf-cdn-sillage",
@@ -1541,7 +1582,8 @@
      "Cedro"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "armaf-cdn-urban-elixir",
@@ -1608,7 +1650,9 @@
      "Pachulí",
      "Láudano"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "afnan-9pm-night-out",
@@ -1674,7 +1718,9 @@
      "Ambrofix",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -2,
+   "lluvia": 2
   },
   {
    "id": "issey-leau-dissey-homme",
@@ -1741,7 +1787,9 @@
      "Ámbar",
      "Tabaco"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "banderas-blue-seduction",
@@ -1805,7 +1853,8 @@
      "Ámbar"
     ]
    },
-   "humedad": -1
+   "humedad": -0.5,
+   "lluvia": -1
   },
   {
    "id": "nishane-hacivat",
@@ -1865,7 +1914,9 @@
      "Musgo de roble",
      "Notas amaderadas"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "jomilano-full-house",
@@ -1919,7 +1970,9 @@
      "Madera de guayaco",
      "Olíbano"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "mancera-french-riviera",
@@ -1985,7 +2038,8 @@
      "Ámbar"
     ]
    },
-   "humedad": 2
+   "humedad": 1.5,
+   "lluvia": 0
   },
   {
    "id": "xerjoff-torino21",
@@ -2036,7 +2090,8 @@
      "Verbena"
     ]
    },
-   "humedad": -1
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "givenchy-gentleman-society",
@@ -2096,7 +2151,9 @@
      "Palo santo",
      "Cedro"
     ]
-   }
+   },
+   "humedad": -2,
+   "lluvia": 2
   },
   {
    "id": "givenchy-gentleman-reserve-privee",
@@ -2154,7 +2211,9 @@
      "Notas amaderadas",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 2,
+   "lluvia": 1
   },
   {
    "id": "jpg-le-beau-le-parfum",
@@ -2216,7 +2275,9 @@
      "Ámbar",
      "Ámbar gris"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "jpg-le-beau-paradise-garden",
@@ -2278,7 +2339,8 @@
      "Sándalo"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "jpg-le-male",
@@ -2343,7 +2405,9 @@
      "Sándalo",
      "Cedro"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "jpg-le-male-elixir",
@@ -2402,7 +2466,9 @@
      "Haba tonka",
      "Tabaco"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "jpg-ultra-male",
@@ -2466,7 +2532,9 @@
      "Pachulí",
      "Cedro"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "ch-bad-boy",
@@ -2525,7 +2593,9 @@
      "Haba tonka",
      "Cacao"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "ysl-myslf-le-parfum",
@@ -2583,7 +2653,9 @@
      "Notas amaderadas",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "ysl-y-edp",
@@ -2647,7 +2719,8 @@
      "Olíbano"
     ]
    },
-   "humedad": -1
+   "humedad": -0.5,
+   "lluvia": 1
   },
   {
    "id": "valentino-born-in-roma",
@@ -2706,7 +2779,9 @@
      "Notas amaderadas",
      "Vetiver"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 1
   },
   {
    "id": "dg-the-one-edp",
@@ -2767,7 +2842,9 @@
      "Tabaco",
      "Cedro"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "versace-pour-homme",
@@ -2831,7 +2908,8 @@
      "Ámbar"
     ]
    },
-   "humedad": 1
+   "humedad": 0.5,
+   "lluvia": -1
   },
   {
    "id": "chanel-allure-homme-sport",
@@ -2897,7 +2975,8 @@
      "Elemí"
     ]
    },
-   "humedad": 1
+   "humedad": 0.5,
+   "lluvia": 1
   },
   {
    "id": "hermes-terre-eau-givree",
@@ -2943,7 +3022,8 @@
      "Notas amaderadas"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": -1
   },
   {
    "id": "rabanne-1-million-black",
@@ -3005,7 +3085,9 @@
      "Ébano",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "rabanne-invictus-victory-elixir",
@@ -3064,7 +3146,9 @@
      "Vaina de vainilla",
      "Haba tonka"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "armani-adg-profondo",
@@ -3129,7 +3213,8 @@
      "Ámbar"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "armani-adg-profondo-parfum",
@@ -3187,7 +3272,8 @@
      "Láudano"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "alhambra-jorge-di-profumo",
@@ -3248,7 +3334,9 @@
      "Vetiver",
      "Almizcle"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": -1
   },
   {
    "id": "alhambra-fusion-intense",
@@ -3311,7 +3399,9 @@
      "Cashmeran",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "alhambra-jean-lowe-immortal",
@@ -3373,7 +3463,9 @@
      "Ámbar",
      "Láudano"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "alhambra-philos-pura",
@@ -3432,7 +3524,9 @@
      "Almizcle blanco",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "alhambra-maitre-de-blue",
@@ -3500,7 +3594,9 @@
      "Incienso",
      "Agarwood"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "alhambra-bad-homme",
@@ -3559,7 +3655,9 @@
      "Cacao",
      "Haba tonka"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 2
   },
   {
    "id": "jpg-divine",
@@ -3620,7 +3718,9 @@
      "Almizcle",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "jpg-la-belle",
@@ -3680,7 +3780,9 @@
      "Ámbar",
      "Almizcle"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "ysl-libre-edp",
@@ -3743,7 +3845,9 @@
      "Cedro",
      "Ámbar gris"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "dg-light-blue",
@@ -3806,7 +3910,8 @@
      "Ámbar"
     ]
    },
-   "humedad": -1
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "dg-devotion",
@@ -3859,7 +3964,9 @@
     "fondo": [
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 2
   },
   {
    "id": "burberry-goddess",
@@ -3917,7 +4024,9 @@
     "fondo": [
      "Absoluto de vainilla"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "rabanne-fame",
@@ -3976,7 +4085,8 @@
      "Sándalo"
     ]
    },
-   "humedad": -1
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "rabanne-fame-intense",
@@ -4037,7 +4147,9 @@
      "Almizcle",
      "Cedro de Virginia"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "rabanne-fame-in-love",
@@ -4090,7 +4202,9 @@
      "Notas minerales",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": 2,
+   "lluvia": 1
   },
   {
    "id": "gucci-guilty-elixir-femme",
@@ -4151,7 +4265,9 @@
      "Vainilla",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "moschino-toy-2",
@@ -4212,7 +4328,9 @@
      "Sándalo",
      "Amberwood"
     ]
-   }
+   },
+   "humedad": 2,
+   "lluvia": 0
   },
   {
    "id": "lancome-la-vie-est-belle",
@@ -4273,7 +4391,9 @@
      "Pachulí",
      "Haba tonka"
     ]
-   }
+   },
+   "humedad": -2,
+   "lluvia": 1
   },
   {
    "id": "ch-good-girl",
@@ -4345,7 +4465,9 @@
      "Canela",
      "Cedro"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "armani-my-way",
@@ -4392,7 +4514,9 @@
      "Almizcle blanco",
      "Cedro de Virginia"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "armani-power-of-you",
@@ -4452,7 +4576,9 @@
      "Benjuí",
      "Láudano"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "dior-jadore-edt",
@@ -4499,7 +4625,9 @@
      "Sándalo",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "dior-miss-dior-edp",
@@ -4562,7 +4690,9 @@
      "Sándalo",
      "Benjuí"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 2
   },
   {
    "id": "nr-for-her",
@@ -4622,7 +4752,9 @@
      "Pachulí",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 2
   },
   {
    "id": "armani-adg-intense",
@@ -4680,7 +4812,9 @@
      "Almizcle",
      "Notas amaderadas"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "versace-bright-crystal",
@@ -4737,7 +4871,9 @@
      "Caoba",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "shl-pink-boa",
@@ -4796,7 +4932,9 @@
      "Pachulí",
      "Incienso"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "xerjoff-erba-pura",
@@ -4855,7 +4993,9 @@
      "Vainilla de Madagascar",
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "vs-hardcore-rose",
@@ -4898,7 +5038,9 @@
     "fondo": [
      "Ámbar"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "afnan-9am-femme",
@@ -4954,7 +5096,9 @@
      "Ámbar",
      "Naranja"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 0
   },
   {
    "id": "armaf-cdn-woman",
@@ -5017,7 +5161,9 @@
      "Vainilla",
      "Vetiver"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "armaf-tag-her-colorata",
@@ -5079,7 +5225,9 @@
      "Almizcle",
      "Cedro"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "rasasi-hawas-diva",
@@ -5140,7 +5288,9 @@
      "Almizcle",
      "Ámbar gris"
     ]
-   }
+   },
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "alhambra-delilah",
@@ -5201,7 +5351,9 @@
      "Cashmeran",
      "Vainilla"
     ]
-   }
+   },
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "millanel-girl-suprema-263",
@@ -5257,7 +5409,9 @@
     ]
    },
    "inspiradoEn": "Good Girl Suprême de Carolina Herrera",
-   "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-Supreme-61769.html"
+   "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-Supreme-61769.html",
+   "humedad": -1,
+   "lluvia": 1
   },
   {
    "id": "alhambra-la-vivacite-intensa",
@@ -5314,7 +5468,9 @@
      "Haba tonka"
     ]
    },
-   "inspiradoEn": "La Vie Est Belle Intensément de Lancôme"
+   "inspiradoEn": "La Vie Est Belle Intensément de Lancôme",
+   "humedad": -1,
+   "lluvia": 2
   },
   {
    "id": "alhambra-pacific-blue",
@@ -5368,7 +5524,9 @@
      "Ambreta"
     ]
    },
-   "inspiradoEn": "Neroli Portofino de Tom Ford"
+   "inspiradoEn": "Neroli Portofino de Tom Ford",
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "alhambra-como-moiselle",
@@ -5435,7 +5593,9 @@
      "Opopónaco"
     ]
    },
-   "inspiradoEn": "Coco Mademoiselle de Chanel"
+   "inspiradoEn": "Coco Mademoiselle de Chanel",
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "alhambra-forbidden-love",
@@ -5499,7 +5659,9 @@
      "Vetiver"
     ]
    },
-   "inspiradoEn": "Lost Cherry de Tom Ford"
+   "inspiradoEn": "Lost Cherry de Tom Ford",
+   "humedad": 0,
+   "lluvia": 1
   },
   {
    "id": "alhambra-summer-forever",
@@ -5559,7 +5721,9 @@
      "Ámbar",
      "Pachulí"
     ]
-   }
+   },
+   "humedad": -2,
+   "lluvia": 2
   },
   {
    "id": "alhambra-jubilant-rose",
@@ -5611,7 +5775,8 @@
    },
    "inspiradoEn": "Bright Crystal de Versace",
    "img": "https://cdn.fragrancenet.com/images/photos/bottle/600x600/505184.png",
-   "humedad": 1
+   "humedad": 0.5,
+   "lluvia": 0
   },
   {
    "id": "lattafa-yara-tous",
@@ -5673,7 +5838,8 @@
      "Cachemira"
     ]
    },
-   "humedad": 1
+   "humedad": 1,
+   "lluvia": 0
   },
   {
    "id": "lattafa-yara-candy",
@@ -5733,7 +5899,9 @@
      "Ámbar",
      "Sándalo"
     ]
-   }
+   },
+   "humedad": -1,
+   "lluvia": 1
   }
  ]
 }

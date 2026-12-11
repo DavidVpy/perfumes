@@ -735,7 +735,8 @@ function ranking(owner) {
     // Rendimiento real con calor húmedo según reseñas (aguanta y no empalaga = +; se evapora o empalaga = −)
     if (tc?.id === "bochorno") s += 0.38 * (p.humedad || 0);
     else if (tc?.id === "seco") s += 0.15 * (p.humedad || 0);
-    else if (tc?.id === "lluvia" && (p.humedad || 0) < 0) s += 0.08 * p.humedad;
+    else if (tc?.id === "lluvia") s += 0.3 * (p.lluvia || 0);
+    else if (tc?.id === "frio-humedo") s += 0.15 * (p.lluvia || 0);
     if (oc) {
       const f = oc.fuerza || 1;
       s += 0.55 * f * share(p, oc.si) - 0.45 * f * share(p, oc.no) + oc.noche * (pf.noche - 0.5);
@@ -754,6 +755,7 @@ function porQue(p) {
   if (state.momento === "noche") ctx = `Para esta noche${w.hora ? ` (${w.hora} h)` : ""}, con ${t}° de sensación.`;
   else if (!w.day && pf.noche > 0.55) ctx = `Ideal para la noche con ${t}° de sensación.`;
   else if (tipoClima(w)?.id === "bochorno" && p.humedad >= 1) ctx = `${tipoClima(w).frase.replace(/:.*/, "")}: de los que mejor aguantan la humedad sin empalagar.`;
+  else if (tipoClima(w)?.id === "lluvia" && p.lluvia >= 1) ctx = `Día de lluvia y ${t}°: de los que la gente más disfruta con lluvia y fresco.`;
   else if (tipoClima(w) && share(p, tipoClima(w).si) >= 0.25) ctx = tipoClima(w).frase;
   else if (t >= 30) ctx = `Liviano y fresco para aguantar ${t}° de sensación.`;
   else if (t >= 24) ctx = `Va perfecto con este clima cálido de ${t}°.`;
