@@ -61,6 +61,8 @@ const ACORDES = {
   "musgoso":          { c: "#6F8A5A", t: "#fff", calor: 0.3, noche: .55 },
   "especiado suave":  { c: "#C9906B", t: "#fff", calor: 0.4, noche: .60 },
   "caramelo":         { c: "#C47F3A", t: "#fff", calor: 0.8, noche: .80 },
+  "cereza":           { c: "#9E1B32", t: "#fff", calor: 0.5, noche: .70 },
+  "nueces":           { c: "#A47551", t: "#fff", calor: 0.7, noche: .70 },
   "whisky":           { c: "#B0702C", t: "#fff", calor: 0.9, noche: .85 },
 };
 const acorde = (n) => ACORDES[n] || { c: "#CFC4B6", calor: 0.2, noche: .5 };

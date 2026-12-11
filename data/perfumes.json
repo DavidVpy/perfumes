@@ -5238,6 +5238,479 @@
    },
    "inspiradoEn": "Good Girl Suprême de Carolina Herrera",
    "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-Supreme-61769.html"
+  },
+  {
+   "id": "alhambra-la-vivacite-intensa",
+   "dueno": "cecilia",
+   "nombre": "La Vivacité Intensa",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 92616,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/La-Vita-Bella-Intensa-92616.html",
+   "acordes": [
+    [
+     "dulce",
+     100
+    ],
+    [
+     "vainilla",
+     88
+    ],
+    [
+     "afrutado",
+     76
+    ],
+    [
+     "iris",
+     66
+    ],
+    [
+     "atalcado",
+     58
+    ],
+    [
+     "lactónico",
+     50
+    ],
+    [
+     "ámbar",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Pera",
+     "Grosella negra"
+    ],
+    "corazon": [
+     "Iris",
+     "Jazmín",
+     "Azahar"
+    ],
+    "fondo": [
+     "Praliné",
+     "Vainilla",
+     "Haba tonka"
+    ]
+   },
+   "inspiradoEn": "La Vie Est Belle Intensément de Lancôme"
+  },
+  {
+   "id": "alhambra-pacific-blue",
+   "dueno": "cecilia",
+   "nombre": "Pacific Blue",
+   "marca": "Maison Alhambra",
+   "anio": 2025,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 109952,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Pacific-Blue-109952.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "floral blanco",
+     88
+    ],
+    [
+     "aromático",
+     76
+    ],
+    [
+     "fresco especiado",
+     66
+    ],
+    [
+     "fresco",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Limón",
+     "Mandarina",
+     "Bergamota",
+     "Naranja amarga",
+     "Romero",
+     "Lavanda",
+     "Mirto"
+    ],
+    "corazon": [
+     "Neroli",
+     "Azahar",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Angélica",
+     "Ámbar",
+     "Ambreta"
+    ]
+   },
+   "inspiradoEn": "Neroli Portofino de Tom Ford"
+  },
+  {
+   "id": "alhambra-como-moiselle",
+   "dueno": "cecilia",
+   "nombre": "Como Moiselle",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 95510,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Como-Moiselle-95510.html",
+   "acordes": [
+    [
+     "cítrico",
+     100
+    ],
+    [
+     "amaderado",
+     88
+    ],
+    [
+     "floral blanco",
+     76
+    ],
+    [
+     "dulce",
+     66
+    ],
+    [
+     "pachulí",
+     58
+    ],
+    [
+     "vainilla",
+     50
+    ],
+    [
+     "aromático",
+     42
+    ],
+    [
+     "rosa",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Bergamota",
+     "Naranja",
+     "Mandarina",
+     "Azahar"
+    ],
+    "corazon": [
+     "Rosa turca",
+     "Jazmín",
+     "Mimosa",
+     "Ylang-ylang"
+    ],
+    "fondo": [
+     "Pachulí",
+     "Vainilla",
+     "Vetiver",
+     "Almizcle blanco",
+     "Haba tonka",
+     "Opopónaco"
+    ]
+   },
+   "inspiradoEn": "Coco Mademoiselle de Chanel"
+  },
+  {
+   "id": "alhambra-forbidden-love",
+   "dueno": "cecilia",
+   "nombre": "Forbidden Love",
+   "marca": "Maison Alhambra",
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 131077,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Forbidden-Love-131077.html",
+   "acordes": [
+    [
+     "cereza",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "vainilla",
+     76
+    ],
+    [
+     "almendra",
+     66
+    ],
+    [
+     "afrutado",
+     58
+    ],
+    [
+     "nueces",
+     50
+    ],
+    [
+     "cálido especiado",
+     42
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Cereza negra",
+     "Cereza",
+     "Almendra amarga"
+    ],
+    "corazon": [
+     "Cereza",
+     "Rosa turca",
+     "Ciruela",
+     "Jazmín"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Canela",
+     "Haba tonka",
+     "Clavo",
+     "Cedro",
+     "Benjuí",
+     "Sándalo",
+     "Pachulí",
+     "Vetiver"
+    ]
+   },
+   "inspiradoEn": "Lost Cherry de Tom Ford"
+  },
+  {
+   "id": "alhambra-summer-forever",
+   "dueno": "cecilia",
+   "nombre": "Summer Forever",
+   "marca": "Maison Alhambra",
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 118213,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Summer-Forever-118213.html",
+   "acordes": [
+    [
+     "afrutado",
+     100
+    ],
+    [
+     "ámbar",
+     88
+    ],
+    [
+     "dulce",
+     76
+    ],
+    [
+     "floral blanco",
+     66
+    ],
+    [
+     "balsámico",
+     58
+    ],
+    [
+     "cálido especiado",
+     50
+    ],
+    [
+     "amaderado",
+     42
+    ],
+    [
+     "pachulí",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Ciruela",
+     "Flores blancas"
+    ],
+    "corazon": [
+     "Ládano",
+     "Jazmín",
+     "Davana"
+    ],
+    "fondo": [
+     "Frambuesa",
+     "Benjuí",
+     "Ámbar",
+     "Pachulí"
+    ]
+   }
+  },
+  {
+   "id": "alhambra-jubilant-rose",
+   "dueno": "cecilia",
+   "nombre": "Jubilant Rose",
+   "marca": "Maison Alhambra",
+   "anio": 2022,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 89035,
+   "url": "https://www.fragrantica.es/perfume/Maison-Alhambra/Versencia-Crystal-89035.html",
+   "acordes": [
+    [
+     "fresco",
+     100
+    ],
+    [
+     "floral",
+     88
+    ],
+    [
+     "acuático",
+     76
+    ],
+    [
+     "cítrico",
+     66
+    ],
+    [
+     "rosa",
+     58
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Hielo",
+     "Yuzu",
+     "Granada"
+    ],
+    "corazon": [
+     "Peonía",
+     "Magnolia",
+     "Flor de loto"
+    ],
+    "fondo": [
+     "Almizcle",
+     "Caoba",
+     "Ámbar"
+    ]
+   },
+   "inspiradoEn": "Bright Crystal de Versace"
+  },
+  {
+   "id": "lattafa-yara-tous",
+   "dueno": "cecilia",
+   "nombre": "Yara Tous",
+   "marca": "Lattafa",
+   "anio": 2023,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 83320,
+   "url": "https://www.fragrantica.es/perfume/Lattafa-Perfumes/Yara-Tous-83320.html",
+   "acordes": [
+    [
+     "tropical",
+     100
+    ],
+    [
+     "dulce",
+     88
+    ],
+    [
+     "floral blanco",
+     76
+    ],
+    [
+     "afrutado",
+     66
+    ],
+    [
+     "vainilla",
+     58
+    ],
+    [
+     "atalcado",
+     50
+    ],
+    [
+     "coco",
+     42
+    ],
+    [
+     "almizclado",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Mango",
+     "Coco",
+     "Maracuyá"
+    ],
+    "corazon": [
+     "Jazmín",
+     "Azahar",
+     "Heliotropo"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Almizcle",
+     "Cachemira"
+    ]
+   }
+  },
+  {
+   "id": "lattafa-yara-candy",
+   "dueno": "cecilia",
+   "nombre": "Yara Candy",
+   "marca": "Lattafa",
+   "anio": 2024,
+   "concentracion": "Eau de Parfum",
+   "fragranticaId": 95752,
+   "url": "https://www.fragrantica.es/perfume/Lattafa-Perfumes/Yara-Candy-95752.html",
+   "acordes": [
+    [
+     "vainilla",
+     100
+    ],
+    [
+     "afrutado",
+     88
+    ],
+    [
+     "atalcado",
+     76
+    ],
+    [
+     "cítrico",
+     66
+    ],
+    [
+     "floral blanco",
+     58
+    ],
+    [
+     "aromático",
+     50
+    ],
+    [
+     "amaderado",
+     42
+    ],
+    [
+     "especiado suave",
+     36
+    ]
+   ],
+   "notas": {
+    "salida": [
+     "Grosella negra",
+     "Mandarina verde"
+    ],
+    "corazon": [
+     "Caramelo de fresa efervescente",
+     "Gardenia"
+    ],
+    "fondo": [
+     "Vainilla",
+     "Almizcle",
+     "Ámbar",
+     "Sándalo"
+    ]
+   }
   }
  ]
 }
