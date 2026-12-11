@@ -105,7 +105,7 @@ const state = {
   owner: localStorage.getItem(LS.owner) || "todos",
   view: localStorage.getItem(LS.view) || "carrusel",
   filtro: "todos", q: "",
-  weather: null, recIdx: { david: 0, cecilia: 0 },
+  weather: null, recIdx: { david: 0, cecilia: 0 }, recStart: { david: Math.random(), cecilia: Math.random() },
 };
 try { state.locales = JSON.parse(localStorage.getItem(LS.locales) || "[]"); } catch { state.locales = []; }
 const all = () => [...state.base, ...state.locales];
@@ -204,10 +204,7 @@ function renderList() {
   list.innerHTML = items.map(cardHTML).join("");
   wireImages(list);
   $("#empty").hidden = items.length > 0;
-  const total = all().filter((p) => state.owner === "todos" || p.dueno === state.owner).length;
-  $("#count").textContent = items.length === total
-    ? `${total} ${total === 1 ? "perfume" : "perfumes"}`
-    : `${items.length} de ${total} perfumes`;
+
   if (isCar) { list.scrollLeft = 0; requestAnimationFrame(updateCarousel); }
 }
 
@@ -403,15 +400,32 @@ function porQue(p) {
   else ctx = `Abriga y dura más con el frío de ${t}°.`;
   return `${tops[0].toUpperCase() + tops.slice(1)}. ${ctx}`;
 }
+function recPick(o) {
+  // Los mejores para este clima (hasta 8). Cada vez que se abre la app arranca en uno distinto
+  // de los 5 primeros, y "Otra" va pasando por la lista.
+  const top = ranking(o).slice(0, 8);
+  if (!top.length) return { top, main: null, alts: [] };
+  const start = Math.floor(state.recStart[o] * Math.min(5, top.length));
+  const i = (start + state.recIdx[o]) % top.length;
+  const main = top[i];
+  const alts = [1, 2, 3].map((k) => top[(i + k) % top.length]).filter((p, k, a) => p !== main && a.indexOf(p) === k);
+  return { top, main, alts };
+}
 function renderRecs(swapOwner) {
   const owners = state.owner === "todos" ? ["david", "cecilia"] : [state.owner];
   const box = $("#recs");
   box.classList.toggle("two", owners.length === 2);
   box.innerHTML = owners.map((o) => {
-    const r = ranking(o);
+    let pick = recPick(o);
+    if (state.weather && !state.recChecked?.[o]) {         // primera vez en esta apertura: no repetir la anterior
+      state.recChecked = { ...state.recChecked, [o]: true };
+      let last = null; try { last = localStorage.getItem("pf.last." + o); } catch {}
+      if (pick.main && pick.main.id === last && pick.top.length > 1) { state.recIdx[o]++; pick = recPick(o); }
+    }
+    const { top, main: p, alts } = pick;
+    if (p && state.weather) { try { localStorage.setItem("pf.last." + o, p.id); } catch {} }
     const color = `--who:var(--${o})`;
-    if (!r.length) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why">Todavía no hay perfumes cargados.</p></div></div>`;
-    const p = r[state.recIdx[o] % r.length];
+    if (!p) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why">Todavía no hay perfumes cargados.</p></div></div>`;
     return `<article class="rec ${swapOwner === o ? "swap" : ""}" style="${color}">
       <div class="rec__img">${imgHTML(p, true)}</div>
       <div class="rec__body">
@@ -421,14 +435,17 @@ function renderRecs(swapOwner) {
         <p class="rec__why">${esc(porQue(p))}</p>
         <div class="rec__actions">
           <button class="pill pill--tint" data-open="${esc(p.id)}">Ver ficha</button>
-          ${r.length > 1 ? `<button class="pill pill--gray pill--icon" data-next="${o}" aria-label="Otra opción para ${OWNERS[o]}">${icon("i-refresh")}</button>` : ""}
+          ${top.length > 1 ? `<button class="pill pill--gray pill--icon" data-next="${o}" aria-label="Otra opción para ${OWNERS[o]}">${icon("i-refresh")}</button>` : ""}
         </div>
       </div>
+      ${alts.length ? `<div class="rec__alts">
+        <span class="rec__alts-label">También van bien</span>
+        <div class="rec__alts-list">${alts.map((a) => `<button class="alt" data-open="${esc(a.id)}"><span class="alt__img">${imgHTML(a)}</span><span class="alt__txt"><b>${esc(a.nombre)}</b><small>${esc(a.marca)}</small></span></button>`).join("")}</div>
+      </div>` : ""}
     </article>`;
   }).join("");
   wireImages(box);
 }
-
 
 /* ---------- Agregar (solo en este dispositivo) ---------- */
 function parseFragrantica(u) {
