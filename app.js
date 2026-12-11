@@ -271,10 +271,11 @@ function openDetail(id) {
   }).join("") + "<b></b>";
 
   $("#detail-body").innerHTML = `
+    <button class="sheet__close dc__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
     <article class="dc" style="--oc:var(--${esc(p.dueno)});--tone:${tone}">
+      <div class="dc__top">
       <div class="dc__img"><div class="dc__glow"></div>${imgHTML(p, true)}<div class="mist" aria-hidden="true">${mist}</div></div>
       <div class="dc__head">
-        <button class="sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
         <span class="dc__owner">${OWNERS[p.dueno] || ""}</span>
         <h2 class="dc__name" id="d-name">${esc(p.nombre)}</h2>
         <p class="dc__brand">${esc(p.marca)}</p>
@@ -289,12 +290,8 @@ function openDetail(id) {
           ${isLocal ? `<button class="danger" data-del="${esc(p.id)}">Quitar</button>` : ""}
         </div>` : ""}
       </div>
+      </div>
       <div class="dc__bottom" data-pid="${esc(p.id)}">
-        <div class="mini-seg dc__tabs" role="tablist" style="--i:0">
-          <button role="tab" aria-selected="true" data-tab="info">Detalles</button>
-          <button role="tab" aria-selected="false" data-tab="op">Mi opinión<span class="dc__tabval" id="op-tabval">${opinion(p.id).nota ? " · " + fmtNota(opinion(p.id).nota) : ""}</span></button>
-          <span class="mini-seg__pill" aria-hidden="true"></span>
-        </div>
         <div class="dc__pane dc__pane--info">
           <div class="dc__tile">
             <p class="dc__label">Acordes</p>
@@ -305,7 +302,7 @@ function openDetail(id) {
             ${tiers ? `<div class="dc__notes">${tiers}</div>` : `<p class="dc__empty">Sin datos todavía.</p>`}
           </div>
         </div>
-        <div class="dc__pane dc__pane--op" hidden></div>
+        <section class="dc__pane dc__pane--op" aria-label="Mi opinión"></section>
       </div>
     </article>`;
   renderOpinion(p.id);
@@ -352,7 +349,7 @@ function sincronizar() {
       localStorage.setItem(OPIN_KEY, JSON.stringify(datos));
       renderList();
       const pid = $(".dc__bottom")?.dataset.pid;
-      if (pid && !$(".dc__pane--op")?.hidden && document.activeElement?.id !== "op-text") renderOpinion(pid);
+      if (pid && document.activeElement?.id !== "op-text") renderOpinion(pid);
     } catch (e) {
       if (e.code === 401) { try { localStorage.removeItem(CLAVE_KEY); } catch {} toast("La clave de la casa cambió: volvé a escribirla"); }
     } finally { sincronizando = null; }
@@ -396,7 +393,7 @@ function renderOpinion(id) {
     <div class="op">
       <div class="op__rate">
         <div class="op__rate-top">
-          <span class="dc__label">Mi calificación</span>
+          <span class="dc__label">Mi opinión</span>
           <span class="op__val"><b id="op-val">${o.nota ? fmtNota(o.nota) : "–"}</b><small>/10</small></span>
         </div>
         <div class="op__rate-row">
@@ -429,7 +426,7 @@ function setNota(id, n, save = true) {
   const fr = $(".dc__pane--op .fr");
   if (fr) { fr.querySelector(".fr__row--on").style.clipPath = `inset(0 ${(100 - n * 10).toFixed(1)}% 0 0)`; fr.setAttribute("aria-valuenow", n); fr.setAttribute("aria-valuetext", fmtNota(n) + " de 10"); }
   $("#op-val").textContent = n ? fmtNota(n) : "–";
-  $("#op-tabval").textContent = n ? " · " + fmtNota(n) : "";
+  const tv = $("#op-tabval"); if (tv) tv.textContent = n ? " · " + fmtNota(n) : "";
   if (save) { const o = opinion(id); if (o.nota === n) return; o.nota = n; guardarOpinion(id, o, { accion: "nota", nota: n }); }
 }
 function bindOpinion() {
@@ -930,12 +927,13 @@ function setupChrome() {
 }
 
 /* ---------- Tamaño (zoom) de la app ---------- */
-const ZOOMS = [0.8, 0.9, 1, 1.1, 1.2, 1.3];
+const ZOOMS = [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3];
 // Hasta dónde se puede agrandar sin que la pantalla quede angosta (mínimo 360 px de ancho útil)
 const zoomMax = () => Math.max(1, Math.floor((innerWidth / 360) * 10 + 1e-6) / 10);
 function aplicarZoom(z) {
   z = Math.min(z, zoomMax());
-  document.documentElement.style.zoom = z === 1 ? "" : z;
+  document.documentElement.style.zoom = "";
+  $$(".page, .nav").forEach((el) => { el.style.zoom = z === 1 ? "" : z; });
   const mas = $('[data-z="+"]'), menos = $('[data-z="-"]');
   if (mas) mas.disabled = ZOOMS.filter((x) => x > z && x <= zoomMax()).length === 0;
   if (menos) menos.disabled = z <= ZOOMS[0];
@@ -952,13 +950,15 @@ function bindZoom() {
     e.stopPropagation();
     const b = e.target.closest("[data-z]"); if (!b) return;
     const cur = +(localStorage.getItem("pf.zoom") || 1);
-    let i = ZOOMS.indexOf(cur); if (i < 0) i = 2;
+    let i = ZOOMS.indexOf(cur); if (i < 0) i = ZOOMS.indexOf(1);
     if (b.dataset.z === "+") { if (ZOOMS[i + 1] && ZOOMS[i + 1] <= zoomMax()) i++; }
     else if (b.dataset.z === "-") i = Math.max(0, i - 1);
-    else i = 2;
+    else i = ZOOMS.indexOf(1);
     aplicarZoom(ZOOMS[i]);
   });
-  document.addEventListener("click", () => { pop.hidden = true; $("#zoom-btn").setAttribute("aria-expanded", "false"); });
+  const cerrar = () => { if (pop.hidden) return; pop.hidden = true; $("#zoom-btn").setAttribute("aria-expanded", "false"); };
+  document.addEventListener("click", cerrar);
+  addEventListener("scroll", cerrar, { passive: true });
 }
 
 /* Carrusel automático: si nadie toca la pantalla por 20 s, avanza solo */

@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-title" content="Perfumería">
   <link rel="preconnect" href="https://fimgs.net">
   <link rel="preconnect" href="https://api.open-meteo.com">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -63,13 +63,12 @@
       <div class="zoom">
         <button class="zoom__btn" id="zoom-btn" aria-label="Tamaño de la app" aria-expanded="false" aria-controls="zoom-pop">A<small>A</small></button>
         <div class="zoom__pop" id="zoom-pop" hidden>
-          <p>Tamaño</p>
           <div class="zoom__row">
             <button data-z="-" aria-label="Más chico">A<small>−</small></button>
             <span id="zoom-val">100%</span>
             <button data-z="+" aria-label="Más grande">A<small>+</small></button>
           </div>
-          <button class="zoom__reset" data-z="0">Volver a normal</button>
+          <button class="zoom__reset" data-z="0" aria-label="Volver al tamaño normal">↺</button>
         </div>
       </div>
       <p class="hero__date" id="today"></p>
@@ -186,6 +185,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="app.js?v=12"></script>
+  <script type="module" src="app.js?v=13"></script>
 </body>
 </html>

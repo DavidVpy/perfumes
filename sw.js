@@ -1,5 +1,5 @@
 // Funciona sin conexión: guarda la app, los datos y las fotos ya vistas.
-const VERSION = "v12";
+const VERSION = "v13";
 const SHELL = `shell-${VERSION}`, IMG = "img-v1", DATA = "data-v1";
 const FILES = ["./", "index.html", "styles.css?v=12", "app.js?v=12", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
