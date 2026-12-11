@@ -1,0 +1,546 @@
+// Perfumería · David & Cecilia
+// Sin dependencias. Datos en data/perfumes.json, clima de Open-Meteo (gratis, sin clave).
+
+const ASUNCION = { lat: -25.2867, lon: -57.647 };
+const LS = { view: "pf.view", owner: "pf.owner", locales: "pf.locales" };
+
+/* ---------- Acordes: color y "temperatura" ----------
+   calor: -1 = ideal para calor intenso · +1 = ideal para frío
+   noche: 0 = muy de día · 1 = muy de noche                       */
+const ACORDES = {
+  "cítrico":          { c: "#EEDC5B", calor: -1.0, noche: .10 },
+  "fresco":           { c: "#A9DDE0", calor: -0.9, noche: .10 },
+  "marino":           { c: "#4C98C4", calor: -1.0, noche: .15 },
+  "acuático":         { c: "#5CAAD6", calor: -1.0, noche: .15 },
+  "ozónico":          { c: "#B2DCEB", calor: -0.9, noche: .15 },
+  "verde":            { c: "#76B05A", calor: -0.7, noche: .15 },
+  "fresco especiado": { c: "#93C285", calor: -0.45, noche: .35 },
+  "aromático":        { c: "#5F9E8F", calor: -0.5, noche: .35 },
+  "herbal":           { c: "#86A86F", calor: -0.5, noche: .30 },
+  "lavanda":          { c: "#A291CF", calor: -0.3, noche: .40 },
+  "afrutado":         { c: "#EC7E55", calor: -0.3, noche: .35 },
+  "tropical":         { c: "#F2A541", calor: -0.5, noche: .30 },
+  "floral":           { c: "#EE98B8", calor: -0.1, noche: .40 },
+  "rosa":             { c: "#DC5C80", calor: 0.1, noche: .45 },
+  "floral blanco":    { c: "#F3EADF", t: "#3A3330", calor: 0.0, noche: .45 },
+  "nardo":            { c: "#F2DFE5", t: "#3A3330", calor: 0.2, noche: .55 },
+  "almizclado":       { c: "#D3C6D6", calor: 0.1, noche: .50 },
+  "atalcado":         { c: "#EBD6DF", calor: 0.3, noche: .45 },
+  "iris":             { c: "#B1A4D6", calor: 0.2, noche: .45 },
+  "amaderado":        { c: "#94724F", t: "#fff", calor: 0.3, noche: .50 },
+  "terroso":          { c: "#857258", t: "#fff", calor: 0.4, noche: .50 },
+  "pachulí":          { c: "#76623F", t: "#fff", calor: 0.6, noche: .65 },
+  "ámbar":            { c: "#CF8B35", t: "#fff", calor: 0.8, noche: .75 },
+  "cálido especiado": { c: "#BA4F31", t: "#fff", calor: 0.8, noche: .75 },
+  "dulce":            { c: "#E2678A", t: "#fff", calor: 0.7, noche: .80 },
+  "vainilla":         { c: "#EDD8AE", t: "#3A3330", calor: 0.9, noche: .80 },
+  "balsámico":        { c: "#A06F40", t: "#fff", calor: 0.8, noche: .75 },
+  "ahumado":          { c: "#808080", t: "#fff", calor: 0.7, noche: .75 },
+  "cacao":            { c: "#633F2D", t: "#fff", calor: 0.8, noche: .80 },
+  "café":             { c: "#523425", t: "#fff", calor: 0.6, noche: .70 },
+  "almendra":         { c: "#DDBF95", t: "#3A3330", calor: 0.6, noche: .70 },
+  "canela":           { c: "#A65A33", t: "#fff", calor: 0.8, noche: .75 },
+  "miel":             { c: "#DCA845", t: "#3A3330", calor: 0.7, noche: .75 },
+  "cuero":            { c: "#714A35", t: "#fff", calor: 0.8, noche: .80 },
+  "tabaco":           { c: "#8F6238", t: "#fff", calor: 0.9, noche: .85 },
+  "oud":              { c: "#533A28", t: "#fff", calor: 0.9, noche: .90 },
+  "gourmand":         { c: "#C9705B", t: "#fff", calor: 0.8, noche: .80 },
+};
+const acorde = (n) => ACORDES[n] || { c: "#CFC4B6", calor: 0.2, noche: .5 };
+const OWNERS = { david: "David", cecilia: "Cecilia" };
+const SEASONS = [
+  { k: "verano", label: "Verano", icon: "i-sun", center: -0.5 },
+  { k: "primavera", label: "Primavera", icon: "i-flower", center: -0.12 },
+  { k: "otono", label: "Otoño", icon: "i-leaf", center: 0.28 },
+  { k: "invierno", label: "Invierno", icon: "i-snow", center: 0.7 },
+];
+
+/* ---------- Perfil climático de un perfume ---------- */
+function perfil(p) {
+  if (p._perfil) return p._perfil;
+  const ac = p.acordes || [];
+  let sum = 0, calor = 0, noche = 0;
+  ac.forEach(([n, v]) => { const a = acorde(n); sum += v; calor += a.calor * v; noche += a.noche * v; });
+  calor = sum ? calor / sum : 0;
+  noche = sum ? noche / sum : 0.5;
+  const conc = (p.concentracion || "").toLowerCase();
+  if (conc.includes("parfum") && !conc.includes("eau")) { calor += .08; noche += .05; }
+  else if (conc.includes("eau de parfum")) { calor += .04; noche += .03; }
+  else if (conc.includes("cologne")) { calor -= .08; noche -= .05; }
+  calor = clamp(calor, -1, 1); noche = clamp(noche, 0, 1);
+
+  const raw = SEASONS.map((s) => Math.exp(-((calor - s.center) ** 2) / (2 * 0.38 ** 2)));
+  const max = Math.max(...raw);
+  const temporadas = Object.fromEntries(SEASONS.map((s, i) => [s.k, raw[i] / max]));
+  if (p.clima?.temporadas) Object.assign(temporadas, p.clima.temporadas); // corrección manual opcional
+  const dia = clamp(1.25 - noche * 1.3, 0.05, 1);
+  const nocheLvl = clamp(noche * 1.4 - 0.15, 0.05, 1);
+  const ideal = Math.round(23 - calor * 11);
+  const out = { calor, noche, temporadas, dia, nocheLvl, ideal: [ideal - 4, ideal + 4] };
+  p._perfil = out;
+  return out;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+/* ---------- Estado ---------- */
+const state = {
+  base: [], locales: [], ejemplo: false,
+  owner: localStorage.getItem(LS.owner) || "todos",
+  view: localStorage.getItem(LS.view) || "carrusel",
+  filtro: "todos", q: "",
+  weather: null, recIdx: { david: 0, cecilia: 0 },
+};
+try { state.locales = JSON.parse(localStorage.getItem(LS.locales) || "[]"); } catch { state.locales = []; }
+const all = () => [...state.base, ...state.locales];
+
+/* ---------- Utilidades DOM ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const icon = (id, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+function imgUrl(p) {
+  if (p.imagen) return p.imagen;
+  if (p.fragranticaId) return `https://fimgs.net/mdimg/perfume/375x500.${p.fragranticaId}.jpg`;
+  return null;
+}
+// Frasco dibujado (si no hay foto o falla)
+function bottleSVG(p) {
+  const c1 = acorde(p.acordes?.[0]?.[0]).c, c2 = acorde(p.acordes?.[1]?.[0]).c;
+  const gid = "g" + Math.random().toString(36).slice(2, 8);
+  return `<svg viewBox="0 0 120 160" role="img" aria-label="Frasco de ${esc(p.nombre)}">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}" stop-opacity=".85"/><stop offset="1" stop-color="${c2}" stop-opacity=".95"/></linearGradient></defs>
+    <rect x="47" y="14" width="26" height="20" rx="3" fill="#2B2623"/>
+    <rect x="53" y="32" width="14" height="10" fill="#B9A88F"/>
+    <rect x="22" y="42" width="76" height="100" rx="16" fill="url(#${gid})"/>
+    <rect x="22" y="42" width="76" height="100" rx="16" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <path d="M34 54c0 30 0 52 4 74" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="32" y="82" width="56" height="26" rx="3" fill="rgba(255,255,255,.88)"/>
+    <text x="60" y="99" text-anchor="middle" font-family="Cormorant, serif" font-size="${(p.marca || "").length > 9 ? 7.5 : 11}" font-weight="600" fill="#1C1917">${esc((p.marca || "").length > 16 ? p.marca.split(" ")[0] : p.marca || "")}</text>
+  </svg>`;
+}
+function imgHTML(p, eager = false) {
+  const u = imgUrl(p);
+  if (!u) return bottleSVG(p);
+  return `<img src="${u}" alt="Frasco de ${esc(p.nombre)} de ${esc(p.marca)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-loading data-id="${esc(p.id)}" width="375" height="500">`;
+}
+function wireImages(root) {
+  $$("img[data-id]", root).forEach((img) => {
+    const done = () => img.removeAttribute("data-loading");
+    if (img.complete && img.naturalWidth) done();
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", () => {
+      const p = all().find((x) => x.id === img.dataset.id);
+      if (p) img.outerHTML = bottleSVG(p);
+    }, { once: true });
+  });
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ---------- Colección ---------- */
+function filtered() {
+  const q = norm(state.q.trim());
+  return all().filter((p) => {
+    if (state.owner !== "todos" && p.dueno !== state.owner) return false;
+    if (state.filtro !== "todos") {
+      const pf = perfil(p);
+      if (state.filtro === "noche") { if (pf.nocheLvl < 0.6) return false; }
+      else if (pf.temporadas[state.filtro] < 0.6) return false;
+    }
+    if (q) {
+      const hay = norm([p.nombre, p.marca, ...(p.acordes || []).map((a) => a[0]), ...Object.values(p.notas || {}).flat()].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(p, n) {
+  const pf = perfil(p);
+  const tops = SEASONS.filter((s) => pf.temporadas[s.k] >= 0.75).slice(0, 2);
+  const climate = [...tops.map((s) => `<span title="${s.label}">${icon(s.icon)}</span>`),
+    pf.nocheLvl >= 0.65 ? `<span title="Noche">${icon("i-moon")}</span>` : ""].join("");
+  const bars = (p.acordes || []).slice(0, 5).map(([a, v]) => `<i style="--c:${acorde(a).c};--v:${v}"></i>`).join("");
+  const tags = (p.acordes || []).slice(0, 3).map((a) => a[0]).join(" · ");
+  return `<button class="card" data-id="${esc(p.id)}" data-owner="${esc(p.dueno)}" style="--n:${n}" aria-label="${esc(p.nombre)} de ${esc(p.marca)}, de ${OWNERS[p.dueno] || ""}">
+    <div class="card__img">${imgHTML(p)}
+      <span class="card__owner">${OWNERS[p.dueno] || ""}</span>
+      <span class="card__climate">${climate}</span>
+    </div>
+    <div class="card__body">
+      <span class="card__brand">${esc(p.marca)}</span>
+      <h3 class="card__name">${esc(p.nombre)}</h3>
+      <div class="card__accords" aria-hidden="true">${bars}</div>
+      <span class="card__tags">${esc(tags)}</span>
+    </div>
+  </button>`;
+}
+
+function renderList() {
+  const list = $("#list"), items = filtered();
+  const isCar = state.view === "carrusel";
+  list.className = "list " + (isCar ? "list--carrusel" : "list--cuadricula");
+  $("#stage").classList.toggle("is-carrusel", isCar);
+  list.innerHTML = items.map(cardHTML).join("");
+  wireImages(list);
+  $("#empty").hidden = items.length > 0;
+  const total = all().filter((p) => state.owner === "todos" || p.dueno === state.owner).length;
+  $("#count").textContent = items.length === total
+    ? `${total} ${total === 1 ? "perfume" : "perfumes"}`
+    : `${items.length} de ${total} perfumes`;
+  if (isCar) { list.scrollLeft = 0; requestAnimationFrame(updateCarousel); }
+}
+
+/* Carrusel: escala y opacidad según la distancia al centro */
+let carRAF = 0;
+function updateCarousel() {
+  const list = $("#list");
+  if (!list.classList.contains("list--carrusel")) return;
+  const r = list.getBoundingClientRect(), mid = r.left + r.width / 2;
+  let best = null, bestD = 1e9;
+  for (const c of list.children) {
+    const cr = c.getBoundingClientRect();
+    const d = (cr.left + cr.width / 2 - mid) / cr.width;
+    const ad = Math.min(Math.abs(d), 1.6);
+    if (!reduceMotion) c.style.setProperty("--d", ad.toFixed(3));
+    if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = c; }
+  }
+  for (const c of list.children) c.classList.toggle("is-center", c === best);
+}
+function onCarScroll() { cancelAnimationFrame(carRAF); carRAF = requestAnimationFrame(updateCarousel); }
+function step(dir) {
+  const list = $("#list"), card = list.children[0];
+  if (!card) return;
+  list.scrollBy({ left: dir * (card.getBoundingClientRect().width + 20), behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+/* ---------- Ficha ---------- */
+function openSheet(dlg) {
+  dlg.classList.remove("closing");
+  dlg.showModal();
+  requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("open")));
+}
+function closeSheet(dlg) {
+  if (!dlg.open) return;
+  dlg.classList.add("closing"); dlg.classList.remove("open");
+  setTimeout(() => { dlg.close(); dlg.classList.remove("closing"); }, reduceMotion ? 0 : 280);
+}
+
+function openDetail(id) {
+  const p = all().find((x) => x.id === id);
+  if (!p) return;
+  const pf = perfil(p);
+  const topSeason = SEASONS.reduce((a, s) => (pf.temporadas[s.k] > pf.temporadas[a.k] ? s : a), SEASONS[0]);
+  const maxV = Math.max(...(p.acordes || [[0, 1]]).map((a) => a[1]));
+  const accords = (p.acordes || []).map(([a, v], n) => {
+    const A = acorde(a);
+    return `<div class="accord" style="--c:${A.c};--v:${(v / maxV).toFixed(3)};--n:${n};--t:${v / maxV > .35 && A.t ? A.t : "var(--ink)"}"><div class="accord__bar"></div><span>${esc(a)}</span></div>`;
+  }).join("");
+  const tiers = [["salida", "Salida", "lo primero"], ["corazon", "Corazón", "a la hora"], ["fondo", "Fondo", "lo que queda"]]
+    .filter(([k]) => p.notas?.[k]?.length)
+    .map(([k, l, s]) => `<div class="tier"><div class="tier__name">${l}<small>${s}</small></div><div class="notes">${p.notas[k].map((x, n) => `<span class="note" style="--n:${n}">${esc(x)}</span>`).join("")}</div></div>`).join("");
+  const seasons = SEASONS.map((s) => `<div class="season ${s === topSeason ? "is-top" : ""}">${icon(s.icon)}<span>${s.label}</span><div class="season__lvl"><i style="--v:${pf.temporadas[s.k].toFixed(2)}"></i></div></div>`).join("");
+  const isLocal = state.locales.some((x) => x.id === p.id);
+
+  $("#detail-body").innerHTML = `
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <button class="btn-icon sheet__close" data-close aria-label="Cerrar">${icon("i-x")}</button>
+    <article class="d" data-owner="${esc(p.dueno)}" style="--os:var(--${p.dueno}-soft);--oc:var(--${p.dueno})">
+      <div class="d__hero">${imgHTML(p, true)}</div>
+      <div class="d__info">
+        <div class="d__meta"><span class="d__owner">${OWNERS[p.dueno] || ""}</span>${p.concentracion ? `<span>${esc(p.concentracion)}</span>` : ""}${p.anio ? `<span class="dot"></span><span>${p.anio}</span>` : ""}</div>
+        <h2 class="d__name" id="d-name">${esc(p.nombre)}</h2>
+        <p class="d__brand">${esc(p.marca)}</p>
+
+        ${accords ? `<section class="d__section"><h3 class="d__label">Acordes principales</h3><div class="accords">${accords}</div></section>` : ""}
+        ${tiers ? `<section class="d__section"><h3 class="d__label">Notas</h3><div class="pyramid">${tiers}</div></section>` : ""}
+
+        <section class="d__section">
+          <h3 class="d__label">Cuándo usarlo</h3>
+          <div class="climate">${seasons}</div>
+          <div class="daynight">
+            <div class="season ${pf.dia >= pf.nocheLvl ? "is-top" : ""}">${icon("i-sun")}<span>Día</span><div class="season__lvl"><i style="--v:${pf.dia.toFixed(2)}"></i></div></div>
+            <div class="season ${pf.nocheLvl > pf.dia ? "is-top" : ""}">${icon("i-moon")}<span>Noche</span><div class="season__lvl"><i style="--v:${pf.nocheLvl.toFixed(2)}"></i></div></div>
+          </div>
+          <p class="ideal">Brilla con <b>${pf.ideal[0]}° a ${pf.ideal[1]}°</b>. ${climaFrase(pf)}</p>
+        </section>
+
+        <div class="d__actions">
+          ${p.url ? `<a class="btn btn--ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${icon("i-external")} Ver en Fragrantica</a>` : ""}
+          ${isLocal ? `<button class="btn btn--ghost" data-del="${esc(p.id)}">${icon("i-trash")} Quitar</button>` : ""}
+        </div>
+      </div>
+    </article>`;
+  wireImages($("#detail-body"));
+  $("#detail-body").scrollTop = 0;
+  openSheet($("#detail"));
+}
+function climaFrase(pf) {
+  if (pf.calor < -0.45) return "Fresco y liviano: perfecto para el calor de Asunción.";
+  if (pf.calor < -0.1) return "Versátil, va bien en días templados y cálidos.";
+  if (pf.calor < 0.35) return "Equilibrado: ideal en días templados y noches frescas.";
+  return "Cálido e intenso: guardalo para el frío o la noche.";
+}
+
+/* ---------- Clima ---------- */
+const WMO = (code, day) => {
+  if (code === 0) return { t: day ? "Despejado" : "Noche despejada", i: day ? "i-sun" : "i-moon" };
+  if (code <= 2) return { t: "Parcialmente nublado", i: day ? "i-cloud-sun" : "i-cloud-moon" };
+  if (code === 3) return { t: "Nublado", i: "i-cloud" };
+  if (code <= 48) return { t: "Neblina", i: "i-fog" };
+  if (code <= 57) return { t: "Llovizna", i: "i-rain" };
+  if (code <= 67) return { t: "Lluvia", i: "i-rain" };
+  if (code <= 77) return { t: "Frío con nieve", i: "i-snow" };
+  if (code <= 82) return { t: "Chaparrones", i: "i-rain" };
+  return { t: "Tormenta", i: "i-storm" };
+};
+
+async function loadWeather(force = false) {
+  const btn = $("#w-refresh");
+  btn.classList.add("spin");
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${ASUNCION.lat}&longitude=${ASUNCION.lon}` +
+    `&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m` +
+    `&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=America%2FAsuncion`;
+  try {
+    const cached = JSON.parse(localStorage.getItem("pf.weather") || "null");
+    if (!force && cached && Date.now() - cached.at < 15 * 60 * 1000) state.weather = cached.data;
+    else {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("clima");
+      const j = await r.json();
+      state.weather = {
+        temp: j.current.temperature_2m, feel: j.current.apparent_temperature,
+        hum: j.current.relative_humidity_2m, day: !!j.current.is_day, code: j.current.weather_code,
+        wind: j.current.wind_speed_10m, max: j.daily?.temperature_2m_max?.[0], min: j.daily?.temperature_2m_min?.[0],
+        time: j.current.time,
+      };
+      localStorage.setItem("pf.weather", JSON.stringify({ at: Date.now(), data: state.weather }));
+    }
+    renderWeather();
+  } catch {
+    const cached = JSON.parse(localStorage.getItem("pf.weather") || "null");
+    if (cached) { state.weather = cached.data; renderWeather(true); }
+    else {
+      $("#w-desc").textContent = "No se pudo cargar el clima. Probá de nuevo.";
+      $("#w-temp").classList.remove("skel");
+    }
+  } finally {
+    setTimeout(() => btn.classList.remove("spin"), 400);
+    renderRecs();
+  }
+}
+function renderWeather(stale = false) {
+  const w = state.weather;
+  const d = WMO(w.code, w.day);
+  $("#w-temp").textContent = Math.round(w.temp);
+  $("#w-temp").classList.remove("skel");
+  $("#w-desc").textContent = d.t + (w.max != null ? ` · máx ${Math.round(w.max)}° mín ${Math.round(w.min)}°` : "") + (stale ? " · sin conexión" : "");
+  $("#w-icon use").setAttribute("href", "#" + d.i);
+  $("#w-feel").textContent = Math.round(w.feel) + "°";
+  $("#w-hum").textContent = Math.round(w.hum) + "%";
+  $("#w-wind").textContent = Math.round(w.wind) + " km/h";
+  const hh = w.time ? w.time.slice(11, 16) : "";
+  $("#w-time").textContent = hh ? `${hh} h` : "ahora";
+  const mood = w.code >= 51 ? "rain" : !w.day ? "night" : w.feel >= 31 ? "hot" : w.feel >= 25 ? "warm" : w.feel >= 17 ? "mild" : "cold";
+  $("#weather").dataset.mood = mood;
+}
+
+/* ---------- Recomendación ---------- */
+function ranking(owner) {
+  const w = state.weather;
+  const pool = all().filter((p) => p.dueno === owner && p.acordes?.length);
+  if (!w) return pool;
+  let target = clamp((22 - w.feel) / 11, -1, 1);
+  if (!w.day) target += 0.18;
+  if (w.hum >= 75 && w.feel >= 26) target -= 0.12;   // calor húmedo: aún más liviano
+  if (w.code >= 51 && w.code <= 82) target += 0.08;  // lluvia: algo más envolvente
+  return pool.map((p) => {
+    const pf = perfil(p);
+    let s = 1 - Math.abs(pf.calor - target);
+    s += w.day ? 0.3 * (0.5 - pf.noche) : 0.3 * (pf.noche - 0.5);
+    return { p, s };
+  }).sort((a, b) => b.s - a.s).map((x) => x.p);
+}
+function porQue(p) {
+  const w = state.weather, pf = perfil(p);
+  const tops = (p.acordes || []).slice(0, 2).map((a) => a[0]).join(" y ");
+  if (!w) return `Notas ${tops}.`;
+  const t = Math.round(w.feel);
+  let ctx;
+  if (!w.day && pf.noche > 0.55) ctx = `Ideal para la noche con ${t}° de sensación.`;
+  else if (t >= 30) ctx = `Liviano y fresco para aguantar ${t}° de sensación${w.hum >= 70 ? " y la humedad" : ""}.`;
+  else if (t >= 24) ctx = `Va perfecto con este clima cálido de ${t}°.`;
+  else if (t >= 16) ctx = `Ideal para un día templado de ${t}°.`;
+  else ctx = `Abriga y dura más con el frío de ${t}°.`;
+  return `${tops[0].toUpperCase() + tops.slice(1)}. ${ctx}`;
+}
+function renderRecs(swapOwner) {
+  const owners = state.owner === "todos" ? ["david", "cecilia"] : [state.owner];
+  const box = $("#recs");
+  box.classList.toggle("two", owners.length === 2);
+  box.innerHTML = owners.map((o) => {
+    const r = ranking(o);
+    const color = `--who:var(--${o});--tint:var(--${o}-soft)`;
+    if (!r.length) return `<div class="rec rec--empty" style="${color}"><div><span class="rec__who">${OWNERS[o]}</span><p class="rec__why" style="margin-top:10px">Todavía no hay perfumes cargados.</p></div></div>`;
+    const p = r[state.recIdx[o] % r.length];
+    return `<article class="rec ${swapOwner === o ? "swap" : ""}" style="${color}">
+      <div>
+        <span class="rec__who">Para ${OWNERS[o]}</span>
+        <p class="rec__brand">${esc(p.marca)}</p>
+        <h3 class="rec__name">${esc(p.nombre)}</h3>
+        <p class="rec__why">${esc(porQue(p))}</p>
+        <div class="rec__actions">
+          <button class="btn btn--solid" data-open="${esc(p.id)}">Ver ficha</button>
+          ${r.length > 1 ? `<button class="btn btn--ghost" data-next="${o}">${icon("i-refresh")} Otra</button>` : ""}
+        </div>
+      </div>
+      <div class="rec__img">${imgHTML(p, true)}</div>
+    </article>`;
+  }).join("");
+  wireImages(box);
+}
+
+/* ---------- Agregar (solo en este dispositivo) ---------- */
+function parseFragrantica(u) {
+  const m = String(u).match(/fragrantica\.[a-z.]+\/perfume\/([^/]+)\/(.+)-(\d+)\.html/i);
+  if (!m) return null;
+  const clean = (s) => decodeURIComponent(s).replace(/-/g, " ").trim();
+  return { marca: clean(m[1]), nombre: clean(m[2]), fragranticaId: +m[3] };
+}
+let picked = [];
+function renderPick() {
+  $("#pick").innerHTML = Object.keys(ACORDES).map((a) => {
+    const i = picked.indexOf(a);
+    return `<button type="button" data-a="${esc(a)}" aria-pressed="${i >= 0}" style="--c:${ACORDES[a].c}">${esc(a)}${i >= 0 ? ` <b>${i + 1}</b>` : ""}</button>`;
+  }).join("");
+}
+function openAdd() {
+  picked = []; renderPick();
+  $("#add-form").reset(); $("#add-error").textContent = "";
+  const h = $("#url-hint"); h.classList.remove("ok");
+  h.textContent = "Abrí el perfume en Fragrantica, copiá el link y pegalo acá. La foto, el nombre y la marca salen solos.";
+  openSheet($("#add"));
+}
+
+/* ---------- Eventos ---------- */
+function setOwner(o, save = true) {
+  state.owner = o;
+  if (save) localStorage.setItem(LS.owner, o);
+  const btns = $$(".seg__btn");
+  btns.forEach((b, i) => { const on = b.dataset.owner === o; b.setAttribute("aria-checked", on); if (on) $(".seg__pill").style.setProperty("--i", i); });
+  renderRecs(); renderList();
+}
+function setView(v, animate = true) {
+  state.view = v; localStorage.setItem(LS.view, v);
+  $$(".viewtoggle button").forEach((b) => b.setAttribute("aria-checked", b.dataset.view === v));
+  const go = () => renderList();
+  if (animate && document.startViewTransition && !reduceMotion) document.startViewTransition(go); else go();
+}
+
+function bind() {
+  $$(".seg__btn").forEach((b) => b.addEventListener("click", () => setOwner(b.dataset.owner)));
+  $$(".viewtoggle button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+  $("#chips").addEventListener("click", (e) => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    state.filtro = c.dataset.f;
+    $$(".chip").forEach((x) => x.setAttribute("aria-checked", x === c));
+    renderList();
+  });
+  let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderList(); }, 150); });
+  $("#list").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+  $("#list").addEventListener("scroll", onCarScroll, { passive: true });
+  addEventListener("resize", onCarScroll, { passive: true });
+  $("#prev").addEventListener("click", () => step(-1));
+  $("#next").addEventListener("click", () => step(1));
+  $("#list").addEventListener("keydown", (e) => {
+    if (state.view !== "carrusel") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  $("#recs").addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) return openDetail(o.dataset.open);
+    const n = e.target.closest("[data-next]");
+    if (n) { state.recIdx[n.dataset.next]++; renderRecs(n.dataset.next); }
+  });
+  $("#w-refresh").addEventListener("click", () => loadWeather(true));
+
+  // Hojas: cerrar con botón, tocando afuera o con Escape
+  $$(".sheet").forEach((dlg) => {
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.closest("[data-close]")) closeSheet(dlg);
+      const del = e.target.closest("[data-del]");
+      if (del) {
+        state.locales = state.locales.filter((x) => x.id !== del.dataset.del);
+        localStorage.setItem(LS.locales, JSON.stringify(state.locales));
+        closeSheet(dlg); renderList(); renderRecs(); toast("Perfume quitado");
+      }
+    });
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(dlg); });
+  });
+  // Deslizar hacia abajo para cerrar la ficha en celular
+  let y0 = null;
+  $("#detail-body").addEventListener("touchstart", (e) => { y0 = $("#detail-body").scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  $("#detail-body").addEventListener("touchend", (e) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) closeSheet($("#detail")); y0 = null; }, { passive: true });
+
+  // Agregar
+  $("#open-add").addEventListener("click", openAdd);
+  $("#pick").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const a = b.dataset.a, i = picked.indexOf(a);
+    if (i >= 0) picked.splice(i, 1); else if (picked.length < 8) picked.push(a);
+    renderPick();
+  });
+  $("#add-form").url.addEventListener("input", (e) => {
+    const info = parseFragrantica(e.target.value), h = $("#url-hint");
+    if (info) { h.textContent = `${info.marca} · ${info.nombre}`; h.classList.add("ok"); }
+    else { h.classList.remove("ok"); }
+  });
+  $("#add-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target, info = parseFragrantica(f.url.value);
+    if (!info) { $("#add-error").textContent = "Ese link no parece de un perfume de Fragrantica."; return; }
+    const id = "local-" + info.fragranticaId + "-" + f.dueno.value;
+    if (all().some((p) => p.id === id || (p.fragranticaId === info.fragranticaId && p.dueno === f.dueno.value))) {
+      $("#add-error").textContent = "Ese perfume ya está en la colección."; return;
+    }
+    const p = { id, dueno: f.dueno.value, ...info, url: f.url.value.trim(),
+      acordes: picked.map((a, i) => [a, 100 - i * 11]), notas: {} };
+    state.locales.push(p);
+    localStorage.setItem(LS.locales, JSON.stringify(state.locales));
+    closeSheet($("#add")); renderList(); renderRecs();
+    toast(`${info.nombre} agregado`);
+  });
+}
+
+/* ---------- Inicio ---------- */
+async function init() {
+  bind();
+  setView(state.view, false);
+  try {
+    const r = await fetch("data/perfumes.json", { cache: "no-cache" });
+    const j = await r.json();
+    state.base = j.perfumes || [];
+    state.ejemplo = !!j.ejemplo;
+  } catch { state.base = []; }
+  if (state.ejemplo) {
+    const n = $("#notice");
+    n.hidden = false;
+    n.textContent = "Estos son perfumes de ejemplo. Cuando pases la lista de David y Cecilia, se reemplazan por los suyos.";
+  }
+  setOwner(state.owner, false);
+  loadWeather();
+  setInterval(() => { if (document.visibilityState === "visible") loadWeather(); }, 15 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadWeather(); });
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+init();

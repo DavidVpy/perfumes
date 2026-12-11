@@ -1,0 +1,40 @@
+// Funciona sin conexión: guarda la app, los datos y las fotos ya vistas.
+const VERSION = "v1";
+const SHELL = `shell-${VERSION}`, IMG = "img-v1", DATA = "data-v1";
+const FILES = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => ![SHELL, IMG, DATA].includes(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  // Clima: siempre en vivo (la app guarda el último por su cuenta)
+  if (url.hostname === "api.open-meteo.com") return;
+  // Fotos de perfumes y fuentes: de la memoria primero
+  if (url.hostname === "fimgs.net" || url.hostname.endsWith("gstatic.com") || url.hostname === "fonts.googleapis.com") {
+    e.respondWith(caches.open(IMG).then(async (c) => {
+      const hit = await c.match(req);
+      if (hit) return hit;
+      try { const res = await fetch(req); if (res.ok || res.type === "opaque") c.put(req, res.clone()); return res; }
+      catch { return hit || Response.error(); }
+    }));
+    return;
+  }
+  if (url.origin !== location.origin) return;
+  // Lista de perfumes: primero internet (para ver cambios), si no hay, la guardada
+  if (url.pathname.endsWith("/data/perfumes.json")) {
+    e.respondWith(fetch(req).then((res) => { caches.open(DATA).then((c) => c.put(req, res.clone())); return res; })
+      .catch(() => caches.match(req)));
+    return;
+  }
+  // App: rápido desde memoria y se actualiza en segundo plano
+  e.respondWith(caches.match(req).then((hit) => {
+    const net = fetch(req).then((res) => { if (res.ok) caches.open(SHELL).then((c) => c.put(req, res.clone())); return res; }).catch(() => hit);
+    return hit || net;
+  }));
+});

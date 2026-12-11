@@ -1,0 +1,120 @@
+{
+  "ejemplo": true,
+  "actualizado": "2026-12-11",
+  "perfumes": [
+    {
+      "id": "dior-sauvage",
+      "dueno": "david",
+      "nombre": "Sauvage",
+      "marca": "Dior",
+      "anio": 2015,
+      "concentracion": "Eau de Toilette",
+      "fragranticaId": 31861,
+      "url": "https://www.fragrantica.es/perfume/Dior/Sauvage-31861.html",
+      "acordes": [
+        ["fresco especiado", 100], ["ámbar", 58], ["cítrico", 56], ["aromático", 48],
+        ["almizclado", 39], ["amaderado", 35], ["lavanda", 24], ["herbal", 22]
+      ],
+      "notas": {
+        "salida": ["Bergamota de Calabria", "Pimienta"],
+        "corazon": ["Pimienta de Sichuan", "Lavanda", "Pimienta rosa", "Vetiver", "Pachulí", "Geranio", "Elemí"],
+        "fondo": ["Ambroxan", "Cedro", "Láudano"]
+      }
+    },
+    {
+      "id": "chanel-bleu-edp",
+      "dueno": "david",
+      "nombre": "Bleu de Chanel",
+      "marca": "Chanel",
+      "anio": 2014,
+      "concentracion": "Eau de Parfum",
+      "fragranticaId": 25967,
+      "url": "https://www.fragrantica.es/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
+      "acordes": [
+        ["cítrico", 100], ["ámbar", 84], ["amaderado", 64], ["fresco especiado", 58],
+        ["aromático", 45], ["cálido especiado", 31], ["fresco", 29], ["ahumado", 29]
+      ],
+      "notas": {
+        "salida": ["Pomelo", "Limón", "Menta", "Bergamota", "Pimienta rosa", "Aldehídos", "Cilantro"],
+        "corazon": ["Jengibre", "Nuez moscada", "Jazmín", "Melón"],
+        "fondo": ["Incienso", "Ámbar", "Cedro", "Sándalo", "Amberwood", "Pachulí", "Láudano"]
+      }
+    },
+    {
+      "id": "armani-adg-profumo",
+      "dueno": "david",
+      "nombre": "Acqua di Giò Profumo",
+      "marca": "Giorgio Armani",
+      "anio": 2015,
+      "concentracion": "Parfum",
+      "fragranticaId": 29727,
+      "url": "https://www.fragrantica.es/perfume/Giorgio-Armani/Acqua-di-Gio-Profumo-29727.html",
+      "acordes": [
+        ["aromático", 100], ["marino", 58], ["fresco especiado", 56], ["ámbar", 45],
+        ["amaderado", 41], ["ahumado", 40], ["cálido especiado", 39], ["cítrico", 39]
+      ],
+      "notas": {
+        "salida": ["Notas marinas", "Bergamota"],
+        "corazon": ["Romero", "Salvia", "Geranio"],
+        "fondo": ["Incienso", "Pachulí"]
+      }
+    },
+    {
+      "id": "dg-light-blue",
+      "dueno": "cecilia",
+      "nombre": "Light Blue",
+      "marca": "Dolce & Gabbana",
+      "anio": 2001,
+      "concentracion": "Eau de Toilette",
+      "fragranticaId": 485,
+      "url": "https://www.fragrantica.es/perfume/Dolce-Gabbana/Light-Blue-485.html",
+      "acordes": [
+        ["cítrico", 100], ["amaderado", 63], ["fresco", 47], ["afrutado", 41],
+        ["aromático", 34], ["almizclado", 28], ["atalcado", 24], ["verde", 20]
+      ],
+      "notas": {
+        "salida": ["Limón siciliano", "Manzana", "Cedro", "Campanilla"],
+        "corazon": ["Bambú", "Jazmín", "Rosa blanca"],
+        "fondo": ["Cedro", "Almizcle", "Ámbar"]
+      }
+    },
+    {
+      "id": "lancome-la-vie-est-belle",
+      "dueno": "cecilia",
+      "nombre": "La Vie Est Belle",
+      "marca": "Lancôme",
+      "anio": 2012,
+      "concentracion": "Eau de Parfum",
+      "fragranticaId": 14982,
+      "url": "https://www.fragrantica.es/perfume/Lancome/La-Vie-Est-Belle-14982.html",
+      "acordes": [
+        ["dulce", 100], ["vainilla", 88], ["afrutado", 76], ["pachulí", 66],
+        ["amaderado", 56], ["floral blanco", 48], ["atalcado", 40], ["iris", 34]
+      ],
+      "notas": {
+        "salida": ["Grosella negra", "Pera"],
+        "corazon": ["Iris", "Jazmín", "Azahar"],
+        "fondo": ["Praliné", "Vainilla", "Pachulí", "Haba tonka"]
+      }
+    },
+    {
+      "id": "ch-good-girl",
+      "dueno": "cecilia",
+      "nombre": "Good Girl",
+      "marca": "Carolina Herrera",
+      "anio": 2016,
+      "concentracion": "Eau de Parfum",
+      "fragranticaId": 39681,
+      "url": "https://www.fragrantica.es/perfume/Carolina-Herrera/Good-Girl-39681.html",
+      "acordes": [
+        ["dulce", 100], ["floral blanco", 90], ["vainilla", 80], ["cálido especiado", 70],
+        ["ámbar", 62], ["cacao", 54], ["amaderado", 46], ["nardo", 38]
+      ],
+      "notas": {
+        "salida": ["Almendra", "Café", "Bergamota", "Limón"],
+        "corazon": ["Nardo", "Jazmín sambac", "Azahar", "Rosa búlgara", "Lirio"],
+        "fondo": ["Haba tonka", "Cacao", "Vainilla", "Praliné", "Sándalo", "Almizcle", "Ámbar", "Cachemira", "Pachulí", "Canela", "Cedro"]
+      }
+    }
+  ]
+}
