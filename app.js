@@ -312,7 +312,7 @@ const WMO = (code, day) => {
 };
 
 async function loadWeather(force = false) {
-  const btn = $("#w-refresh");
+  const btn = $("#weather");
   btn.classList.add("spin");
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${ASUNCION.lat}&longitude=${ASUNCION.lon}` +
     `&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m` +
@@ -337,7 +337,7 @@ async function loadWeather(force = false) {
     const cached = JSON.parse(localStorage.getItem("pf.weather") || "null");
     if (cached) { state.weather = cached.data; renderWeather(true); }
     else {
-      $("#w-desc").textContent = "No se pudo cargar el clima. Probá de nuevo.";
+      $("#w-desc").textContent = "Sin datos";
       $("#w-temp").classList.remove("skel");
     }
   } finally {
@@ -481,7 +481,7 @@ function bind() {
     const n = e.target.closest("[data-next]");
     if (n) { state.recIdx[n.dataset.next]++; renderRecs(n.dataset.next); }
   });
-  $("#w-refresh").addEventListener("click", () => loadWeather(true));
+  $("#weather").addEventListener("click", () => loadWeather(true));
 
   // Hojas: cerrar con botón, tocando afuera o con Escape
   $$(".sheet").forEach((dlg) => {

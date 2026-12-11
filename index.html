@@ -59,8 +59,18 @@
 
   <main class="page">
     <div class="hero">
-      <p class="hero__date" id="today"></p>
-      <h1 class="hero__title" id="big-title">Perfumería</h1>
+      <div class="hero__row">
+        <div class="hero__text">
+          <p class="hero__date" id="today"></p>
+          <h1 class="hero__title" id="big-title">Perfumería</h1>
+        </div>
+        <button class="wx" id="weather" aria-live="polite" aria-label="Clima en Asunción. Tocá para actualizar">
+          <span class="wx__top"><svg class="ic wx__icon" id="w-icon"><use href="#i-cloud-sun"/></svg><span class="wx__temp"><span id="w-temp" class="skel">--</span>°</span></span>
+          <span class="wx__desc" id="w-desc"><span class="skel">Cargando</span></span>
+          <span class="wx__meta">Sens. <b id="w-feel">--</b> · Hum. <b id="w-hum">--</b></span>
+          <span class="sr"><span id="w-range"></span> <span id="w-wind"></span> <span id="w-time"></span></span>
+        </button>
+      </div>
       <div class="seg" role="radiogroup" aria-label="Ver perfumes de">
         <button class="seg__btn" role="radio" aria-checked="true" data-owner="todos">Todos</button>
         <button class="seg__btn" role="radio" aria-checked="false" data-owner="david">David</button>
@@ -70,27 +80,6 @@
     </div>
 
     <section class="now" aria-labelledby="now-title">
-      <div class="weather" id="weather" aria-live="polite">
-        <div class="weather__top">
-          <div>
-            <p class="weather__place">Asunción <svg class="ic"><use href="#i-nav"/></svg></p>
-            <p class="weather__temp"><span id="w-temp" class="skel">--</span>°</p>
-          </div>
-          <div class="weather__right">
-            <svg class="weather__icon ic" id="w-icon"><use href="#i-cloud-sun"/></svg>
-            <p class="weather__desc" id="w-desc"><span class="skel">Cargando…</span></p>
-            <p class="weather__range" id="w-range"></p>
-          </div>
-        </div>
-        <ul class="weather__meta">
-          <li><span>Sensación</span><b id="w-feel">--</b></li>
-          <li><span>Humedad</span><b id="w-hum">--</b></li>
-          <li><span>Viento</span><b id="w-wind">--</b></li>
-        </ul>
-        <button class="weather__refresh" id="w-refresh" aria-label="Actualizar clima"><svg class="ic"><use href="#i-refresh"/></svg></button>
-        <span class="sr" id="w-time"></span>
-      </div>
-
       <div class="recs">
         <h2 class="section-title" id="now-title">Para este momento</h2>
         <div class="recs__list" id="recs"></div>
